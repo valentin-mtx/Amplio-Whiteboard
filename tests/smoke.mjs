@@ -592,8 +592,10 @@ try {
     )
     await ev('window.Worker=window._Worker;modal.close()')
     expect(ui, 'no import button when the model is missing')
+    // vocab.json is fetched only when present (CI runs without the model): a 404 would show in the console.
+    const vocab = fs.existsSync(path.join(root, 'engine', 'vocab.json'))
     const found =
-      await ev(`(async()=>{const r=await fetch('engine/vocab.json');const extra=r.ok?[new File([await r.blob()],'vocab (2).json')]:[]
+      await ev(`(async()=>{const extra=${vocab}?[new File([await (await fetch('engine/vocab.json')).blob()],'vocab (2).json')]:[]
       return modelImport([new File(['not a model'],'encoder_int8.onnx'),...extra]).then(f=>f.join()+'|'+extra.length)})()`)
     const [names, served] = found.split('|')
     expect(names === (served === '1' ? 'vocab.json' : ''), 'import recognised ' + (names || 'nothing'))

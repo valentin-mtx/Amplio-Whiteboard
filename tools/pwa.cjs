@@ -45,12 +45,19 @@ function lists() {
   }
   return { shell, assets }
 }
+// Text files are hashed with LF line endings: a Windows copy (CRLF) and a Git checkout (LF, .gitattributes)
+// give the same versions.
+const text = /\.(html|js|mjs|css|json|webmanifest|txt|md|svg)$/i
+function content(f) {
+  const b = fs.readFileSync(path.join(dist, f))
+  return text.test(f) ? Buffer.from(b.toString('latin1').replace(/\r\n/g, '\n'), 'latin1') : b
+}
 function hash(files) {
   const h = crypto.createHash('sha256')
   for (const f of files)
     if (f) {
       h.update(f + '\0')
-      h.update(pinned.get(f) || fs.readFileSync(path.join(dist, f)))
+      h.update(pinned.get(f) || content(f))
     }
   return h.digest('hex').slice(0, 12)
 }
