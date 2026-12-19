@@ -139,8 +139,9 @@ try {
     expect(await app.ev('!!window.amplioDesktop&&location.origin'), 'no desktop bridge')
     expect(await app.ev("location.href.startsWith('amplio://app/')"), 'wrong origin')
     expect(await app.ev("!!document.querySelector('#head [data-a=quitApp]')"), 'no Quit button in the header')
-    // Full screen at launch (a window on macOS during the tests).
-    if (process.platform !== 'darwin') {
+    // Full screen at launch. Checked on Windows only: macOS keeps a window during the tests, and the Linux CI
+    // runs under xvfb without a window manager, where no window can go full screen.
+    if (process.platform === 'win32') {
       let full = false
       for (let i = 0; i < 20 && !full; i++) {
         full = await app.ev('screen.height-innerHeight<=2&&screen.width-innerWidth<=2')
