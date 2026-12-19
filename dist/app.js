@@ -206,6 +206,10 @@ function header() {
           'end',
           '<span>' + en('Start lesson', 'Lancer le cours') + '</span>'
         )) +
+    // Desktop app only: quit (a browser tab cannot close itself).
+    (window.amplioDesktop?.quit
+      ? btn('quitApp', 'power', en('Quit Amplio Whiteboard', 'Quitter Amplio Whiteboard'), 'i quitApp')
+      : '') +
     btn('rail', 'users', en('Lesson panel', 'Volet du cours'), 'mobile i')
   clock()
 }
@@ -1210,6 +1214,28 @@ function action(a, el) {
     case 'endExport':
       modal.close()
       endLesson(true)
+      break
+    case 'quitApp':
+      // Everything is saved first; during a lesson, a question avoids quitting by mistake.
+      if (!S.live) {
+        flushSave()
+        amplioDesktop.quit()
+        break
+      }
+      dialog(
+        en('Quit during the lesson?', 'Quitter pendant le cours ?'),
+        '<p>' +
+          en(
+            'The board is saved. The lesson clock keeps its start time for the next opening.',
+            'Le tableau est enregistré. Le chrono du cours garde son heure de début pour la prochaine ouverture.'
+          ) +
+          '</p>',
+        en('Quit', 'Quitter'),
+        () => {
+          flushSave()
+          amplioDesktop.quit()
+        }
+      )
       break
     case 'summary':
       summary()

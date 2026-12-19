@@ -278,73 +278,27 @@ function mathEditor(proposal = '', source = 'LaTeX', lines = [], context = []) {
   c.lineJoin = 'round'
   c.strokeStyle = shade(ink)
   c.lineWidth = 4 / z
-  const m = Math.min(950 / Math.max(1, bb.w), 105 / Math.max(1, bb.h), 4)
-  const strokes = lines.map(l => {
+  for (let l of lines) {
     c.beginPath()
     for (let [x, y] of l) c.lineTo(x, y)
     c.stroke()
-    const points = l.map(([x, y]) => ({ x: (x - bb.left) * m, y: (y - bb.top) * m }))
-    if (points.length === 1) points.push({ x: points[0].x + 0.4, y: points[0].y })
-    return { points, lineWidth: Math.max(2.5, Math.min(5, width * m)) }
-  })
+  }
+  const strokes = inkStrokes(lines, width)
   status.textContent = en(
     'Recognising locally… The first load may take a moment.',
     'Lecture en local… Le premier chargement peut prendre quelques secondes.'
   )
-  if (modelWorker?.pending) {
-    modelWorker.terminate()
-    modelWorker = null
-  }
   const fail = (missing = false) => {
-    modelWorker?.terminate()
-    modelWorker = null
     if (!missing)
       return (status.textContent = en(
         'Model unavailable. Try again or type your formula.',
         'Modèle indisponible. Réessaie ou saisis ta formule.'
       ))
-    status.innerHTML =
-      en(
-        'This copy of Amplio Whiteboard comes without the formula model. Download encoder_int8.onnx, decoder_int8.onnx and vocab.json from ',
-        'Cette copie d’Amplio Whiteboard n’a pas le modèle de lecture des formules. Télécharge encoder_int8.onnx, decoder_int8.onnx et vocab.json depuis '
-      ) +
-      '<a href="' +
-      MODEL_PAGE +
-      '" target="_blank" rel="noopener">' +
-      en('the ink-on page', 'la page d’ink-on') +
-      '</a>' +
-      en(', then import them (once).', ', puis importe-les (une seule fois).') +
-      b('modelImport', 'upload', en('Import the model', 'Importer le modèle'), 'subtle')
+    status.innerHTML = modelMissingHtml()
   }
-  try {
-    modelWorker ??= new Worker('engine/recognizer.js', { type: 'module' })
-    let job = modelWorker
-    job.pending = true
-    const timeout = setTimeout(() => {
-      if (job === modelWorker && job.pending) fail()
-    }, 60000)
-    job.onerror = e => {
-      clearTimeout(timeout)
-      fail()
-    }
-    job.onmessage = e => {
-      clearTimeout(timeout)
-      job.pending = false
-      if (e.data.error) {
-        console.warn(e.data.error)
-        fail(String(e.data.error).includes('model-missing'))
-        return
-      }
-      job.onmessage = job.onerror = null
+  recognizeInk(strokes, context).then(
+    valid => {
       if (!box.isConnected || !modal.open) return
-      const valid = e.data.options.filter(t => {
-        try {
-          katex.renderToString(t, { throwOnError: true, trust: false, maxSize: 8, maxExpand: 500 })
-          return true
-        } catch {
-          return false
-        }
-      })
       if (!valid.length) {
         status.textContent = en(
           'No usable result. Try selecting just one line.',
@@ -377,11 +331,264 @@ function mathEditor(proposal = '', source = 'LaTeX', lines = [], context = []) {
           choices.appendChild(opt)
         }
       render()
+    },
+    e => box.isConnected && fail(e.missing)
+  )
+}
+// Message of a copy without the formula model, with the link to the files and the import button.
+function modelMissingHtml() {
+  return (
+    en(
+      'This copy of Amplio Whiteboard comes without the formula model. Download encoder_int8.onnx, decoder_int8.onnx and vocab.json from ',
+      'Cette copie d’Amplio Whiteboard n’a pas le modèle de lecture des formules. Télécharge encoder_int8.onnx, decoder_int8.onnx et vocab.json depuis '
+    ) +
+    '<a href="' +
+    MODEL_PAGE +
+    '" target="_blank" rel="noopener">' +
+    en('the ink-on page', 'la page d’ink-on') +
+    '</a>' +
+    en(', then import them (once).', ', puis importe-les (une seule fois).') +
+    b('modelImport', 'upload', en('Import the model', 'Importer le modèle'), 'subtle')
+  )
+}
+// Strokes (lists of [x, y]) → the model's input: moved to the origin and scaled to the size it was trained on.
+function inkStrokes(lines, w = 3) {
+  const bb = boxOf(lines),
+    m = Math.min(950 / Math.max(1, bb.w), 105 / Math.max(1, bb.h), 4)
+  return lines.map(l => {
+    const points = l.map(([x, y]) => ({ x: (x - bb.left) * m, y: (y - bb.top) * m }))
+    if (points.length === 1) points.push({ x: points[0].x + 0.4, y: points[0].y })
+    return { points, lineWidth: Math.max(2.5, Math.min(5, w * m)) }
+  })
+}
+// Local recognition in the worker (engine/recognizer.js) → LaTeX options that KaTeX can render, best first.
+// A newer request replaces a pending one. Rejects with e.missing when this copy has no model.
+function recognizeInk(strokes, context = []) {
+  return new Promise((resolve, reject) => {
+    const fail = missing => {
+      modelWorker?.terminate()
+      modelWorker = null
+      reject(Object.assign(Error('formula model'), { missing }))
+    }
+    if (modelWorker?.pending) {
+      modelWorker.terminate()
+      modelWorker = null
+    }
+    try {
+      modelWorker ??= new Worker('engine/recognizer.js', { type: 'module' })
+    } catch {
+      return fail(false)
+    }
+    const job = modelWorker
+    job.pending = true
+    const timeout = setTimeout(() => {
+      if (job === modelWorker && job.pending) fail(false)
+    }, 60000)
+    job.onerror = () => {
+      clearTimeout(timeout)
+      fail(false)
+    }
+    job.onmessage = e => {
+      clearTimeout(timeout)
+      job.pending = false
+      job.onmessage = job.onerror = null
+      if (e.data.error) {
+        console.warn(e.data.error)
+        return fail(String(e.data.error).includes('model-missing'))
+      }
+      resolve(
+        e.data.options.filter(t => {
+          try {
+            katex.renderToString(t, { throwOnError: true, trust: false, maxSize: 8, maxExpand: 500 })
+            return true
+          } catch {
+            return false
+          }
+        })
+      )
     }
     job.postMessage({ strokes, context })
-  } catch {
-    fail()
+  })
+}
+
+// ——— Handwriting pad: write with the pen (or the mouse) where one would type ———
+// A small box below a field (the grapher's input, a text on the board): the strokes are read after a short pause
+// and up to four readings are offered; a click on one hands it to pick(), then the box is ready for the next one.
+// math: options shown as formulas; otherwise as plain text (inkPlain). The grip at the bottom right resizes it.
+let inkPadNow = null
+function inkPadClose() {
+  inkPadNow?.remove()
+  inkPadNow = null
+}
+function inkPad({ host, anchor, math = true, pick, context = [] }) {
+  inkPadClose()
+  const pad = document.createElement('div')
+  pad.className = 'float inkPad'
+  pad.innerHTML =
+    '<div class="inkPadHead"><b>' +
+    en('Write by hand', 'Écrire à la main') +
+    '</b>' +
+    btn('inkClear', 'trash', en('Clear', 'Effacer'), 'i', '', '', 17) +
+    btn('inkClose', 'close', en('Close', 'Fermer'), 'i', '', '', 17) +
+    '</div><canvas></canvas><div class="inkPadChoices" role="status"><small>' +
+    (math
+      ? en('Write the formula, then pick the right reading.', 'Écris la formule, puis choisis la bonne lecture.')
+      : en(
+          'Write a word or a formula, then pick the right reading.',
+          'Écris un mot ou une formule, puis choisis la bonne lecture.'
+        )) +
+    '</small></div><i class="inkPadGrip" aria-hidden="true"></i>'
+  host.append(pad)
+  inkPadNow = pad
+  const cv = pad.querySelector('canvas'),
+    g = cv.getContext('2d'),
+    out = pad.querySelector('.inkPadChoices'),
+    lines = []
+  let cur = null,
+    box = null,
+    timer = 0,
+    seq = 0
+  // Place: below the anchor, inside the host.
+  const parent = pad.offsetParent || host,
+    pr = parent.getBoundingClientRect(),
+    ar = anchor.getBoundingClientRect()
+  pad.style.left = clamp(ar.left - pr.left, 6, Math.max(6, parent.clientWidth - pad.offsetWidth - 6)) + 'px'
+  pad.style.top = clamp(ar.bottom - pr.top + 8, 6, Math.max(6, parent.clientHeight - pad.offsetHeight - 6)) + 'px'
+  function draw() {
+    const r = cv.getBoundingClientRect(),
+      d = devicePixelRatio || 1
+    if (cv.width !== Math.round(r.width * d) || cv.height !== Math.round(r.height * d)) {
+      cv.width = Math.round(r.width * d)
+      cv.height = Math.round(r.height * d)
+    }
+    g.setTransform(d, 0, 0, d, 0, 0)
+    g.clearRect(0, 0, r.width, r.height)
+    g.lineCap = g.lineJoin = 'round'
+    g.lineWidth = 2.6
+    g.strokeStyle = getComputedStyle(pad).color
+    for (const l of lines) {
+      g.beginPath()
+      g.moveTo(l[0][0], l[0][1])
+      for (const [x, y] of l) g.lineTo(x, y)
+      if (l.length === 1) g.lineTo(l[0][0] + 0.1, l[0][1])
+      g.stroke()
+    }
   }
+  const at = e => [e.clientX - box.left, e.clientY - box.top]
+  // The pad never takes the focus: the field it writes into keeps it (a text on the board stays open).
+  pad.onpointerdown = e => e.preventDefault()
+  cv.onpointerdown = e => {
+    e.preventDefault()
+    cv.setPointerCapture(e.pointerId)
+    clearTimeout(timer)
+    box = cv.getBoundingClientRect()
+    cur = [at(e)]
+    lines.push(cur)
+    draw()
+  }
+  cv.onpointermove = e => {
+    if (!cur) return
+    for (const c of e.getCoalescedEvents?.() || [e]) cur.push(at(c))
+    draw()
+  }
+  cv.onpointerup = cv.onpointercancel = () => {
+    if (!cur) return
+    cur = null
+    timer = setTimeout(read, 700)
+  }
+  function status(text) {
+    out.innerHTML = '<small>' + text + '</small>'
+  }
+  function read() {
+    if (!lines.length) return
+    const n = ++seq
+    status(esc(en('Reading…', 'Lecture…')))
+    recognizeInk(inkStrokes(lines), context).then(
+      options => {
+        if (n !== seq || !pad.isConnected) return
+        const seen = new Set(),
+          list = []
+        for (const t of options) {
+          const v = math ? t : inkPlain(t)
+          if (!v || seen.has(v)) continue
+          seen.add(v)
+          list.push([t, v])
+        }
+        if (!list.length) return status(esc(en('Not read. Write a little bigger.', 'Pas lu. Écris un peu plus grand.')))
+        out.innerHTML = ''
+        for (const [t, v] of list.slice(0, 4)) {
+          const opt = document.createElement('button')
+          opt.type = 'button'
+          opt.className = 'subtle inkChoice'
+          if (math) katex.render(t, opt, { trust: false, maxSize: 8, maxExpand: 500, throwOnError: false })
+          else opt.textContent = v
+          opt.onclick = () => {
+            if (pick(v, t) === false) return
+            lines.length = 0
+            draw()
+            status(esc(en('Done. Write the next one, or close.', 'C’est fait. Écris la suite, ou ferme.')))
+          }
+          out.append(opt)
+        }
+      },
+      e => {
+        if (n !== seq || !pad.isConnected) return
+        if (!e.missing) return status(esc(en('Model unavailable. Try again.', 'Modèle indisponible. Réessaie.')))
+        out.innerHTML = '<small>' + modelMissingHtml() + '</small>'
+        out.querySelector('[data-a=modelImport]').onclick = ev => {
+          ev.stopPropagation()
+          pickModel()
+        }
+      }
+    )
+  }
+  pad.onclick = e => {
+    const a = e.target.closest('[data-a]')?.dataset.a
+    if (a === 'inkClose') inkPadClose()
+    else if (a === 'inkClear') {
+      seq++
+      lines.length = 0
+      draw()
+      status('')
+    } else return
+    e.stopPropagation()
+  }
+  // Resize from the grip; the canvas follows.
+  const grip = pad.querySelector('.inkPadGrip')
+  grip.onpointerdown = e => {
+    e.preventDefault()
+    e.stopPropagation()
+    grip.setPointerCapture(e.pointerId)
+    const w0 = pad.offsetWidth,
+      h0 = pad.offsetHeight,
+      x0 = e.clientX,
+      y0 = e.clientY
+    grip.onpointermove = m => {
+      pad.style.width = clamp(w0 + m.clientX - x0, 260, Math.min(980, innerWidth - 20)) + 'px'
+      pad.style.height = clamp(h0 + m.clientY - y0, 170, Math.min(640, innerHeight - 20)) + 'px'
+      draw()
+    }
+    grip.onpointerup = grip.onpointercancel = () => (grip.onpointermove = grip.onpointerup = null)
+  }
+  requestAnimationFrame(draw)
+  return pad
+}
+// A reading as plain text for the board: maths in Unicode, simple exponents and indices as ² or ₂, the letters
+// the model reads one by one joined into a word.
+function inkPlain(tex) {
+  let s = typeof texMath === 'function' ? texMath(tex) : tex
+  const sup = { '+': '⁺', '−': '⁻', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', n: 'ⁿ', i: 'ⁱ' },
+    sub = { '+': '₊', '−': '₋', '-': '₋', '=': '₌', '(': '₍', ')': '₎' }
+  const small = (t, up) => {
+    const out = [...t].map(c => (/\d/.test(c) ? (up ? '⁰¹²³⁴⁵⁶⁷⁸⁹' : '₀₁₂₃₄₅₆₇₈₉')[+c] : (up ? sup : sub)[c]))
+    return out.every(Boolean) ? out.join('') : (up ? '^' : '_') + (t.length > 1 ? '(' + t + ')' : t)
+  }
+  for (let k = 0; k < 8 && /[\x01\x02]/.test(s); k++)
+    s = s.replace(/([\x01\x02])([^\x01\x02\x03]*)\x03/g, (m, kind, t) => small(t, kind === '\x01'))
+  return s
+    .replace(/[\x01-\x03]/g, '')
+    .replace(/(?<=[\p{L}\d]) (?=[\p{L}\d])/gu, '')
+    .trim()
 }
 // Small curve of a plottable option: the curve over [−5, 5] (or around the bounds of an integral), no grid or legend.
 function texSpark(t) {

@@ -21,7 +21,7 @@ let prefs,
   ignoreClick = 0,
   penActive = 0,
   pressSpan = 0.55,
-  barrelAct = 'rubSmall',
+  barrelAct = 'rubStroke',
   middleAct = 'pan'
 const prefKey = () => rootKey + 'pen-tutor'
 const lookKey = () => rootKey + 'look-tutor'
@@ -29,7 +29,8 @@ const lookKey = () => rootKey + 'look-tutor'
 let exportLook = null
 const isNight = () => (exportLook ? exportLook === 'night' : document.documentElement.dataset.theme === 'night')
 const looks = ['day', 'night']
-const shade = c => (isNight() && (c === ink || c === '#192d43') ? '#ffffff' : c)
+// On the dark theme, black ink shows white and the dark blue ink the lighter blue.
+const shade = c => (isNight() ? (c === ink || c === '#192d43' ? '#ffffff' : c === penBlue ? blue : c) : c)
 // The eight tablet buttons send keys set in the XP-Pen driver; each one runs the action chosen here.
 const padActions = () => [
   ['tool-pen', en('Pen', 'Stylo')],
@@ -65,6 +66,7 @@ const padActions = () => [
 // Pen barrel button (right click) and middle click: tools held while pressed, or one-shot actions.
 const SMALL_RUB = 5
 const stylusActions = () => [
+  ['rubStroke', en('Stroke eraser (hold)', 'Gomme trait entier (maintenu)')],
   ['rubSmall', en('Small square eraser (hold)', 'Petite gomme carrée (maintenu)')],
   ['pan', en('Move the board (hold)', 'Déplacer le tableau (maintenu)')],
   ['erase', en('Erase (hold)', 'Gommer (maintenu)')],
@@ -90,7 +92,8 @@ function savePen() {
     pressSpan,
     barrelAct,
     middleAct,
-    stylus: 2,
+    stylus: 3,
+    widths: 2,
     eraser: 2
   })
 }
@@ -98,9 +101,12 @@ function loadPen() {
   const v = readLocal(prefKey(), {}),
     acts = padActions().map(a => a[0]),
     hand = stylusActions().map(a => a[0])
-  color = v.generation === 3 && colors.includes(v.color) ? v.color : ink
-  alt = v.generation === 3 && colors.includes(v.alt) ? v.alt : red
-  width = v.width || 3
+  // The blue ink became darker (December 2026): a saved earlier blue is the new one.
+  const ink0 = c => (c === blue ? penBlue : c)
+  color = v.generation === 3 && colors.includes(ink0(v.color)) ? ink0(v.color) : ink
+  alt = v.generation === 3 && colors.includes(ink0(v.alt)) ? ink0(v.alt) : red
+  // December 2026: the default pen width went from 3 to 2; a 3 saved before that becomes 2 once.
+  width = v.width && !(v.widths !== 2 && v.width === 3) ? v.width : 2
   mode = v.mode === 'area' ? 'area' : 'stroke'
   radius = v.eraser === 2 && Number.isFinite(v.radius) ? clamp(Math.round(v.radius), RUB_MIN, RUB_MAX) : RUB_MIN
   smooth = v.generation === 3 ? v.smooth : 0.36
@@ -115,14 +121,16 @@ function loadPen() {
           act: defaultActs[i]
         }))
   pressSpan = Number.isFinite(v.pressSpan) ? clamp(v.pressSpan, 0, 1) : 0.55
-  barrelAct = hand.includes(v.barrelAct) ? v.barrelAct : 'rubSmall'
+  barrelAct = hand.includes(v.barrelAct) ? v.barrelAct : 'rubStroke'
   middleAct = hand.includes(v.middleAct) ? v.middleAct : 'pan'
   // December 2026: the barrel button became a small square eraser and the middle click moves the board. Settings
   // saved with the old defaults (move, erase) take the new ones once; a choice made since then is kept.
-  if (v.stylus !== 2 && (v.barrelAct ?? 'pan') === 'pan' && (v.middleAct ?? 'erase') === 'erase') {
-    barrelAct = 'rubSmall'
+  if (v.stylus !== 2 && v.stylus !== 3 && (v.barrelAct ?? 'pan') === 'pan' && (v.middleAct ?? 'erase') === 'erase') {
+    barrelAct = 'rubStroke'
     middleAct = 'pan'
   }
+  // December 2026, later: the barrel button erases whole strokes instead of a small square, once.
+  if (v.stylus === 2 && barrelAct === 'rubSmall') barrelAct = 'rubStroke'
   const look = readLocal(lookKey(), 'day')
   document.documentElement.dataset.theme = looks.includes(look) ? look : 'day'
   tool = 'pen'
@@ -404,7 +412,7 @@ function setup() {
     map = defaultKeys.slice()
     learning = -1
     modal.querySelectorAll('.bindRow[data-row] select').forEach((s, i) => (s.value = defaultActs[i]))
-    modal.querySelector('[name=barrel]').value = 'rubSmall'
+    modal.querySelector('[name=barrel]').value = 'rubStroke'
     modal.querySelector('[name=middle]').value = 'pan'
     show()
     help.textContent = en(

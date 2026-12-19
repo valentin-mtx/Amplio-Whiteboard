@@ -169,7 +169,11 @@ function createWindow() {
     }
   })
   if (s.maximized) win.maximize()
-  win.once('ready-to-show', () => win.show())
+  // The lesson board opens in full screen (F11 leaves it); AMPLIO_WINDOWED=1 keeps a window, for the tests.
+  win.once('ready-to-show', () => {
+    win.show()
+    if (process.env.AMPLIO_WINDOWED !== '1') win.setFullScreen(true)
+  })
   win.webContents.setVisualZoomLevelLimits(1, 1)
   win.on('close', () => {
     try {
@@ -222,6 +226,8 @@ function createWindow() {
 }
 
 // The lesson's PDF: same pages as the browser print, saved straight to a file.
+// The Quit button of the header: the page has saved first; closing the window ends the app.
+ipcMain.handle('quit', () => app.quit())
 ipcMain.handle('save-pdf', async (event, name) => {
   const w = BrowserWindow.fromWebContents(event.sender)
   const safe =

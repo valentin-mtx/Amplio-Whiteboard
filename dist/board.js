@@ -6,11 +6,13 @@ const $ = q => document.querySelector(q),
       .replaceAll('>', '&gt;')
       .replaceAll('"', '&quot;')
 const en = (a, b) => (fr ? b : a)
+// Blue of the pen palette (penBlue): dark on the light theme, the lighter blue on the dark one (shade, pen.js).
 const blue = '#317bf0',
+  penBlue = '#1f4fbf',
   red = '#ed3939',
   green = '#16a165',
   ink = '#000000',
-  colors = [ink, red, green, blue]
+  colors = [ink, red, green, penBlue]
 const accent = '#ef771b'
 const clamp = (v, l, h) => Math.max(l, Math.min(v, h))
 const num = n => String(n).replace('-', '−')
@@ -724,9 +726,11 @@ canvas.onpointerdown = e => {
   }
   if (t === 'text') {
     e.preventDefault()
-    return textStart(pt(e))
+    return textStart(pt(e), e.pointerType === 'pen')
   }
   if (t === 'erase' && mode === 'area') t = 'rub'
+  // The barrel button's stroke eraser takes whole strokes, whatever the eraser menu says.
+  if (t === 'rubStroke') t = 'erase'
   const small = t === 'rubSmall'
   if (small) t = 'rub'
   e.preventDefault()
@@ -1646,7 +1650,8 @@ function textStyleSet(part) {
   writeLocal(rootKey + 'textStyle', textStyle)
 }
 // A tap with the text tool opens a box right there, or reopens the text under the pen; its bar follows below.
-function textStart(p) {
+// pen: started with the pen, the text opens with the handwriting pad and without the on-screen keyboard.
+function textStart(p, pen = false) {
   const r = 6 / scale,
     hit = current().items.findLast(o => {
       if (o.type !== 'text' || o.pin) return false
@@ -1710,8 +1715,30 @@ function textStart(p) {
   textBarFill()
   paint()
   textPlace()
+  if (pen) ta.inputMode = 'none'
   ta.focus()
   ta.setSelectionRange(ta.value.length, ta.value.length)
+  if (pen) textPad()
+}
+// Handwriting pad below the text bar: each reading picked goes in at the caret, after a space.
+function textPad() {
+  const t = textEditing
+  if (!t) return
+  inkPad({
+    host: room,
+    anchor: t.bar,
+    math: false,
+    pick: s => {
+      if (textEditing !== t) return false
+      const ta = t.ta,
+        before = ta.value.slice(0, ta.selectionStart)
+      ta.setRangeText((before && !/\s$/.test(before) ? ' ' : '') + s, ta.selectionStart, ta.selectionEnd, 'end')
+      t.o.text = ta.value
+      textPlace()
+      ta.focus()
+    }
+  })
+  textBarFill()
 }
 function textBarFill() {
   const t = textEditing
@@ -1761,6 +1788,7 @@ function textBarFill() {
       .map(c => btn('txt:sym:' + c, '', c, 'i sym', '<span>' + c + '</span>'))
       .join('') +
     vr +
+    btn('txt:hand', 'pen', en('Write by hand', 'Écrire à la main'), 'i' + (inkPadNow?.isConnected ? ' chosen' : '')) +
     btn('txt:done', 'check', en('Done (Enter)', 'Valider (Entrée)'))
 }
 function textAction(a) {
@@ -1769,6 +1797,12 @@ function textAction(a) {
   const [, op, n] = a.split(':'),
     o = t.o
   if (op === 'done') return textCommit()
+  if (op === 'hand') {
+    if (inkPadNow?.isConnected) inkPadClose()
+    else textPad()
+    textBarFill()
+    return t.ta.focus()
+  }
   if (op === 'bold') {
     o.bold = o.bold === false
     textStyleSet({ bold: o.bold })
@@ -1831,6 +1865,7 @@ function textClose() {
   textEditing = null
   t?.ta.remove()
   t?.bar.remove()
+  if (t) inkPadClose()
   return t
 }
 function textCommit() {

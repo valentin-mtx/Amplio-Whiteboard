@@ -139,7 +139,7 @@ function showTools(el, id) {
       weights([1, 3, 5, 8], textStyleNow().w ?? width, 'textsize:')
   } else if (id === 'laser') {
     html =
-      group(en('Pointer colour', 'Couleur du pointeur')) +
+      group(en('Colour', 'Couleur')) +
       '<div class="weights">' +
       [red, green, blue, '#ff912a']
         .map(
@@ -156,13 +156,7 @@ function showTools(el, id) {
         )
         .join('') +
       '</div>' +
-      option('laserTrail', 'check', en('Light trail while pressing', 'Traînée lumineuse en appuyant'), laserTrail) +
-      group(
-        en(
-          'Hover: a dot only. Press and draw: a glowing trail that fades away by itself.',
-          'Survol : un point seul. Appuie et trace : une traînée lumineuse qui s’efface seule.'
-        )
-      )
+      option('laserTrail', 'check', en('Trail while pressing', 'Traînée en appuyant'), laserTrail)
   }
   if (!html) return
   hoverTrigger = el

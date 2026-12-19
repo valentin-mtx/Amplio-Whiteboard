@@ -2,6 +2,25 @@
 
 Ce fichier suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.4.0] - 2026-12-19
+
+### Ajouté
+
+- Écrire à la main au lieu de taper : dans le grapheur, un appui du stylet sur la saisie (ou le bouton crayon à côté) ouvre un petit cadre d’écriture ; la formule est lue sur l’ordinateur, jusqu’à quatre lectures sont proposées et celle choisie s’ajoute au graphe. Même cadre pour un texte au tableau : commencé au stylet, il s’ouvre tout de suite (sans clavier à l’écran) ; bouton crayon de la barre du texte sinon. Le cadre s’agrandit par son coin.
+- Bouton Quitter (power) à droite du bandeau, dans le logiciel : tout est enregistré avant de fermer ; pendant un cours, une question évite de quitter par erreur.
+
+### Modifié
+
+- Le bouton latéral du stylet (clic droit) gomme maintenant des traits entiers ; les réglages qui gardaient la petite gomme carrée par défaut passent une fois à la gomme trait (le choix reste dans « Tablette et stylet »).
+- Encre bleue des stylos du bas plus foncée sur le thème clair (le bleu clair reste sur le thème sombre).
+- Épaisseur du stylo par défaut : 2 (au lieu de 3), une fois pour les réglages existants.
+- Le logiciel s’ouvre en plein écran (F11 pour en sortir).
+- Menu du laser plus compact.
+
+### Note
+
+- La lecture vise les maths : pour du texte, les mots courts et les formules marchent mieux que les phrases ; les accents et les espaces entre les mots ne sont pas reconnus (chaque lecture choisie s’ajoute après une espace).
+
 ## [3.3.1] - 2026-12-19
 
 ### Modifié

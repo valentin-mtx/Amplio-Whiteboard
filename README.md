@@ -10,11 +10,11 @@ Amplio Whiteboard est un logiciel pour Windows, macOS et Linux. Pas de compte, d
 
 ## Télécharger
 
-Télécharge `Amplio-Setup-3.3.1.exe` (Windows), `Amplio-3.3.1.dmg` (macOS) ou `Amplio-3.3.1.AppImage` (Linux) sur la page **[Releases](../../releases)**.
+Télécharge `Amplio-Setup-3.4.0.exe` (Windows), `Amplio-3.4.0.dmg` (macOS) ou `Amplio-3.4.0.AppImage` (Linux) sur la page **[Releases](../../releases)**.
 
 Le setup n’est pas signé. Si Windows affiche « Windows a protégé votre ordinateur » : « Informations complémentaires », puis « Exécuter quand même ».
 
-Variante `Amplio-Setup-3.3.1-sans-modele.exe` : sans le modèle de lecture des formules, dont les auteurs n’indiquent pas la licence ; la fenêtre Formule explique comment l’importer une fois depuis la page d’ink-on.
+Variante `Amplio-Setup-3.4.0-sans-modele.exe` : sans le modèle de lecture des formules, dont les auteurs n’indiquent pas la licence ; la fenêtre Formule explique comment l’importer une fois depuis la page d’ink-on.
 
 Guide complet (vérification, tablette, mise à jour, emplacement des cahiers) : [docs/INSTALLER.md](docs/INSTALLER.md).
 
@@ -89,7 +89,7 @@ Zoom, GeoGebra, XP-Pen, Wacom et Huion sont cités à titre descriptif ; le proj
 
 Amplio Whiteboard is desktop software for Windows, macOS and Linux. No account, no server, no tracking: notebooks stay on your computer.
 
-**Download:** `Amplio-Setup-3.3.1.exe` (Windows), `Amplio-3.3.1.dmg` (macOS) or `Amplio-3.3.1.AppImage` (Linux) on the **[Releases](../../releases)** page. The setup is unsigned: on “Windows protected your PC”, click “More info”, then “Run anyway”. Guide: [docs/INSTALLER.md](docs/INSTALLER.md). `Amplio-Setup-3.3.1-sans-modele.exe` leaves out the formula model, whose licence its authors do not state; the Formula window explains how to import it once from the ink-on page.
+**Download:** `Amplio-Setup-3.4.0.exe` (Windows), `Amplio-3.4.0.dmg` (macOS) or `Amplio-3.4.0.AppImage` (Linux) on the **[Releases](../../releases)** page. The setup is unsigned: on “Windows protected your PC”, click “More info”, then “Run anyway”. Guide: [docs/INSTALLER.md](docs/INSTALLER.md). `Amplio-Setup-3.4.0-sans-modele.exe` leaves out the formula model, whose licence its authors do not state; the Formula window explains how to import it once from the ink-on page.
 
 **Code signing policy:** installers are built and tested by GitHub Actions from this repository, with a provenance attestation (`gh attestation verify <file> --repo <owner>/<repo>`). They are not signed yet; once accepted by SignPath Foundation: *Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).* Committers and reviewers: repository members; approver of each signature: the repository owner. Privacy: this program does not transfer any information to other networked systems unless specifically requested by the user. Details: [docs/SIGNATURE.md](docs/SIGNATURE.md).
 

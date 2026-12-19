@@ -393,14 +393,15 @@ try {
     await ev("action('tool-pen');current().items.length=0;undo=[];paint()")
     const btn = (type, [x, y], button, buttons) =>
       p('Input.dispatchMouseEvent', { type, x, y, button, buttons, clickCount: 1 })
-    // Barrel button (right click): a small square eraser mask, no ink.
-    await btn('mousePressed', P(200, 200), 'right', 2)
-    await btn('mouseMoved', P(240, 210), 'right', 2)
-    await btn('mouseReleased', P(240, 210), 'right', 0)
-    const rub = await ev('JSON.stringify(current().items.at(-1))').then(JSON.parse)
+    // Barrel button (right click): the stroke eraser takes the whole stroke it crosses, and adds nothing.
+    await ev("current().items.push({type:'pen',color:ink,w:3,pts:[[160,205,1],[280,205,1]]});paint()")
+    await btn('mousePressed', P(220, 180), 'right', 2)
+    await btn('mouseMoved', P(222, 205), 'right', 2)
+    await btn('mouseMoved', P(224, 230), 'right', 2)
+    await btn('mouseReleased', P(224, 230), 'right', 0)
     expect(
-      rub?.type === 'rub' && rub.square && Math.abs(rub.w - (2 * (await ev('SMALL_RUB'))) / at[2]) < 0.01,
-      'right click should erase with the small square eraser, got ' + JSON.stringify(rub)?.slice(0, 80)
+      (await ev('current().items.length')) === 0,
+      'right click should erase the whole stroke, left ' + (await ev('JSON.stringify(current().items)')).slice(0, 80)
     )
     // Middle click: moves the board.
     const tx0 = await ev('tx'),
@@ -606,6 +607,71 @@ try {
       return modelImport([new File(['not a model'],'encoder_int8.onnx'),...extra]).then(f=>f.join()+'|'+extra.length)})()`)
     const [names, served] = found.split('|')
     expect(names === (served === '1' ? 'vocab.json' : ''), 'import recognised ' + (names || 'nothing'))
+  })
+  await check('pen defaults: stroke eraser on the barrel, width 2, dark blue', async () => {
+    // Settings saved before: the small square eraser and width 3 become the new defaults once; later choices stay.
+    await ev(
+      "writeLocal(prefKey(),{...readLocal(prefKey(),{}),stylus:2,widths:undefined,barrelAct:'rubSmall',width:3});loadPen()"
+    )
+    expect(await ev("barrelAct==='rubStroke'&&width===2"), 'old defaults should move to the new ones')
+    await ev(
+      "writeLocal(prefKey(),{...readLocal(prefKey(),{}),stylus:3,widths:2,barrelAct:'rubSmall',width:3});loadPen()"
+    )
+    expect(await ev("barrelAct==='rubSmall'&&width===3"), 'a choice made since should stay')
+    await ev("barrelAct='rubStroke';width=2;savePen();loadPen()")
+    expect(await ev("colors[3]==='#1f4fbf'&&shade(colors[3])===(isNight()?blue:colors[3])"), 'blue ink')
+  })
+  await check('handwriting pad: grapher and text', async () => {
+    // A stub model reads the strokes. A pen tap on the grapher input opens the pad; a reading adds the function.
+    await ev(`(()=>{window._Worker=Worker;window.inkOptions=['f(x)=x^{2}+1','f(x)=x^{2}+7']
+      window.Worker=class{postMessage(){setTimeout(()=>this.onmessage({data:{options:window.inkOptions}}),10)}terminate(){}}
+      geoState=geoBlank();geoOpen()})()`)
+    await wait(150)
+    const pen = (type, [x, y]) =>
+      p('Input.dispatchMouseEvent', {
+        type,
+        x,
+        y,
+        button: 'left',
+        buttons: type === 'mouseReleased' ? 0 : 1,
+        clickCount: 1,
+        pointerType: 'pen'
+      })
+    const box = sel =>
+      ev(
+        `(()=>{const b=document.querySelector('${sel}').getBoundingClientRect();return [b.left,b.top,b.width,b.height]})()`
+      )
+    const field = await box('#geoInput')
+    await pen('mousePressed', [field[0] + 20, field[1] + field[3] / 2])
+    await pen('mouseReleased', [field[0] + 20, field[1] + field[3] / 2])
+    await wait(100)
+    expect(await ev("!!document.querySelector('.geoShell .inkPad canvas')"), 'no pad after a pen tap on the input')
+    const write = async () => {
+      const c = await box('.inkPad canvas')
+      await stroke([
+        [c[0] + 30, c[1] + 30],
+        [c[0] + 60, c[1] + 50],
+        [c[0] + 90, c[1] + 30]
+      ])
+      for (let i = 0; i < 30 && !(await ev("!!document.querySelector('.inkPad .inkChoice')")); i++) await wait(100)
+    }
+    await write()
+    expect(await ev("document.querySelectorAll('.inkPad .inkChoice').length===2"), 'two readings offered')
+    await shot('ink-pad-grapher')
+    await ev("document.querySelector('.inkPad .inkChoice').click()")
+    expect(await ev("geoState.objs.some(o=>o.name==='f'&&o.src==='x^2+1')"), 'the reading should add the function')
+    await ev('modal.close()')
+    // A text started with the pen opens with the pad; letters read one by one come as a word, at the caret.
+    await ev("inkOptions=['b o n j o u r'];textStart([300,300],true)")
+    expect(
+      await ev("!!document.querySelector('#room > .inkPad')&&textEditing.ta.inputMode==='none'"),
+      'no pad for a pen text'
+    )
+    await write()
+    await ev("document.querySelector('.inkPad .inkChoice').click()")
+    expect(await ev("textEditing.o.text==='bonjour'"), 'the reading should go in the text')
+    await ev('textCancel();window.Worker=window._Worker')
+    expect(await ev("!document.querySelector('.inkPad')"), 'the pad should close with the text')
   })
   await check('pages, export and grapher axes', async () => {
     // Clearing keeps the page and its background; a page can be deleted.

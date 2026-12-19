@@ -48,7 +48,15 @@ async function launch(env = { AMPLIO_USER_DATA: data }) {
       ...(process.platform === 'linux' ? ['--no-sandbox'] : [])
     ],
     {
-      env: { ...process.env, AMPLIO_USER_DATA: '', AMPLIO_TEST_PDF: pdf, ELECTRON_ENABLE_LOGGING: '', ...env },
+      // macOS opens full screen in its own space, slow on the CI runners: the tests keep a window there.
+      env: {
+        ...process.env,
+        AMPLIO_USER_DATA: '',
+        AMPLIO_TEST_PDF: pdf,
+        ELECTRON_ENABLE_LOGGING: '',
+        AMPLIO_WINDOWED: process.platform === 'darwin' ? '1' : '',
+        ...env
+      },
       stdio: 'ignore'
     }
   )
@@ -102,10 +110,10 @@ async function launch(env = { AMPLIO_USER_DATA: data }) {
     i++
   )
     await wait(250)
-  // Closing the window quits the app the normal way, so Chromium writes the notebooks to disk.
+  // The header's Quit command ends the app the normal way, so Chromium writes the notebooks to disk.
   const exited = new Promise(r => proc.once('exit', r))
   const close = async () => {
-    await ev('flushSave();setTimeout(()=>window.close(),50)').catch(() => {})
+    await ev('flushSave();setTimeout(()=>amplioDesktop.quit(),50)').catch(() => {})
     if ((await Promise.race([exited.then(() => true), wait(8000)])) !== true) proc.kill()
     ws.close()
   }
@@ -130,6 +138,16 @@ try {
   await check('opens as a desktop app', async () => {
     expect(await app.ev('!!window.amplioDesktop&&location.origin'), 'no desktop bridge')
     expect(await app.ev("location.href.startsWith('amplio://app/')"), 'wrong origin')
+    expect(await app.ev("!!document.querySelector('#head [data-a=quitApp]')"), 'no Quit button in the header')
+    // Full screen at launch (a window on macOS during the tests).
+    if (process.platform !== 'darwin') {
+      let full = false
+      for (let i = 0; i < 20 && !full; i++) {
+        full = await app.ev('screen.height-innerHeight<=2&&screen.width-innerWidth<=2')
+        if (!full) await wait(200)
+      }
+      expect(full, 'not full screen at launch')
+    }
     expect(
       (await app.ev('navigator.serviceWorker.getRegistrations().then(r=>r.length,()=>0)')) === 0,
       'service worker registered'

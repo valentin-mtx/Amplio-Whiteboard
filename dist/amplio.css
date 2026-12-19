@@ -2715,3 +2715,83 @@ dialog.courseModal {
   display: flex;
   margin-top: 8px;
 }
+
+/* Handwriting pad (math.js inkPad): below the grapher input or a text on the board. */
+.inkPad {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 400px;
+  height: 236px;
+  padding: 8px 10px 10px;
+  color: var(--ink);
+  touch-action: none;
+}
+.inkPadHead {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.inkPadHead b {
+  flex: 1;
+  font-size: 0.86rem;
+}
+.inkPad canvas {
+  flex: 1;
+  min-height: 60px;
+  width: 100%;
+  border: 1.5px dashed var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  cursor: crosshair;
+  touch-action: none;
+}
+.inkPadChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+  align-items: center;
+}
+.inkPadChoices small {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.inkPadChoices button.inkChoice {
+  min-height: 34px;
+  padding: 4px 10px;
+  font-size: 1rem;
+}
+.inkPadGrip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    var(--muted) 50% 58%,
+    transparent 58% 70%,
+    var(--muted) 70% 78%,
+    transparent 78%
+  );
+  opacity: 0.6;
+}
+.geoInRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.geoInRow input {
+  flex: 1;
+  min-width: 0;
+}
+/* Quit button of the desktop app, at the right of the header. */
+#head .quitApp:hover {
+  color: #d83a32;
+}

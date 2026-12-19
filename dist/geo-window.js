@@ -146,9 +146,11 @@ function geoOpen() {
     en('Algebra', 'Algèbre') +
     '</button><button type="button" role="tab" data-g="pane:calc">' +
     en('Calculator', 'Calculatrice') +
-    '</button></div><div class="geoPane" data-pane="alg"><div class="geoInput"><input id="geoInput" autocomplete="off" spellcheck="false" maxlength="240" placeholder="' +
+    '</button></div><div class="geoPane" data-pane="alg"><div class="geoInput"><div class="geoInRow"><input id="geoInput" autocomplete="off" spellcheck="false" maxlength="240" placeholder="' +
     en('Input: f(x) = x^2, a = 2, A = (1, 2)…', 'Saisie : f(x) = x^2, a = 2, A = (1 ; 2)…') +
-    '"><small id="geoErr" role="status"></small>' +
+    '">' +
+    btn('geoInk', 'pen', en('Write by hand', 'Écrire à la main'), 'i geoInkBtn', '', '', 18) +
+    '</div><small id="geoErr" role="status"></small>' +
     '<details class="geoHelp"><summary>' +
     en('Commands', 'Commandes') +
     '</summary><small>' +
@@ -220,19 +222,41 @@ function geoOpen() {
     const el = e.target.closest('[data-g]')
     if (el) geoAction(el.dataset.g)
   }
+  // Enter adds what was typed; a reading of the handwriting pad comes the same way (its LaTeX as a fallback).
+  const submit = (...texts) => {
+    let error
+    for (const t of texts)
+      try {
+        geoPutAll(geoParse(t))
+        input.value = ''
+        err.textContent = ''
+        geoList()
+        geoCtl.draw()
+        geoAnimate()
+        return true
+      } catch (x) {
+        error ??= x
+      }
+    input.value = texts[0]
+    err.textContent = error.message
+    return false
+  }
   input.onkeydown = e => {
     if (e.key !== 'Enter') return
     e.preventDefault()
-    try {
-      geoPutAll(geoParse(input.value))
-      input.value = ''
-      err.textContent = ''
-      geoList()
-      geoCtl.draw()
-      geoAnimate()
-    } catch (x) {
-      err.textContent = x.message
-    }
+    submit(input.value)
+  }
+  // With the pen, a tap on the input opens the handwriting pad instead of the keyboard; the pen button opens it too.
+  const writePad = () =>
+    inkPad({ host: shell, anchor: input, math: true, pick: (text, tex) => submit(geoInkText(tex), tex) })
+  input.onpointerdown = e => {
+    if (e.pointerType !== 'pen') return
+    e.preventDefault()
+    writePad()
+  }
+  shell.querySelector('[data-a=geoInk]').onclick = e => {
+    e.stopPropagation()
+    inkPadNow?.isConnected ? inkPadClose() : writePad()
   }
   input.oninput = () => (err.textContent = '')
   const list = $('#geoList'),
@@ -1251,4 +1275,17 @@ function graphGroups(o) {
       objs: objs.filter((g, i) => set.has(i)).map(g => JSON.parse(JSON.stringify(g)))
     }
   })
+}
+
+// A handwritten reading (LaTeX) → what one would type in the input: f(x)=\frac{1}{x} → f(x)=1/x. The name on the
+// left stays; integrals keep their LaTeX, which the input reads as it is.
+function geoInkText(tex) {
+  const s = String(tex)
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\[,;! ]/g, '')
+    .trim()
+  if (!/[\\{}]/.test(s) || /\\int/.test(s)) return s
+  const conv = t => plotTidy(plotText(t)).replace(/\s+/g, ' ').replace(/\* /g, '*').trim(),
+    m = s.match(/^([A-Za-z]\w*'*(?:\([a-z]\))?\s*=)(.*)$/)
+  return m ? m[1] + conv(m[2]) : conv(s)
 }

@@ -2,6 +2,7 @@ Object.assign(paths, {
   palette: 'M12 3a9 9 0 1 0 0 18c5 0-1-6 4-6h2c6 0 3-12-6-12ZM7 11h.2M10 7.5h.2M15 8h.2M18 11h.2',
   lines: 'M3 5h18M3 10h18M3 15h18M3 20h18',
   exitDoor: 'M11 4H4v16h7M9 12h12l-4-4m4 4-4 4',
+  power: 'M18.4 6.6a9 9 0 1 1-12.8 0M12 2v10',
   folder: 'M3 6a2 2 0 0 1 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM3 10h18',
   file: 'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h4',
   screen: 'M3 4h18v13H3zM8 21h8m-4-4v4M8 12l4-4 4 4m-4-4v6'

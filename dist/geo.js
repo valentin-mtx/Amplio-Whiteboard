@@ -337,7 +337,7 @@ function geoMount(canvas, sc, opt) {
     opt.menu?.(null)
     if (e.button !== 0) {
       const act = e.button === 5 || e.buttons & 32 ? 'erase' : e.button === 2 ? barrelAct : middleAct
-      if (opt.erase && ['rubSmall', 'rub', 'erase'].includes(act)) {
+      if (opt.erase && ['rubStroke', 'rubSmall', 'rub', 'erase'].includes(act)) {
         drag = { erase: true }
         canvas.style.cursor = 'cell'
         erase(px, py)
