@@ -632,9 +632,14 @@ try {
       'dark PNG'
     )
     await shot('export-png-dark')
-    await ev("modal.close();exportPref={look:'day',paper:true};writeLocal(rootKey+'export',exportPref)")
-    // Grapher: a model asks inside the window; a long press on the y-axis stretches it.
-    await ev("geoState=geoBlank();geoOpen();geoTemplate('affine',true);geoTemplate('pyth')")
+    // Grapher opened in the same gesture that closes the export window: the late close event must not empty it.
+    await ev(
+      "modal.close();exportPref={look:'day',paper:true};writeLocal(rootKey+'export',exportPref);geoState=geoBlank();geoOpen()"
+    )
+    await wait(100)
+    expect(await ev('!!geoCtl&&modal.open'), 'the grapher should stay ready after a window closes')
+    // A model asks inside the window; a long press on the y-axis stretches it.
+    await ev("geoTemplate('affine',true);geoTemplate('pyth')")
     expect(
       await ev("!!document.querySelector('.geoAsk')&&geoState.objs.some(o=>o.name==='f')"),
       'the model should ask first'

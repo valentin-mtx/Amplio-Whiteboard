@@ -167,7 +167,7 @@ function geoOpen() {
   geoMenuAt = null
   geoNote = null
   if (!modal.open) modal.showModal()
-  modal.addEventListener('close', geoCleanup, { once: true })
+  onModalClose(geoCleanup)
   geoCtl = geoMount($('#geoCanvas'), geoState, {
     tool: () => geoTool,
     keepHl: true,

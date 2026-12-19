@@ -123,7 +123,7 @@ function texGraphRefresh(src) {
       }
     })
     texCtl.canvas = canvas
-    modal.addEventListener('close', geoCleanup, { once: true })
+    onModalClose(geoCleanup)
     box.querySelector('.geoMiniBar').onclick = e => {
       const m = e.target.closest('[data-m]')?.dataset.m
       if (!m) return

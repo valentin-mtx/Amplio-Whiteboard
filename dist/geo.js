@@ -553,6 +553,16 @@ function geoItem(sc, W, H) {
     w: 0
   }
 }
+// Runs fn when the dialog really closes. The close event comes after close(): when a window closes and another
+// opens at once, the late event finds the dialog open again and is ignored.
+function onModalClose(fn, dialog = $('#modal')) {
+  const done = () => {
+    if (dialog.open) return
+    dialog.removeEventListener('close', done)
+    fn()
+  }
+  dialog.addEventListener('close', done)
+}
 function geoCleanup() {
   cancelAnimationFrame(geoAnimFrame)
   geoAnimFrame = null

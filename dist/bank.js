@@ -1413,7 +1413,7 @@ async function openCourse(ref) {
   modal.querySelectorAll('.courseNav [data-part]').forEach(el => (el.onclick = () => show(el.dataset.part)))
   requestAnimationFrame(() => show(n))
 }
-$('#modal').addEventListener('close', e => e.target.classList.remove('courseModal'))
+$('#modal').addEventListener('close', e => e.target.open || e.target.classList.remove('courseModal'))
 function placeExercise(id, where) {
   const e = bank?.[id]
   if (!e) return
