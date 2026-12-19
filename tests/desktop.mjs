@@ -29,6 +29,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms))
 const failures = [],
   errors = []
 
+// Temporary folders are removed with retries: on macOS, Electron's helper processes may still write there for a
+// moment after the app quits. A folder left behind is only reported.
+function removeDir(dir) {
+  try {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
+  } catch (e) {
+    console.warn('  temporary folder left: ' + dir + ' (' + e.code + ')')
+  }
+}
 async function launch(env = { AMPLIO_USER_DATA: data }) {
   const port = 9300 + Math.floor(Math.random() * 500)
   const proc = spawn(
@@ -214,12 +223,12 @@ try {
       } finally {
         app = { close: async () => {} }
         await wait(500)
-        fs.rmSync(beside, { recursive: true, force: true })
+        removeDir(beside)
       }
     })
 } finally {
   await app.close().catch(() => {})
-  fs.rmSync(data, { recursive: true, force: true })
+  removeDir(data)
 }
 if (failures.length) {
   console.error('\nFAIL\n' + failures.join('\n'))
