@@ -1,16 +1,16 @@
 # Confidentialité et RGPD / Privacy
 
-Données stockées par Amplio, où, et comment les effacer. Ce n’est pas un avis juridique.
+Données stockées par Amplio Whiteboard, où, et comment les effacer. Ce n’est pas un avis juridique.
 
-**What data Amplio stores, where, and how to delete it. This is not legal advice.**
+**What data Amplio Whiteboard stores, where, and how to delete it. This is not legal advice.**
 
 ---
 
 ## Français
 
-### Ce que stocke Amplio
+### Ce que stocke Amplio Whiteboard
 
-Amplio fonctionne entièrement sur l’ordinateur, dans le logiciel (ou le navigateur pour le développement) : les données restent sur l’appareil de l’utilisateur.
+Amplio Whiteboard fonctionne entièrement sur l’ordinateur, dans le logiciel (ou le navigateur pour le développement) : les données restent sur l’appareil de l’utilisateur.
 
 | Données | Où | Pourquoi | Comment l’effacer |
 | --- | --- | --- | --- |
@@ -23,9 +23,9 @@ Amplio fonctionne entièrement sur l’ordinateur, dans le logiciel (ou le navig
 
 Dans le logiciel, ces données (cache compris) sont sous Windows dans le sous-dossier `data` du dossier d’installation (par défaut `%LOCALAPPDATA%\Programs\Amplio\data`, ou `%APPDATA%\Amplio` si ce dossier n’est pas accessible en écriture), sous macOS dans `~/Library/Application Support/Amplio`, sous Linux dans `~/.config/Amplio`. Les mises à jour les conservent ; sous Windows, la désinstallation demande s’il faut les supprimer (non par défaut). Supprime ce dossier pour tout effacer.
 
-### Ce qu’Amplio n’envoie jamais
+### Ce qu’Amplio Whiteboard n’envoie jamais
 
-- Aucun serveur Amplio ne reçoit vos données.
+- Aucun serveur Amplio Whiteboard ne reçoit vos données.
 - Aucun compte, cookie, mesure d’audience ni télémétrie.
 - Aucun accès au micro ni à la caméra.
 - La reconnaissance de formules manuscrites est locale : le tracé n’est jamais envoyé à un service distant.
@@ -51,7 +51,7 @@ Les élèves sont souvent mineurs. Pour eux, il est recommandé d’informer les
 
 ### Sauvegarde et portabilité
 
-- **Sauvegarde complète** : le fichier `.amplio` contient tous les cahiers, profils, réglages et documents (Confidentialité > Exporter une sauvegarde / Restaurer). Il se crée et se recharge depuis Amplio. Conservez-le en lieu sûr : il contient les mêmes données personnelles.
+- **Sauvegarde complète** : le fichier `.amplio` contient tous les cahiers, profils, réglages et documents (Confidentialité > Exporter une sauvegarde / Restaurer). Il se crée et se recharge depuis Amplio Whiteboard. Conservez-le en lieu sûr : il contient les mêmes données personnelles.
 - **Export PDF** : le PDF du cours, envoyé à l’élève par e-mail, ne contient pas les notes privées du professeur.
 
 ### Contact
@@ -62,9 +62,9 @@ Pour une question de confidentialité, ouvre un ticket (Issues) sur le dépôt G
 
 ## English
 
-### What Amplio stores
+### What Amplio Whiteboard stores
 
-Amplio runs entirely on the computer, in the desktop app (or a browser for development); data stays on the user’s device. In the desktop app it lives, cache included, in the `data` subfolder of the install folder on Windows (by default `%LOCALAPPDATA%\Programs\Amplio\data`, or `%APPDATA%\Amplio` when that folder cannot be written), in `~/Library/Application Support/Amplio` on macOS and `~/.config/Amplio` on Linux. Updates keep it; on Windows the uninstaller asks whether to delete it (no by default).
+Amplio Whiteboard runs entirely on the computer, in the desktop app (or a browser for development); data stays on the user’s device. In the desktop app it lives, cache included, in the `data` subfolder of the install folder on Windows (by default `%LOCALAPPDATA%\Programs\Amplio\data`, or `%APPDATA%\Amplio` when that folder cannot be written), in `~/Library/Application Support/Amplio` on macOS and `~/.config/Amplio` on Linux. Updates keep it; on Windows the uninstaller asks whether to delete it (no by default).
 
 - **Notebooks** (pages, strokes, formulas, graphs, text, tutor notes): localStorage, key “tandem-v1” for the sample notebook, keys starting with “tandem-v2:” for the others. Delete the profile or clear the site data in the browser.
 - **Student profiles, goals, homework**: localStorage, keys starting with “tandem-v2:”. Delete a profile and its data in the Confidentiality window, or clear the site data.
@@ -73,9 +73,9 @@ Amplio runs entirely on the computer, in the desktop app (or a browser for devel
 - **Library PDF files, imported PDF pages and pasted images**: IndexedDB, database “Amplio”. Remove the item or page, delete the profile, or clear the site data.
 - **Application files for offline use**: Cache Storage. Clear the site data.
 
-### What Amplio never sends
+### What Amplio Whiteboard never sends
 
-- No Amplio server receives your data. No account, cookie, analytics or telemetry.
+- No Amplio Whiteboard server receives your data. No account, cookie, analytics or telemetry.
 - No access to the microphone or the camera.
 - Handwritten formula recognition runs locally in the browser; strokes are never sent to a remote service.
 - The content security policy (CSP) blocks connections to other sites (`connect-src 'self'`).

@@ -1,30 +1,30 @@
-# Amplio
+# Amplio Whiteboard
 
 **Tableau blanc de maths bilingue pour les cours particuliers.** Écris au stylet, explique, puis donne un exercice en un minimum de gestes. Partage la fenêtre dans Zoom : le cours part chez l’élève en PDF.
 
-Amplio est un logiciel pour Windows (macOS et Linux par l’intégration continue). Pas de compte, de serveur ni de suivi : tes cahiers restent sur ton ordinateur.
+Amplio Whiteboard est un logiciel pour Windows, macOS et Linux. Pas de compte, de serveur ni de suivi : tes cahiers restent sur ton ordinateur.
 
 *English below.*
 
-![Le tableau d’Amplio](docs/captures/01-tableau.png)
+![Le tableau d’Amplio Whiteboard](docs/captures/01-tableau.png)
 
 ## Télécharger
 
-Télécharge `Amplio-Setup-3.3.0.exe` sur la page **[Releases](../../releases)**.
+Télécharge `Amplio-Setup-3.3.1.exe` (Windows), `Amplio-3.3.1.dmg` (macOS) ou `Amplio-3.3.1.AppImage` (Linux) sur la page **[Releases](../../releases)**.
 
 Le setup n’est pas signé. Si Windows affiche « Windows a protégé votre ordinateur » : « Informations complémentaires », puis « Exécuter quand même ».
 
-Variante `Amplio-Setup-3.3.0-sans-modele.exe` : sans le modèle de lecture des formules, dont les auteurs n’indiquent pas la licence ; la fenêtre Formule explique comment l’importer une fois depuis la page d’ink-on.
+Variante `Amplio-Setup-3.3.1-sans-modele.exe` : sans le modèle de lecture des formules, dont les auteurs n’indiquent pas la licence ; la fenêtre Formule explique comment l’importer une fois depuis la page d’ink-on.
 
 Guide complet (vérification, tablette, mise à jour, emplacement des cahiers) : [docs/INSTALLER.md](docs/INSTALLER.md).
 
-## Ce que fait Amplio
+## Ce que fait Amplio Whiteboard
 
 - **Écriture au stylet** : pression et lissage réglables. Tablettes graphiques (XP-Pen, Wacom, Huion…), souris, écran tactile. Les touches de la tablette se règlent en les pressant.
 - **Outils de tableau** : gomme, surligneur, laser, sélection, formes, texte tapé, pages lignées ou quadrillées, import de PDF, images collées, zoom à deux doigts.
 - **Grapheur** dans l’esprit de GeoGebra : fonctions, curseurs animés, figures, tangentes, dérivées, intégrales, sommes de Riemann, axes étirables. 13 modèles de cours du collège à la terminale. Le graphe se pose sur le tableau en vectoriel.
 - **Calculatrice** dans la fenêtre du grapheur : historique, degrés ou radians, fractions.
-- **Formules manuscrites** : encadre une formule, Amplio propose son LaTeX. La reconnaissance tourne sur l’ordinateur.
+- **Formules manuscrites** : encadre une formule, Amplio Whiteboard propose son LaTeX. La reconnaissance tourne sur l’ordinateur.
 - **Programmes et exercices** : programmes officiels français (collège, lycée) et américains (Common Core, AP), banque d’exercices avec recherche, 103 fiches de cours en PDF. Un exercice collé montre ses outils et son corrigé ; épinglé, on peut écrire dessus.
 - **Suivi** : profils d’élèves, objectifs, devoirs, minuteur, mode « cours en direct ».
 - **Export et sauvegarde** : cours en PDF ou page en PNG, sur fond clair ou sombre ; sauvegarde complète dans un fichier `.amplio`.
@@ -37,7 +37,7 @@ Guide complet (vérification, tablette, mise à jour, emplacement des cahiers) :
 
 ## Vie privée
 
-Amplio n’utilise ni micro ni caméra, n’a pas de compte et n’envoie rien sur Internet : sa politique de sécurité bloque toute connexion extérieure. Le professeur reste responsable de ce qu’il note sur ses élèves ; mieux vaut des pseudonymes. Détails : [PRIVACY.md](PRIVACY.md).
+Amplio Whiteboard n’utilise ni micro ni caméra, n’a pas de compte et n’envoie rien sur Internet : sa politique de sécurité bloque toute connexion extérieure. Le professeur reste responsable de ce qu’il note sur ses élèves ; mieux vaut des pseudonymes. Détails : [PRIVACY.md](PRIVACY.md).
 
 ## Pour les développeurs
 
@@ -87,9 +87,9 @@ Zoom, GeoGebra, XP-Pen, Wacom et Huion sont cités à titre descriptif ; le proj
 
 **A bilingual maths whiteboard for one-to-one tutoring.** Write with a pen, explain, then set an exercise in as few gestures as possible. Share the window in Zoom; the lesson goes to the student as a PDF.
 
-Amplio is desktop software for Windows (macOS and Linux builds come from the CI workflow). No account, no server, no tracking: notebooks stay on your computer.
+Amplio Whiteboard is desktop software for Windows, macOS and Linux. No account, no server, no tracking: notebooks stay on your computer.
 
-**Download:** `Amplio-Setup-3.3.0.exe` on the **[Releases](../../releases)** page. The setup is unsigned: on “Windows protected your PC”, click “More info”, then “Run anyway”. Guide: [docs/INSTALLER.md](docs/INSTALLER.md). `Amplio-Setup-3.3.0-sans-modele.exe` leaves out the formula model, whose licence its authors do not state; the Formula window explains how to import it once from the ink-on page.
+**Download:** `Amplio-Setup-3.3.1.exe` (Windows), `Amplio-3.3.1.dmg` (macOS) or `Amplio-3.3.1.AppImage` (Linux) on the **[Releases](../../releases)** page. The setup is unsigned: on “Windows protected your PC”, click “More info”, then “Run anyway”. Guide: [docs/INSTALLER.md](docs/INSTALLER.md). `Amplio-Setup-3.3.1-sans-modele.exe` leaves out the formula model, whose licence its authors do not state; the Formula window explains how to import it once from the ink-on page.
 
 **Code signing policy:** installers are built and tested by GitHub Actions from this repository, with a provenance attestation (`gh attestation verify <file> --repo <owner>/<repo>`). They are not signed yet; once accepted by SignPath Foundation: *Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).* Committers and reviewers: repository members; approver of each signature: the repository owner. Privacy: this program does not transfer any information to other networked systems unless specifically requested by the user. Details: [docs/SIGNATURE.md](docs/SIGNATURE.md).
 

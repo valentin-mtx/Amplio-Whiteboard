@@ -164,7 +164,7 @@ setInterval(clock, 1000)
 function header() {
   document.documentElement.lang = fr ? 'fr' : 'en'
   $('#head').innerHTML =
-    '<div class="brand" aria-label="Amplio"><strong>A</strong>mplio</div>' +
+    '<div class="brand" aria-label="Amplio Whiteboard"><strong>A</strong>mplio</div>' +
     vr +
     btn(
       'lessonMenu',
@@ -650,7 +650,7 @@ async function printLesson() {
       const ink = inkLayer(p, box, s, o.look === 'night').toDataURL()
       doc.insertAdjacentHTML(
         'beforeend',
-        '<section><div class="spread"><b>Amplio · ' +
+        '<section><div class="spread"><b>Amplio Whiteboard · ' +
           esc(lessonName()) +
           '</b><span>' +
           esc(day) +
@@ -692,7 +692,7 @@ async function printLesson() {
     )
       .then(() => document.fonts?.ready)
       .then(() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 120))))
-      .then(() => amplioDesktop.savePDF('Amplio - ' + lessonName()))
+      .then(() => amplioDesktop.savePDF('Amplio Whiteboard - ' + lessonName()))
       .then(r => {
         if (r?.ok) toast(en('PDF saved', 'PDF enregistré'))
       })
@@ -749,7 +749,7 @@ async function png() {
     lastPng = c
     let url = c.toDataURL(),
       file =
-        'Amplio-' +
+        'Amplio-Whiteboard-' +
         String(lessonName())
           .replace(/[\\/:*?"<>|]+/g, ' ')
           .trim()
@@ -759,7 +759,7 @@ async function png() {
         '.png'
     dialog(
       en('Board preview', 'Aperçu du tableau'),
-      '<img class="pngPreview" alt="Amplio" src="' +
+      '<img class="pngPreview" alt="Amplio Whiteboard" src="' +
         url +
         '"><div class="row pngActs"><a class="savepng" href="' +
         url +
@@ -1080,7 +1080,7 @@ function action(a, el) {
         ['plan', 'book', en('Study plan', 'Objectifs et devoirs')],
         ['themes', 'sun', en('Appearance', 'Apparence')],
         ['privacy', 'lock', en('Local data', 'Confidentialité')],
-        ['about', 'help', en('How to try Amplio', 'Découvrir Amplio')],
+        ['about', 'help', en('How to try Amplio Whiteboard', 'Découvrir Amplio Whiteboard')],
         ['setup', 'settings', en('Pen & shortcuts', 'Stylo et raccourcis')],
         ['rename', 'pen', en('Rename lesson', 'Renommer le cours')],
         ['export', 'download', en('Download lesson', 'Télécharger le cours')],
@@ -1092,7 +1092,7 @@ function action(a, el) {
       break
     case 'about':
       dialog(
-        en('Teaching with Amplio', 'Enseigner avec Amplio'),
+        en('Teaching with Amplio Whiteboard', 'Enseigner avec Amplio Whiteboard'),
         '<p>' +
           en(
             'Hover over a tool for its options. B writes, E erases, X swaps the last two inks. R selects handwritten maths. Ctrl+A selects the whole drawing so you can move or delete it.',

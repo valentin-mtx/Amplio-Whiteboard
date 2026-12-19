@@ -1,6 +1,6 @@
 # Third-party notices / Composants tiers
 
-Amplio is licensed under AGPL-3.0-or-later (see `LICENSE`). The teaching content is licensed under CC BY-SA 4.0 (see `CONTENT-LICENSE`).
+Amplio Whiteboard is licensed under AGPL-3.0-or-later (see `LICENSE`). The teaching content is licensed under CC BY-SA 4.0 (see `CONTENT-LICENSE`).
 
 This file lists the third-party components shipped in `dist/`, with the licence file that applies to each one. Licence and copyright lines were checked by reading the files listed below.
 
@@ -21,7 +21,7 @@ This file lists the third-party components shipped in `dist/`, with the licence 
 | PDF.js qcms glue code | as PDF.js | `dist/pdf/wasm/` | BSD-style licence. Copyright (c) 2025 Mozilla Foundation. | `dist/pdf/wasm/LICENSE_PDFJS_QCMS` |
 | ONNX Runtime Web | 1.24.2 | `dist/engine/ort.wasm.min.mjs`, `dist/engine/ort-wasm-simd-threaded.mjs`, `dist/engine/ort-wasm-simd-threaded.wasm` | MIT. Copyright (c) Microsoft Corporation. The `.wasm` file is not stored in the Git repository: `node tools/modele.cjs` downloads it unchanged from the npm package `onnxruntime-web@1.24.2` and checks its SHA-256 (`tools/modele.json`). | `dist/engine/ONNX-LICENSE.txt` |
 | ONNX Runtime and other bundled notices | as above | `dist/engine/` | Notices list further components (Intel MKL, protobuf, zlib, Eigen under MPL-2.0, pybind11, ONNX and oneDNN under Apache 2.0). The full notices are shipped unchanged with the runtime. | `dist/engine/ThirdPartyNotices.txt` |
-| ink-on | 0.1.0 | `dist/engine/core.js`, `dist/engine/chunks/` (adapted for Amplio) | Apache License 2.0. Copyright 2025 kimseungdae. The adapted file starts with a notice of the Amplio changes (local ONNX Runtime, one WebAssembly thread, canvas in the worker, a missing model file reported instead of cached). | `dist/engine/ink-on-LICENSE.txt` |
+| ink-on | 0.1.0 | `dist/engine/core.js`, `dist/engine/chunks/` (adapted for Amplio Whiteboard) | Apache License 2.0. Copyright 2025 kimseungdae. The adapted file starts with a notice of the Amplio Whiteboard changes (local ONNX Runtime, one WebAssembly thread, canvas in the worker, a missing model file reported instead of cached). | `dist/engine/ink-on-LICENSE.txt` |
 | Caveat (font) | 2.000 | `dist/Caveat_400Regular.ttf`, `dist/Caveat_700Bold.ttf` | SIL Open Font License 1.1. Copyright 2014 The Caveat Project Authors. | `dist/caveat-OFL.txt` |
 | DM Sans (font) | 4.004 | `dist/DMSans_400Regular.ttf`, `dist/DMSans_700Bold.ttf` | SIL Open Font License 1.1. Copyright 2014 The DM Sans Project Authors. | `dist/dm-sans-OFL.txt` |
 | Handwriting recognition model (CoMER architecture, INT8 weights published by ink-on) | ink-on 0.1.0 | `dist/engine/encoder_int8.onnx`, `dist/engine/decoder_int8.onnx`, `dist/engine/vocab.json` | Redistributed unchanged as published in the releases of https://github.com/kimseungdae/ink-on (Apache-2.0 project, copyright 2025 kimseungdae). Neither ink-on nor the original CoMER repository (https://github.com/Green-Wood/CoMER, ECCV 2022, trained on CROHME) states a separate licence for these weights. Rights holders who object can open an issue: the files will be removed. **Not stored in the Git repository**: `node tools/modele.cjs` downloads them from the ink-on release and checks their SHA-256 (`tools/modele.json`). They are only bundled in the built installers and archives, so the source tree contains no file whose licence is undeclared. | `dist/engine/ink-on-LICENSE.txt` |
@@ -34,7 +34,7 @@ The desktop installers bundle Electron (MIT licence, Copyright (c) Electron cont
 
 - **French curricula (programmes de mathématiques).** Source: Bulletin officiel and Éduscol, ministère de l'Éducation nationale. Reuse with the source credited.
 - **Common Core State Standards.** © Copyright 2010 National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.
-- **AP (Advanced Placement).** "AP is a registered trademark of the College Board, which is not affiliated with, and does not endorse, this project." Only summaries written for Amplio are included, not official texts.
+- **AP (Advanced Placement).** "AP is a registered trademark of the College Board, which is not affiliated with, and does not endorse, this project." Only summaries written for Amplio Whiteboard are included, not official texts.
 
 ## Marques
 

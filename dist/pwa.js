@@ -1,6 +1,6 @@
 // Installable app and data safety: service worker (offline use), install button, persistent storage and a
 // complete backup file (.amplio) that moves every notebook, preference and document to another browser or port.
-const APP_VERSION = '3.3.0'
+const APP_VERSION = '3.3.1'
 let installPrompt = null
 // The desktop app (Electron, ../desktop) brings its own engine and data folder: no service worker, nothing to install.
 const desktop = !!window.amplioDesktop
@@ -12,7 +12,12 @@ addEventListener('beforeinstallprompt', e => {
 addEventListener('appinstalled', () => {
   installPrompt = null
   protectStorage()
-  toast(en('Amplio is installed · it also opens offline', 'Amplio est installé · il s’ouvre aussi hors ligne'))
+  toast(
+    en(
+      'Amplio Whiteboard is installed · it also opens offline',
+      'Amplio Whiteboard est installé · il s’ouvre aussi hors ligne'
+    )
+  )
 })
 
 if (!desktop && 'serviceWorker' in navigator && isSecureContext) {
@@ -162,7 +167,7 @@ async function readBackup(file) {
   try {
     b = checkBackup(JSON.parse(await file.text()))
   } catch {
-    toast(en('This file is not an Amplio backup', 'Ce fichier n’est pas une sauvegarde Amplio'))
+    toast(en('This file is not an Amplio Whiteboard backup', 'Ce fichier n’est pas une sauvegarde Amplio Whiteboard'))
     return
   }
   let names = []
@@ -184,8 +189,8 @@ async function readBackup(file) {
       en('documents', 'documents') +
       '</p><p>' +
       en(
-        'It replaces the notebooks, preferences and documents of Amplio in this browser. Export a backup first if you want to keep them.',
-        'Elle remplace les cahiers, réglages et documents d’Amplio dans ce navigateur. Exporte d’abord une sauvegarde pour les garder.'
+        'It replaces the notebooks, preferences and documents of Amplio Whiteboard in this browser. Export a backup first if you want to keep them.',
+        'Elle remplace les cahiers, réglages et documents d’Amplio Whiteboard dans ce navigateur. Exporte d’abord une sauvegarde pour les garder.'
       ) +
       '</p>',
     en('Restore', 'Restaurer'),
@@ -243,8 +248,8 @@ async function dataPanel() {
     (s.usage ? megabytes(s.usage) + en(' used', ' utilisés') + ' · ' : '') +
     (desktop
       ? en(
-          'Kept in the Amplio data folder of this computer',
-          'Conservées dans le dossier de données d’Amplio de cet ordinateur'
+          'Kept in the Amplio Whiteboard data folder of this computer',
+          'Conservées dans le dossier de données d’Amplio Whiteboard de cet ordinateur'
         )
       : s.persisted
         ? en('Storage protected from automatic clean-up', 'Stockage protégé du nettoyage automatique')
@@ -259,7 +264,7 @@ function installPanel() {
   if (desktop)
     return (
       '<small>' +
-      en('Amplio desktop ', 'Amplio pour ordinateur ') +
+      en('Amplio Whiteboard desktop ', 'Amplio Whiteboard pour ordinateur ') +
       APP_VERSION +
       en(' · F11: full screen', ' · F11 : plein écran') +
       '</small>'
@@ -268,8 +273,8 @@ function installPanel() {
     return (
       '<small>' +
       en(
-        'Amplio runs as an installed app and opens offline.',
-        'Amplio fonctionne comme une application installée et s’ouvre hors ligne.'
+        'Amplio Whiteboard runs as an installed app and opens offline.',
+        'Amplio Whiteboard fonctionne comme une application installée et s’ouvre hors ligne.'
       ) +
       '</small>'
     )
@@ -292,8 +297,8 @@ function installPanel() {
           'Pour installer : Fichier › Ajouter au Dock (macOS) ou Partager › Sur l’écran d’accueil (iPad).'
         )
       : en(
-          'To install, open Amplio in Chrome or Edge and use the install icon of the address bar.',
-          'Pour installer, ouvre Amplio dans Chrome ou Edge et utilise l’icône d’installation de la barre d’adresse.'
+          'To install, open Amplio Whiteboard in Chrome or Edge and use the install icon of the address bar.',
+          'Pour installer, ouvre Amplio Whiteboard dans Chrome ou Edge et utilise l’icône d’installation de la barre d’adresse.'
         )) +
     '</small>'
   )

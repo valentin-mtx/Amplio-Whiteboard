@@ -1,5 +1,5 @@
 name: "Idée de fonctionnalité / Feature idea"
-description: "Proposer une amélioration pour Amplio. Suggest an improvement for Amplio."
+description: "Proposer une amélioration pour Amplio Whiteboard. Suggest an improvement for Amplio Whiteboard."
 labels: ["enhancement"]
 body:
   - type: markdown

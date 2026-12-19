@@ -155,7 +155,7 @@ function createWindow() {
     minWidth: 760,
     minHeight: 520,
     show: false,
-    title: 'Amplio',
+    title: 'Amplio Whiteboard',
     backgroundColor: '#ffffff',
     autoHideMenuBar: true,
     icon: path.join(root, 'icons', 'icon-512.png'),
@@ -225,10 +225,10 @@ function createWindow() {
 ipcMain.handle('save-pdf', async (event, name) => {
   const w = BrowserWindow.fromWebContents(event.sender)
   const safe =
-    String(name || 'Amplio')
+    String(name || 'Amplio Whiteboard')
       .replace(/[\\/:*?"<>|]+/g, ' ')
       .trim()
-      .slice(0, 120) || 'Amplio'
+      .slice(0, 120) || 'Amplio Whiteboard'
   const test = process.env.AMPLIO_TEST_PDF
   const { canceled, filePath } = test
     ? { filePath: test }

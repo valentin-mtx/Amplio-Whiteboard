@@ -1,5 +1,5 @@
 name: "Bug / Anomalie"
-description: "Signaler un problème dans Amplio. Report a problem in Amplio."
+description: "Signaler un problème dans Amplio Whiteboard. Report a problem in Amplio Whiteboard."
 labels: ["bug"]
 body:
   - type: markdown

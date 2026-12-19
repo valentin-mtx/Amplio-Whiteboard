@@ -305,8 +305,8 @@ function mathEditor(proposal = '', source = 'LaTeX', lines = [], context = []) {
       ))
     status.innerHTML =
       en(
-        'This copy of Amplio comes without the formula model. Download encoder_int8.onnx, decoder_int8.onnx and vocab.json from ',
-        'Cette copie d’Amplio n’a pas le modèle de lecture des formules. Télécharge encoder_int8.onnx, decoder_int8.onnx et vocab.json depuis '
+        'This copy of Amplio Whiteboard comes without the formula model. Download encoder_int8.onnx, decoder_int8.onnx and vocab.json from ',
+        'Cette copie d’Amplio Whiteboard n’a pas le modèle de lecture des formules. Télécharge encoder_int8.onnx, decoder_int8.onnx et vocab.json depuis '
       ) +
       '<a href="' +
       MODEL_PAGE +

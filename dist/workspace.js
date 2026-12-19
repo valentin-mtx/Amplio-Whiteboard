@@ -25,7 +25,9 @@ if (people === null) {
 const requested = location.hash.split('/')[1] || localStorage.getItem(rootKey + 'recent')
 let pid = people.find(p => p.id === requested)?.id || people[0]?.id
 const person = () => people.find(p => p.id === pid)
-const label = () => person()?.label || en('Student', 'Élève')
+// The example profile shows it is one, also in earlier installs (the stored alias stays 'Léa').
+const shownName = p => (p.demo && p.label === 'Léa' ? 'Léa ' + en('(Example)', '(Exemple)') : p.label)
+const label = () => (person() ? shownName(person()) : en('Student', 'Élève'))
 const keyFor = (k, id = pid) => (k === 'lesson' && id === 'demo' ? 'tandem-v1' : rootKey + id + ':' + k)
 const KEY = keyFor('lesson')
 const getPlan = (id = pid) =>
@@ -93,7 +95,7 @@ function roster() {
             '" type="button"><strong>' +
             initials(p) +
             '</strong><span>' +
-            esc(p.label) +
+            esc(shownName(p)) +
             '<small>' +
             esc(p.level) +
             ' · ' +
@@ -322,8 +324,8 @@ function privacy() {
     en('Local data', 'Confidentialité'),
     '<p>' +
       en(
-        'Amplio does not use a microphone or camera. Screen sharing is managed in Zoom. Anything visible in the shared window may be seen by the student.',
-        'Amplio ne demande aucun accès au micro ou à la caméra. Zoom gère le partage. Tout ce qui apparaît dans la fenêtre partagée est visible par l’élève.'
+        'Amplio Whiteboard does not use a microphone or camera. Screen sharing is managed in Zoom. Anything visible in the shared window may be seen by the student.',
+        'Amplio Whiteboard ne demande aucun accès au micro ou à la caméra. Zoom gère le partage. Tout ce qui apparaît dans la fenêtre partagée est visible par l’élève.'
       ) +
       '</p><p>' +
       en(

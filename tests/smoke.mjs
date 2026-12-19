@@ -127,6 +127,13 @@ try {
   await check('themes and languages', async () => {
     for (const a of ['toggleTheme', 'toggleTheme']) await ev(`action('${a}')`)
     await ev('fr=!fr;all();fr=!fr;all()')
+    // The example profile says it is one, in both languages, without changing the stored alias.
+    expect(
+      await ev(
+        "(()=>{const a=label(),r=[fr,label()];fr=!fr;r.push(label());fr=!fr;return person().label==='Léa'&&/^Léa \\((Exemple|Example)\\)$/.test(a)&&r[1]!==r[2]})()"
+      ),
+      'example profile label'
+    )
   })
   await check('dialogs', async () => {
     for (const a of ['about', 'privacy', 'setup', 'plan', 'roster']) {

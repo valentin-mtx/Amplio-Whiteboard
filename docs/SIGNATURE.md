@@ -1,6 +1,6 @@
 # Signature du logiciel
 
-Le setup Windows d’Amplio n’est pas signé : Windows SmartScreen affiche « Windows a protégé votre ordinateur » aux premiers téléchargements. Cette page explique comment le signer, et ce que chaque solution implique pour la vie privée du mainteneur. Le projet ne publie aucun nom ni contact.
+Le setup Windows d’Amplio Whiteboard n’est pas signé : Windows SmartScreen affiche « Windows a protégé votre ordinateur » aux premiers téléchargements. Cette page explique comment le signer, et ce que chaque solution implique pour la vie privée du mainteneur. Le projet ne publie aucun nom ni contact.
 
 ## Ce qui est prêt
 
@@ -30,7 +30,7 @@ Même signé, un setup gagne la confiance de SmartScreen au fil des télécharge
 
 ## SignPath Foundation (recommandé)
 
-SignPath Foundation signe gratuitement les projets open source sous licence approuvée par l’OSI (Amplio : AGPL-3.0-or-later). Le certificat est au nom de la fondation, qui apparaît comme éditeur ; le nom du mainteneur n’apparaît pas.
+SignPath Foundation signe gratuitement les projets open source sous licence approuvée par l’OSI (Amplio Whiteboard : AGPL-3.0-or-later). Le certificat est au nom de la fondation, qui apparaît comme éditeur ; le nom du mainteneur n’apparaît pas.
 
 Conditions principales (à relire sur https://signpath.org au moment de la demande) :
 
@@ -40,7 +40,7 @@ Conditions principales (à relire sur https://signpath.org au moment de la deman
 - authentification à deux facteurs sur les comptes du projet ;
 - une page « Code signing policy » dans le projet (le README peut la porter).
 
-**Point à signaler dans la demande** : les poids du modèle de lecture des formules (ink-on, architecture CoMER) n’ont pas de licence déclarée par leurs auteurs (voir `THIRD_PARTY_NOTICES.md`). SignPath demande une licence OSI pour tous les composants. La solution est prête : avec la variable `AMPLIO_SANS_MODELE = 1`, le workflow fabrique (et SignPath signe) des installateurs **sans ces poids** (`node tools/desktop.cjs --sans-modele`). Tout ce qu’ils contiennent a alors une licence claire. À la première formule, la fenêtre propose de télécharger les trois fichiers sur la page d’ink-on et de les importer ; Amplio vérifie leur SHA-256 et les garde, sans jamais se connecter lui-même. Si les auteurs d’ink-on déclarent une licence (ticket préparé), revenir au setup complet.
+**Point à signaler dans la demande** : les poids du modèle de lecture des formules (ink-on, architecture CoMER) n’ont pas de licence déclarée par leurs auteurs (voir `THIRD_PARTY_NOTICES.md`). SignPath demande une licence OSI pour tous les composants. La solution est prête : avec la variable `AMPLIO_SANS_MODELE = 1`, le workflow fabrique (et SignPath signe) des installateurs **sans ces poids** (`node tools/desktop.cjs --sans-modele`). Tout ce qu’ils contiennent a alors une licence claire. À la première formule, la fenêtre propose de télécharger les trois fichiers sur la page d’ink-on et de les importer ; Amplio Whiteboard vérifie leur SHA-256 et les garde, sans jamais se connecter lui-même. Si les auteurs d’ink-on déclarent une licence (ticket préparé), revenir au setup complet.
 
 Étapes :
 

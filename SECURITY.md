@@ -41,12 +41,12 @@ In scope:
 ## Hors périmètre / Out of scope
 
 - L’accès physique au navigateur ou à la session de l’ordinateur.
-- Les données non chiffrées au repos : choix de conception, car tout reste dans le navigateur. Amplio n’a pas d’authentification.
+- Les données non chiffrées au repos : choix de conception, car tout reste dans le navigateur. Amplio Whiteboard n’a pas d’authentification.
 
 Out of scope:
 
 - Physical access to the browser or the computer session.
-- Data not encrypted at rest: a design choice, since everything stays in the browser. Amplio has no authentication.
+- Data not encrypted at rest: a design choice, since everything stays in the browser. Amplio Whiteboard has no authentication.
 
 ## Contact
 

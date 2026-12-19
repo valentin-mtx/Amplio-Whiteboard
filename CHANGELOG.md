@@ -2,6 +2,19 @@
 
 Ce fichier suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.3.1] - 2026-12-19
+
+### Modifié
+
+- Le profil d’exemple s’affiche « Léa (Exemple) », aussi dans les installations existantes.
+- Le nom complet « Amplio Whiteboard » dans le logiciel (titre de la fenêtre, menus, messages, noms des PDF et PNG exportés), dans le raccourci et la liste des programmes de Windows, et dans la documentation. Le dossier d’installation et celui des données ne changent pas : les cahiers restent en place.
+- Versions macOS (`.dmg`) et Linux (`.AppImage`) jointes à chaque publication, fabriquées et testées par GitHub Actions.
+
+### Corrigé
+
+- Ouvrir le grapheur juste après la fermeture d’une autre fenêtre ne le vide plus (événement de fermeture tardif).
+- Liste hors ligne identique quelle que soit la fin de ligne des fichiers (Windows ou Git).
+
 ## [3.3.0] - 2026-12-18
 
 ### Ajouté
@@ -31,7 +44,7 @@ Ce fichier suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0
 - Le modèle de lecture des formules et le WebAssembly d’ONNX Runtime ne sont plus dans Git : `node tools/modele.cjs` les télécharge et vérifie leur SHA-256 (`tools/modele.json`). Les fiches PDF ne sont plus dans Git non plus : elles sont jointes à chaque version.
 - Contrôle de la banque d’exercices générée (`node tools/fiches/exercices.cjs --check`) dans les contrôles de version.
 - Les installateurs macOS et Linux sont testés après leur fabrication, dans GitHub Actions. Chaque installateur reçoit une attestation de provenance ; une étiquette de version crée une release en brouillon. Signature Windows prête à brancher : SignPath Foundation ou certificat (docs/SIGNATURE.md).
-- Setup sans les poids du modèle (`Amplio-Setup-<version>-sans-modele.exe`, `node tools/desktop.cjs --sans-modele`) : la fenêtre Formule propose d’importer une fois les trois fichiers publiés par ink-on, reconnus par leur SHA-256 ; Amplio ne se connecte toujours à rien.
+- Setup sans les poids du modèle (`Amplio-Setup-<version>-sans-modele.exe`, `node tools/desktop.cjs --sans-modele`) : la fenêtre Formule propose d’importer une fois les trois fichiers publiés par ink-on, reconnus par leur SHA-256 ; Amplio Whiteboard ne se connecte toujours à rien.
 - Le grapheur est réparti en trois scripts : `geo.js` (objets et vue), `geo-window.js` (fenêtre), `geo-calc.js` (aperçu LaTeX et calculatrice).
 
 ## [3.2.0] - 2026-12-18
@@ -79,7 +92,7 @@ Ce fichier suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0
 - Fenêtre temporaire `tools/infos.py` (Remplir-les-infos.cmd) pour compléter contacts et mentions dans les documents.
 - Zoom et déplacement à deux doigts sur écran tactile ; sur pavé tactile, défilement pour déplacer et pincement pour zoomer.
 - Rappel discret d’exporter une sauvegarde après 14 jours sans sauvegarde.
-- Installation d’Amplio depuis la fenêtre À propos ; ouverture des fichiers `.amplio` par l’application installée (Chrome, Edge).
+- Installation d’Amplio Whiteboard depuis la fenêtre À propos ; ouverture des fichiers `.amplio` par l’application installée (Chrome, Edge).
 - En-têtes de sécurité pour une version hébergée (`dist/_headers`) et intégration continue sur Linux, Windows et macOS.
 - Grapheur enrichi, façon GeoGebra : curseurs animés, commandes Segment, Droite, Vecteur, Cercle, Polygone, Milieu, Tangente, Intégrale (aire colorée), Racine, Extremum, Intersection et Fonction sur un intervalle.
 - Aperçu de graphe pour chaque proposition de formule, et fusion de graphes par glisser-déposer.

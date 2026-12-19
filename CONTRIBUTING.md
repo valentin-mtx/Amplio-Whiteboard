@@ -1,6 +1,6 @@
-# Contribuer à Amplio
+# Contribuer à Amplio Whiteboard
 
-Merci de contribuer à Amplio ! Le projet vise la simplicité : un tableau de maths qui tourne dans le navigateur, sans compilation, sans serveur ni compte.
+Merci de contribuer à Amplio Whiteboard ! Le projet vise la simplicité : un tableau de maths qui tourne dans le navigateur, sans compilation, sans serveur ni compte.
 
 ## Philosophie
 
@@ -117,7 +117,7 @@ Le projet suit le Contributor Covenant 2.1 (`CODE_OF_CONDUCT.md`).
 
 ## English summary
 
-Amplio is a bilingual maths whiteboard for private tutoring. It runs in the browser, with no build step, no npm dependency, no external resource and no telemetry.
+Amplio Whiteboard is a bilingual maths whiteboard for private tutoring. It runs in the browser, with no build step, no npm dependency, no external resource and no telemetry.
 
 - Run locally with `python3 lancer.py` (or the launcher for your system), then open http://127.0.0.1:4173/. For formula reading, download the model once with `node tools/modele.cjs` (not stored in Git; SHA-256 pinned in `tools/modele.json`).
 - Format and lint with `node tools/lint.cjs` (Prettier, ESLint; tools in `tools/lint/`, the app itself needs no npm).

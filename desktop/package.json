@@ -1,10 +1,10 @@
 {
   "name": "amplio-desktop",
   "productName": "Amplio",
-  "version": "3.3.0",
-  "description": "Amplio, tableau blanc de maths pour les cours particuliers",
+  "version": "3.3.1",
+  "description": "Amplio Whiteboard, tableau blanc de maths pour les cours particuliers",
   "license": "AGPL-3.0-or-later",
-  "author": "Les contributeurs d’Amplio",
+  "author": "Les contributeurs d’Amplio Whiteboard",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -20,7 +20,7 @@
   "build": {
     "appId": "org.amplio.desktop",
     "productName": "Amplio",
-    "copyright": "Les contributeurs d’Amplio · AGPL-3.0-or-later",
+    "copyright": "Les contributeurs d’Amplio Whiteboard · AGPL-3.0-or-later",
     "directories": {
       "output": "out",
       "buildResources": "build"
@@ -53,7 +53,7 @@
       {
         "ext": "amplio",
         "name": "Sauvegarde Amplio",
-        "description": "Sauvegarde Amplio",
+        "description": "Sauvegarde Amplio Whiteboard",
         "mimeType": "application/x-amplio-backup",
         "role": "Editor"
       }
@@ -75,7 +75,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Amplio",
+      "shortcutName": "Amplio Whiteboard",
+      "uninstallDisplayName": "Amplio Whiteboard ${version}",
       "artifactName": "Amplio-Setup-${version}.exe",
       "installerLanguages": [
         "fr_FR",
