@@ -1,6 +1,6 @@
 # Amplio Whiteboard
 
-**Tableau blanc de maths bilingue pour les cours particuliers.** Écris au stylet, explique, puis donne un exercice en un minimum de gestes. Partage la fenêtre dans Zoom : le cours part chez l’élève en PDF.
+**Tableau blanc pensé pour les cours particuliers de mathématiques.** Écris au stylet, explique, puis donne un exercice en un minimum de gestes. Partage la fenêtre dans Zoom : le cours part chez l’élève en PDF.
 
 Amplio Whiteboard est un logiciel pour Windows, macOS et Linux. Pas de compte, de serveur ni de suivi : tes cahiers restent sur ton ordinateur.
 
