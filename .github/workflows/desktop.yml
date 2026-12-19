@@ -1,5 +1,5 @@
 # Installateurs du logiciel de bureau pour Windows (.exe), macOS (.dmg) et Linux (.AppImage), puis test de chacun.
-# Se lance à la main (onglet Actions) ou à l’envoi d’une étiquette de version (v3.4.0, etc.).
+# Se lance à la main (onglet Actions) ou à l’envoi d’une étiquette de version (v3.4.1, etc.).
 # - Chaque installateur reçoit une attestation de provenance (actions/attest) : n’importe qui peut vérifier qu’il a
 #   été fabriqué ici, depuis ce code, avec  gh attestation verify <fichier> --repo <propriétaire>/<dépôt>
 # - Avec une étiquette de version, une release en brouillon est créée avec les installateurs et leurs SHA-256 :

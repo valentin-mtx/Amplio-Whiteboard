@@ -2,6 +2,12 @@
 
 Ce fichier suit le format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.4.1] - 2026-12-19
+
+### Corrigé
+
+- Test du logiciel construit sous Linux : le plein écran n’est plus vérifié dans l’écran virtuel de la CI, qui n’a pas de gestionnaire de fenêtres (il l’est toujours sous Windows). Le logiciel est identique à la 3.4.0.
+
 ## [3.4.0] - 2026-12-19
 
 ### Ajouté

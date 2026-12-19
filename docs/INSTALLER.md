@@ -8,32 +8,32 @@ Amplio Whiteboard s’installe comme un logiciel ordinaire. Il embarque son prop
 
 #### Windows
 
-1. Télécharge `Amplio-Setup-3.4.0.exe` et `SHA256SUMS.txt` depuis la page **Releases** du dépôt.
+1. Télécharge `Amplio-Setup-3.4.1.exe` et `SHA256SUMS.txt` depuis la page **Releases** du dépôt.
 2. (Recommandé) Vérifie le fichier, voir plus bas « Vérifier le fichier ».
-3. Double-clique sur `Amplio-Setup-3.4.0.exe`. Si Windows affiche « Windows a protégé votre ordinateur » (le setup n’est pas signé), clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
+3. Double-clique sur `Amplio-Setup-3.4.1.exe`. Si Windows affiche « Windows a protégé votre ordinateur » (le setup n’est pas signé), clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
 4. Choisis le dossier d’installation.
 5. Ouvre Amplio Whiteboard depuis le menu Démarrer ou le raccourci du bureau. F11 passe en plein écran.
 
 #### Vérifier le fichier
 
-Le fichier `SHA256SUMS.txt` contient l’empreinte SHA-256 de `Amplio-Setup-3.4.0.exe`. Dans PowerShell, place-toi dans le dossier où tu as téléchargé les fichiers, puis lance :
+Le fichier `SHA256SUMS.txt` contient l’empreinte SHA-256 de `Amplio-Setup-3.4.1.exe`. Dans PowerShell, place-toi dans le dossier où tu as téléchargé les fichiers, puis lance :
 
 ```
-Get-FileHash .\Amplio-Setup-3.4.0.exe -Algorithm SHA256
+Get-FileHash .\Amplio-Setup-3.4.1.exe -Algorithm SHA256
 ```
 
 Compare la valeur affichée (`Hash`) avec la ligne correspondante de `SHA256SUMS.txt`. Si elles sont identiques, le fichier est intact.
 
-Vérification plus forte, avec l’outil `gh` de GitHub : `gh attestation verify .\Amplio-Setup-3.4.0.exe --repo <propriétaire>/<dépôt>` confirme que le fichier a été fabriqué par le workflow du dépôt, depuis son code (attestation de provenance).
+Vérification plus forte, avec l’outil `gh` de GitHub : `gh attestation verify .\Amplio-Setup-3.4.1.exe --repo <propriétaire>/<dépôt>` confirme que le fichier a été fabriqué par le workflow du dépôt, depuis son code (attestation de provenance).
 
-**Setup sans modèle** (`Amplio-Setup-3.4.0-sans-modele.exe`) : identique, sans les poids du modèle de lecture des formules. À la première formule (touche R), la fenêtre propose de télécharger `encoder_int8.onnx`, `decoder_int8.onnx` et `vocab.json` sur la page d’ink-on, puis de les importer : Amplio Whiteboard vérifie leur empreinte et les garde. Amplio Whiteboard lui-même ne se connecte à rien.
+**Setup sans modèle** (`Amplio-Setup-3.4.1-sans-modele.exe`) : identique, sans les poids du modèle de lecture des formules. À la première formule (touche R), la fenêtre propose de télécharger `encoder_int8.onnx`, `decoder_int8.onnx` et `vocab.json` sur la page d’ink-on, puis de les importer : Amplio Whiteboard vérifie leur empreinte et les garde. Amplio Whiteboard lui-même ne se connecte à rien.
 
 #### macOS et Linux
 
-Télécharge `Amplio-3.4.0.dmg` (macOS) ou `Amplio-3.4.0.AppImage` (Linux) depuis la page **Releases**. Comme le setup Windows, ils sont fabriqués et testés par GitHub Actions (`.github/workflows/desktop.yml`), avec une attestation de provenance.
+Télécharge `Amplio-3.4.1.dmg` (macOS) ou `Amplio-3.4.1.AppImage` (Linux) depuis la page **Releases**. Comme le setup Windows, ils sont fabriqués et testés par GitHub Actions (`.github/workflows/desktop.yml`), avec une attestation de provenance.
 
 - **macOS :** ouvre le fichier `.dmg` et glisse `Amplio.app` dans Applications. La première fois, fais clic droit > Ouvrir (logiciel non signé).
-- **Linux :** rends le fichier `.AppImage` exécutable avec `chmod +x Amplio-3.4.0.AppImage`, puis lance-le.
+- **Linux :** rends le fichier `.AppImage` exécutable avec `chmod +x Amplio-3.4.1.AppImage`, puis lance-le.
 
 ### Où sont mes cahiers
 
@@ -79,32 +79,32 @@ Amplio Whiteboard installs like any program. It includes its own display engine:
 
 #### Windows
 
-1. Download `Amplio-Setup-3.4.0.exe` and `SHA256SUMS.txt` from the **Releases** page of the repository.
+1. Download `Amplio-Setup-3.4.1.exe` and `SHA256SUMS.txt` from the **Releases** page of the repository.
 2. (Recommended) Check the file, see "Check the file" below.
-3. Double-click `Amplio-Setup-3.4.0.exe`. If Windows shows "Windows protected your PC" (the setup is not signed), click **More info**, then **Run anyway**.
+3. Double-click `Amplio-Setup-3.4.1.exe`. If Windows shows "Windows protected your PC" (the setup is not signed), click **More info**, then **Run anyway**.
 4. Choose the install folder.
 5. Open Amplio Whiteboard from the Start menu or the desktop shortcut. F11 switches to full screen.
 
 #### Check the file
 
-`SHA256SUMS.txt` contains the SHA-256 hash of `Amplio-Setup-3.4.0.exe`. In PowerShell, go to the folder where you downloaded the files, then run:
+`SHA256SUMS.txt` contains the SHA-256 hash of `Amplio-Setup-3.4.1.exe`. In PowerShell, go to the folder where you downloaded the files, then run:
 
 ```
-Get-FileHash .\Amplio-Setup-3.4.0.exe -Algorithm SHA256
+Get-FileHash .\Amplio-Setup-3.4.1.exe -Algorithm SHA256
 ```
 
 Compare the `Hash` value with the matching line in `SHA256SUMS.txt`. If they are identical, the file is intact.
 
-Stronger check, with GitHub's `gh` tool: `gh attestation verify .\Amplio-Setup-3.4.0.exe --repo <owner>/<repo>` confirms the file was built by the repository's workflow from its code (provenance attestation).
+Stronger check, with GitHub's `gh` tool: `gh attestation verify .\Amplio-Setup-3.4.1.exe --repo <owner>/<repo>` confirms the file was built by the repository's workflow from its code (provenance attestation).
 
-**Setup without the model** (`Amplio-Setup-3.4.0-sans-modele.exe`): the same, without the formula model weights. At the first formula (R key), the window offers to download `encoder_int8.onnx`, `decoder_int8.onnx` and `vocab.json` from the ink-on page, then to import them: Amplio Whiteboard checks their hashes and keeps them. Amplio Whiteboard itself connects to nothing.
+**Setup without the model** (`Amplio-Setup-3.4.1-sans-modele.exe`): the same, without the formula model weights. At the first formula (R key), the window offers to download `encoder_int8.onnx`, `decoder_int8.onnx` and `vocab.json` from the ink-on page, then to import them: Amplio Whiteboard checks their hashes and keeps them. Amplio Whiteboard itself connects to nothing.
 
 #### macOS and Linux
 
-Download `Amplio-3.4.0.dmg` (macOS) or `Amplio-3.4.0.AppImage` (Linux) from the **Releases** page. Like the Windows setup, they are built and tested by GitHub Actions (`.github/workflows/desktop.yml`), with a provenance attestation.
+Download `Amplio-3.4.1.dmg` (macOS) or `Amplio-3.4.1.AppImage` (Linux) from the **Releases** page. Like the Windows setup, they are built and tested by GitHub Actions (`.github/workflows/desktop.yml`), with a provenance attestation.
 
 - **macOS:** open the `.dmg` and drag `Amplio.app` to Applications. The first time, right-click > Open (the app is not signed).
-- **Linux:** make the `.AppImage` executable with `chmod +x Amplio-3.4.0.AppImage`, then run it.
+- **Linux:** make the `.AppImage` executable with `chmod +x Amplio-3.4.1.AppImage`, then run it.
 
 ### Where are my notebooks
 

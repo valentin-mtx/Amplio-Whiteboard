@@ -1,6 +1,6 @@
 // Installable app and data safety: service worker (offline use), install button, persistent storage and a
 // complete backup file (.amplio) that moves every notebook, preference and document to another browser or port.
-const APP_VERSION = '3.4.0'
+const APP_VERSION = '3.4.1'
 let installPrompt = null
 // The desktop app (Electron, ../desktop) brings its own engine and data folder: no service worker, nothing to install.
 const desktop = !!window.amplioDesktop
