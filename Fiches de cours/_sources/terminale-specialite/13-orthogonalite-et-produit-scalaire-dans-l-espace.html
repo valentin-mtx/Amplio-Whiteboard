@@ -1,0 +1,58 @@
+<h1>Orthogonalité et produit scalaire dans l’espace</h1>
+<p class="intro">Le produit scalaire permet de calculer longueurs, angles et distances dans l’espace, de tester l’orthogonalité et de décrire un plan par une simple équation. L’espace est muni d’un repère orthonormé.</p>
+
+<h2>1. Produit scalaire</h2>
+<div class="def"><p><b>Définition.</b> Le <b>produit scalaire</b> de deux vecteurs $\vec u$ et $\vec v$ est $\vec u\cdot\vec v=\dfrac12\bigl(\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2\bigr)$. Il vaut $0$ si l’un des vecteurs est nul.</p></div>
+<div class="formule"><p><b>Expression en coordonnées</b> (repère orthonormé), avec $\vec u(x\,;y\,;z)$ et $\vec v(x'\,;y'\,;z')$ :</p>
+<p>$\vec u\cdot\vec v=xx'+yy'+zz'$ ; $\|\vec u\|=\sqrt{x^2+y^2+z^2}$ ; $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2+(z_B-z_A)^2}$.</p>
+<p><b>Autres expressions</b> : $\vec u\cdot\vec v=\|\vec u\|\|\vec v\|\cos\theta$ ($\theta$ angle géométrique entre $\vec u$ et $\vec v$ non nuls) ; $\vec u\cdot\vec v=\overrightarrow{OA}\cdot\overrightarrow{OH}$ où $H$ est le projeté orthogonal de $B$ sur $(OA)$, avec $\vec u=\overrightarrow{OA}$ et $\vec v=\overrightarrow{OB}$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Symétrie $\vec u\cdot\vec v=\vec v\cdot\vec u$ ; bilinéarité $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$ et $(k\vec u)\cdot\vec v=k(\vec u\cdot\vec v)$ ; $\vec u\cdot\vec u=\|\vec u\|^2$ ; identité $\|\vec u+\vec v\|^2=\|\vec u\|^2+2\vec u\cdot\vec v+\|\vec v\|^2$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\vec u(1\,;2\,;-1)$ et $\vec w(2\,;0\,;1)$ : $\vec u\cdot\vec w=2+0-1=1$ ; $\|\vec u\|=\sqrt6$, $\|\vec w\|=\sqrt5$ ; $\cos\theta=\dfrac1{\sqrt{30}}\approx0{,}183$ donc $\theta\approx79{,}5^\circ$.</p></div>
+
+<h2>2. Orthogonalité</h2>
+<div class="def"><p><b>Vecteurs orthogonaux.</b> Deux vecteurs $\vec u$ et $\vec v$ sont <b>orthogonaux</b> si et seulement si $\vec u\cdot\vec v=0$.</p></div>
+<div class="def"><p><b>Droites, plans orthogonaux.</b> Deux droites sont orthogonales si leurs vecteurs directeurs le sont (elles ne sont pas forcément sécantes). Une droite $d$ est <b>orthogonale à un plan</b> $\mathcal P$ si elle est orthogonale à toute droite de $\mathcal P$.</p></div>
+<div class="thm"><p><b>Droite orthogonale à un plan.</b> Une droite est orthogonale à un plan si et seulement si un vecteur directeur de la droite est orthogonal à <b>deux vecteurs non colinéaires</b> du plan.</p></div>
+<div class="def"><p><b>Vecteur normal.</b> Un vecteur $\vec n$ non nul est <b>normal</b> à un plan $\mathcal P$ s’il est orthogonal à tout vecteur de $\mathcal P$ (c’est un vecteur directeur d’une droite orthogonale à $\mathcal P$).</p></div>
+
+<h2>3. Équation cartésienne d’un plan</h2>
+<div class="thm"><p><b>Équation cartésienne.</b> Le plan passant par $A(x_A\,;y_A\,;z_A)$ et de vecteur normal $\vec n(a\,;b\,;c)$ est l’ensemble des points $M(x\,;y\,;z)$ tels que $\overrightarrow{AM}\cdot\vec n=0$, soit</p>
+$$ax+by+cz+d=0,\qquad d=-(ax_A+by_A+cz_A).$$
+<p>Réciproquement, toute équation $ax+by+cz+d=0$ avec $(a\,;b\,;c)\neq(0\,;0\,;0)$ est celle d’un plan de vecteur normal $\vec n(a\,;b\,;c)$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Plan par trois points non alignés $A,B,C$ : (1) chercher $\vec n(a\,;b\,;c)$ vérifiant $\vec n\cdot\overrightarrow{AB}=0$ et $\vec n\cdot\overrightarrow{AC}=0$ ; (2) en déduire $d$ avec les coordonnées de $A$. Pour l’<b>intersection d’une droite</b> (paramétrée) <b>et d’un plan</b> (cartésien) : substituer $x,y,z$ en fonction de $t$ dans l’équation du plan et résoudre en $t$.</p></div>
+<div class="prop"><p><b>Positions relatives.</b> Deux plans de vecteurs normaux $\vec n$ et $\vec n'$ sont parallèles si $\vec n$ et $\vec n'$ sont colinéaires, <b>perpendiculaires</b> si $\vec n\cdot\vec n'=0$ ; sinon ils sont sécants suivant une droite.</p></div>
+
+<h2>4. Projeté orthogonal et distance</h2>
+<div class="def"><p><b>Projeté orthogonal.</b> Le projeté orthogonal d’un point $M$ sur un plan $\mathcal P$ est le point $H$ de $\mathcal P$ tel que $(MH)$ soit orthogonale à $\mathcal P$ ; sur une droite $d$, c’est le point $H$ de $d$ tel que $\overrightarrow{MH}$ soit orthogonal à $d$. $MH$ est la <b>distance</b> de $M$ au plan (ou à la droite) : c’est la plus courte des distances de $M$ aux points de $\mathcal P$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Projeté de $M$ sur $\mathcal P$ (équation $ax+by+cz+d=0$) : (1) donner la droite passant par $M$ de vecteur directeur $\vec n$ ; (2) l’intersecter avec $\mathcal P$ ; (3) calculer $MH$. La distance vaut aussi $\dfrac{|ax_M+by_M+cz_M+d|}{\sqrt{a^2+b^2+c^2}}$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\vec u\cdot\vec v=xx'+yy'+zz'=\|\vec u\|\|\vec v\|\cos\theta$ ; orthogonaux $\iff\vec u\cdot\vec v=0$ ; plan : $ax+by+cz+d=0$ avec $\vec n(a\,;b\,;c)$ normal ; droite $\perp$ plan : directeur orthogonal à deux vecteurs non colinéaires du plan ; distance point-plan $=\dfrac{|ax_M+by_M+cz_M+d|}{\sqrt{a^2+b^2+c^2}}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculs de base</h3><p>Dans un repère orthonormé, soit $\vec u(1\,;2\,;-1)$, $\vec v(3\,;-1\,;1)$, $\vec w(2\,;0\,;1)$.</p><ol><li>Montrer que $\vec u$ et $\vec v$ sont orthogonaux.</li><li>Calculer $\|\vec u\|$ et $\|\vec w\|$.</li><li>Calculer l’angle entre $\vec u$ et $\vec w$ (au dixième de degré).</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Plan et projeté orthogonal</h3><p>Soit $\mathcal P$ le plan passant par $A(1\,;0\,;2)$ de vecteur normal $\vec n(2\,;-1\,;3)$.</p><ol><li>Donner une équation cartésienne de $\mathcal P$.</li><li>Le point $B(0\,;1\,;3)$ appartient-il à $\mathcal P$ ?</li><li>Soit $C(3\,;-1\,;5)$. Déterminer une représentation paramétrique de la droite $d$ passant par $C$ et orthogonale à $\mathcal P$.</li><li>Calculer les coordonnées du projeté orthogonal $H$ de $C$ sur $\mathcal P$ et la distance $CH$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Le cube</h3><p>Soit $ABCDEFGH$ un cube d’arête $1$ ; on se place dans le repère orthonormé $(A\,;\overrightarrow{AB},\overrightarrow{AD},\overrightarrow{AE})$. Ainsi $A(0\,;0\,;0)$, $B(1\,;0\,;0)$, $C(1\,;1\,;0)$, $D(0\,;1\,;0)$, $E(0\,;0\,;1)$, $F(1\,;0\,;1)$, $G(1\,;1\,;1)$, $H(0\,;1\,;1)$.</p><ol><li>Montrer que la droite $(AG)$ est orthogonale au plan $(BDE)$.</li><li>En déduire une équation cartésienne du plan $(BDE)$.</li><li>Déterminer les coordonnées du point $K$, intersection de $(AG)$ et du plan $(BDE)$.</li><li>Calculer la distance de $A$ au plan $(BDE)$.</li><li>Vérifier ce résultat en calculant le volume du tétraèdre $ABDE$ de deux manières.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Repère orthonormé : $\vec u\cdot\vec v=xx'+yy'+zz'$ ; $\|\vec u\|=\sqrt{x^2+y^2+z^2}$.</li>
+<li data-sec="1">Angle : $\vec u\cdot\vec v=\|\vec u\|\,\|\vec v\|\cos\theta$.</li>
+<li data-sec="2">Vecteurs orthogonaux : $\vec u\cdot\vec v=0$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $\vec u\cdot\vec v=1\times3+2\times(-1)+(-1)\times1=3-2-1=0$ : $\vec u$ et $\vec v$ sont orthogonaux.</p><p>2. $\|\vec u\|=\sqrt{1+4+1}=\sqrt6$ et $\|\vec w\|=\sqrt{4+0+1}=\sqrt5$.</p><p>3. $\vec u\cdot\vec w=2+0-1=1$, donc $\cos\theta=\dfrac1{\sqrt6\times\sqrt5}=\dfrac1{\sqrt{30}}\approx0{,}1826$ et $\theta\approx79{,}5^\circ$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Équation cartésienne : $ax+by+cz+d=0$, où $\vec n(a\,;b\,;c)$ est normal au plan.</li>
+<li data-sec="3">Constante $d=-(ax_A+by_A+cz_A)$ pour un point $A$ du plan ; un point appartient au plan si ses coordonnées vérifient l’équation.</li>
+<li data-sec="4">Projeté orthogonal : droite passant par le point et dirigée par $\vec n$, puis intersection avec le plan.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $\mathcal P$ : $2x-y+3z+d=0$. Avec $A$ : $2-0+6+d=0$ donc $d=-8$. $\mathcal P$ : $2x-y+3z-8=0$.</p><p>2. $2\times0-1+3\times3-8=0$ : $B\in\mathcal P$.</p><p>3. $d$ : $x=3+2t$, $y=-1-t$, $z=5+3t$ ($t\in\mathbb{R}$), de vecteur directeur $\vec n$.</p><p>4. On substitue : $2(3+2t)-(-1-t)+3(5+3t)-8=6+4t+1+t+15+9t-8=14+14t=0$, donc $t=-1$. $H(1\,;0\,;2)$ (c’est le point $A$). $\overrightarrow{CH}(-2\,;1\,;-3)$ et $CH=\sqrt{4+1+9}=\sqrt{14}\approx3{,}74$. Vérification avec la formule : $\dfrac{|6+1+15-8|}{\sqrt{4+1+9}}=\dfrac{14}{\sqrt{14}}=\sqrt{14}$ ✓.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Droite orthogonale à un plan : orthogonale à deux vecteurs non colinéaires du plan.</li>
+<li data-sec="3">Équation d’un plan à partir d’un vecteur normal : la constante $d$ se trouve avec un point du plan.</li>
+<li data-sec="3">Intersection droite et plan : remplacer $x$, $y$, $z$ par leurs expressions en $t$ dans l’équation du plan.</li>
+<li data-sec="4">Distance d’un point à un plan : $\dfrac{|ax_M+by_M+cz_M+d|}{\sqrt{a^2+b^2+c^2}}$.</li>
+<li>Volume d’une pyramide : $\dfrac13\times$ aire de la base $\times$ hauteur.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $\overrightarrow{AG}(1\,;1\,;1)$, $\overrightarrow{BD}(-1\,;1\,;0)$, $\overrightarrow{BE}(-1\,;0\,;1)$. $\overrightarrow{AG}\cdot\overrightarrow{BD}=-1+1+0=0$ et $\overrightarrow{AG}\cdot\overrightarrow{BE}=-1+0+1=0$. $\overrightarrow{BD}$ et $\overrightarrow{BE}$ ne sont pas colinéaires : $(AG)$ est orthogonale au plan $(BDE)$.</p><p>2. $\overrightarrow{AG}$ est normal au plan : $x+y+z+d=0$. $B(1\,;0\,;0)$ donne $1+d=0$. Équation : $x+y+z-1=0$. (Vérification avec $D$ et $E$ : $0+1+0-1=0$ et $0+0+1-1=0$.)</p><p>3. $(AG)$ : $x=y=z=t$. Dans l’équation : $3t-1=0$, $t=\dfrac13$. $K\left(\dfrac13\,;\dfrac13\,;\dfrac13\right)$.</p><p>4. $K$ est le projeté orthogonal de $A$ sur le plan : $AK=\sqrt{3\times\dfrac19}=\dfrac{\sqrt3}3\approx0{,}577$.</p><p>5. Base $ABD$ rectangle isocèle en $A$ d’aire $\dfrac12$ et hauteur $AE=1$ : $V=\dfrac13\times\dfrac12\times1=\dfrac16$. Avec la base $BDE$ : triangle équilatéral de côté $BD=\sqrt2$ d’aire $\dfrac{\sqrt3}4\times2=\dfrac{\sqrt3}2$ et hauteur $AK$ : $V=\dfrac13\times\dfrac{\sqrt3}2\times\dfrac{\sqrt3}3=\dfrac13\times\dfrac{3}{6}=\dfrac16$ ✓.</p></div>
+</section>

@@ -1,0 +1,9 @@
+﻿Amplio — tableau blanc de maths pour les cours particuliers
+
+Amplio est un logiciel libre, publié sous licence GNU Affero General Public License version 3 ou ultérieure (AGPL-3.0-or-later). Vous pouvez l’utiliser, l’étudier, le modifier et le redistribuer. Une version modifiée que vous diffusez ou mettez en ligne doit rester sous la même licence, avec son code source.
+
+Les fiches de cours et exercices sont sous licence Creative Commons BY-SA 4.0. Les composants tiers (Electron, Chromium, KaTeX, PDF.js, ONNX Runtime, ink-on, polices) gardent leurs propres licences, listées dans THIRD_PARTY_NOTICES.md et LICENSE.txt, dans le dossier d’installation.
+
+Vie privée : Amplio fonctionne sur cet ordinateur. Il n’a ni compte, ni serveur, ni télémétrie, et il n’utilise ni micro ni caméra. Les cahiers, documents et fichiers en cache sont enregistrés dans le sous-dossier « data » du dossier d’installation (par défaut %LOCALAPPDATA%\Programs\Amplio\data). Choisissez donc un dossier où votre session peut écrire ; sinon, Amplio utilise %APPDATA%\Amplio. Les mises à jour conservent ce dossier ; la désinstallation demande s’il faut le supprimer (non par défaut). Exportez une sauvegarde de temps en temps.
+
+Ce logiciel est fourni « tel quel », sans garantie. Texte complet de la licence : https://www.gnu.org/licenses/agpl-3.0.html

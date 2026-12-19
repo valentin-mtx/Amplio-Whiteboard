@@ -1,0 +1,57 @@
+<h1>Statistiques et probabilités</h1>
+<p class="intro">Les statistiques résument une série de données par quelques nombres ; les probabilités mesurent les chances qu’un événement se produise. Ensemble, elles servent à décrire et à prévoir.</p>
+
+<h2>1. Indicateurs de position et de dispersion</h2>
+<div class="def"><p><b>Moyenne.</b> La moyenne d’une série est la somme des valeurs divisée par leur nombre. Si la valeur $x_i$ apparaît avec l’effectif $n_i$, on obtient la <b>moyenne pondérée</b> :</p>
+$$\bar{x}=\dfrac{n_1x_1+n_2x_2+\dots+n_px_p}{n_1+n_2+\dots+n_p}$$</div>
+<div class="def"><p><b>Médiane.</b> Une médiane partage la série ordonnée en deux groupes de même effectif. Pour $N$ valeurs rangées : si $N$ est impair, c’est la valeur centrale ; si $N$ est pair, c’est la moyenne des deux valeurs centrales.</p></div>
+<div class="def"><p><b>Étendue.</b> L’étendue est la différence entre la plus grande et la plus petite valeur : elle mesure la dispersion.</p></div>
+<div class="def"><p><b>Fréquence.</b> La fréquence d’une valeur est son effectif divisé par l’effectif total ; on l’exprime souvent en pourcentage. La somme des fréquences vaut $1$.</p></div>
+
+<h2>2. Probabilités</h2>
+<div class="def"><p><b>Vocabulaire.</b> Une <b>expérience aléatoire</b> a des résultats possibles appelés <b>issues</b>. Un <b>événement</b> est un ensemble d’issues. Sa <b>probabilité</b> est un nombre compris entre $0$ (événement impossible) et $1$ (événement certain).</p></div>
+<div class="prop"><p><b>Équiprobabilité.</b> Quand toutes les issues ont la même probabilité :</p>
+$$P(E)=\dfrac{\text{nombre d’issues favorables à }E}{\text{nombre d’issues possibles}}$$</div>
+<div class="prop"><p><b>Événement contraire.</b> $P(\text{non }E)=1-P(E)$. La somme des probabilités de toutes les issues vaut $1$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> On tire un jeton dans un sac de 20 jetons dont 8 rouges : $P(\text{rouge})=\dfrac{8}{20}=\dfrac25$ ; $P(\text{non rouge})=\dfrac{12}{20}=\dfrac35$.</p></div>
+
+<h2>3. Fréquence et probabilité</h2>
+<div class="remarque"><p><b>Loi des grands nombres (intuition).</b> Quand on répète beaucoup une expérience, la fréquence observée d’un événement se rapproche de sa probabilité, sans jamais lui être garantie égale. Le nouveau programme de 2027 ajoute la notion de fluctuation d’échantillonnage.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Moyenne pondérée $=\dfrac{\sum n_ix_i}{\sum n_i}$ ; médiane : valeur du milieu ; étendue $=$ max $-$ min ; $P(E)=\dfrac{\text{cas favorables}}{\text{cas possibles}}$ ; $0\leq P(E)\leq1$ ; $P(\text{non }E)=1-P(E)$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Une petite série</h3><p>On relève des temps de trajet (en minutes) : $12,\ 15,\ 9,\ 15,\ 18,\ 11,\ 15$. Calculer la moyenne (arrondie au centième), la médiane et l’étendue.</p></div>
+<div class="exercice"><h3>Exercice 2 · Notes pondérées</h3><p>Dans une classe de 20 élèves : 3 ont eu 8, 5 ont eu 11, 8 ont eu 14 et 4 ont eu 17. Calculer la moyenne, la médiane, l’étendue, et la fréquence de la note 14 en pourcentage.</p></div>
+<div class="exercice"><h3>Exercice 3 · Un sac de jetons</h3><p>Un sac contient 8 jetons rouges, 5 bleus et 7 verts. a) Calculer $P(\text{rouge})$, $P(\text{non vert})$. b) Combien de jetons verts faut-il ajouter pour que la probabilité de tirer un jeton vert soit égale à $\dfrac12$ ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Moyenne : somme des valeurs divisée par leur nombre ; avec des effectifs, on utilise la moyenne pondérée.</li>
+<li data-sec="1">Médiane : valeur centrale de la série rangée (nombre impair de valeurs) ou moyenne des deux valeurs centrales (nombre pair).</li>
+<li data-sec="1">Étendue : plus grande valeur moins plus petite valeur.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>Moyenne : $12+15+9+15+18+11+15=95$ et $\dfrac{95}{7}\approx13{,}57$ min.</p>
+<p>Médiane : on range $9,\ 11,\ 12,\ 15,\ 15,\ 15,\ 18$. Il y a 7 valeurs, la médiane est la 4e : <b>15 min</b>.</p>
+<p>Étendue : $18-9=9$ min.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Moyenne pondérée : $\bar x=\dfrac{n_1x_1+\dots+n_px_p}{n_1+\dots+n_p}$.</li>
+<li data-sec="1">Médiane avec des effectifs : repérer les rangs centraux grâce aux effectifs cumulés.</li>
+<li data-sec="1">Fréquence : effectif divisé par effectif total ; pour un pourcentage, multiplier par $100$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>Moyenne : $\dfrac{3\times8+5\times11+8\times14+4\times17}{20}=\dfrac{24+55+112+68}{20}=\dfrac{259}{20}=12{,}95$.</p>
+<p>Médiane : 20 valeurs, on cherche la moyenne des 10e et 11e. Effectifs cumulés : $3$ ; $8$ ; $16$ ; $20$. Les 10e et 11e valeurs sont toutes deux $14$ : médiane $=14$.</p>
+<p>Étendue : $17-8=9$. Fréquence de 14 : $\dfrac{8}{20}=0{,}4=40\,\%$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Équiprobabilité : $P(E)=\dfrac{\text{nombre d’issues favorables}}{\text{nombre d’issues possibles}}$.</li>
+<li data-sec="2">Événement contraire : $P(\text{non }E)=1-P(E)$.</li>
+<li data-fiche="05-proportionnalite-pourcentages" data-sec="1">Produit en croix : $\dfrac ab=\dfrac cd$ donne $a\times d=b\times c$ ; utile pour trouver une inconnue dans une égalité de fractions.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>Il y a $8+5+7=20$ jetons, tous équiprobables.</p>
+<p>a) $P(\text{rouge})=\dfrac{8}{20}=\dfrac25$. « Non vert » est le contraire de « vert » : $P(\text{non vert})=1-\dfrac{7}{20}=\dfrac{13}{20}$.</p>
+<p>b) Avec $x$ jetons verts ajoutés : $\dfrac{7+x}{20+x}=\dfrac12$. Produit en croix : $2(7+x)=20+x$, soit $14+2x=20+x$, donc $x=6$. Vérification : $\dfrac{13}{26}=\dfrac12$. Il faut ajouter <b>6 jetons verts</b>.</p></div>
+</section>

@@ -1,0 +1,10 @@
+{
+  "about": "Heavy files of the formula reader, not stored in Git: node tools/modele.cjs downloads them into dist/engine and checks each SHA-256. Model: CoMER architecture, INT8 weights published by ink-on 0.1.0. Runtime: ONNX Runtime Web 1.24.2 (MIT), file from the npm package.",
+  "dir": "engine",
+  "files": {
+    "encoder_int8.onnx": { "url": "https://github.com/kimseungdae/ink-on/releases/download/v0.1.0/encoder_int8.onnx", "sha256": "272f17c7b120db61db6cd8d77e695d0139144044abd57d9b23284435a5d916fa" },
+    "decoder_int8.onnx": { "url": "https://github.com/kimseungdae/ink-on/releases/download/v0.1.0/decoder_int8.onnx", "sha256": "658901d81ca3aa4b62b0da262e8fe67ebcfdac19cfb52ca2cfd076bebd481088" },
+    "vocab.json": { "url": "https://github.com/kimseungdae/ink-on/releases/download/v0.1.0/vocab.json", "sha256": "6ef75b588049981d2b5b2ceedcc7066dddcbb0c7d04ee2cbfb0ec861f192a850" },
+    "ort-wasm-simd-threaded.wasm": { "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.2/dist/ort-wasm-simd-threaded.wasm", "sha256": "175fabe412fc7fd1376e3178861a47ebfdc30cedb3b2c3f6bb72c37d96c26f73" }
+  }
+}

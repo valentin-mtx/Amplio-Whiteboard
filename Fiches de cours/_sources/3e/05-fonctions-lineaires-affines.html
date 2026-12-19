@@ -1,0 +1,66 @@
+<h1>Fonctions : notion, fonctions linéaires et affines</h1>
+<p class="intro">Une fonction associe à chaque nombre un unique résultat. Elle décrit une dépendance : prix en fonction de la quantité, distance en fonction du temps. Les fonctions linéaires et affines sont les plus simples : leur courbe est une droite.</p>
+
+<h2>1. Notion de fonction</h2>
+<div class="def"><p><b>Définition.</b> Une <b>fonction</b> $f$ associe à chaque nombre $x$ un unique nombre noté $f(x)$. On écrit $f:x\mapsto f(x)$.</p>
+<ul><li>$f(x)$ est l’<b>image</b> de $x$ ;</li><li>$x$ est un <b>antécédent</b> de $f(x)$. Un nombre peut avoir plusieurs antécédents, ou aucun.</li></ul></div>
+<p>Une fonction peut être donnée par une formule, un tableau de valeurs ou une courbe. Dans un repère, la <b>courbe représentative</b> de $f$ est l’ensemble des points $M(x\,;\,f(x))$.</p>
+<div class="methode"><p><b>Méthode.</b> <i>Image</i> : on remplace $x$ dans la formule (ou on lit l’ordonnée sur la courbe). <i>Antécédent d’un nombre $k$</i> : on résout $f(x)=k$ (ou on lit les abscisses des points d’ordonnée $k$).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x^2-3x$. Image de 4 : $f(4)=16-12=4$. Antécédents de 0 : $x(x-3)=0$ donne $x=0$ ou $x=3$.</p></div>
+
+<h2>2. Fonction linéaire</h2>
+<div class="def"><p><b>Définition.</b> Une fonction <b>linéaire</b> est de la forme $f(x)=ax$ ($a$ réel fixé, le <b>coefficient</b>). Elle traduit une situation de <b>proportionnalité</b>.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Sa courbe est une <b>droite passant par l’origine</b> du repère. Le coefficient $a$ se calcule par $a=\dfrac{f(x)}{x}$ (pour $x\neq0$) ; on a $f(1)=a$.</p></div>
+
+<h2>3. Fonction affine</h2>
+<div class="def"><p><b>Définition.</b> Une fonction <b>affine</b> est de la forme $f(x)=ax+b$. $a$ est le <b>coefficient directeur</b> (la pente), $b$ l’<b>ordonnée à l’origine</b> ($f(0)=b$). Si $b=0$, elle est linéaire ; si $a=0$, elle est constante.</p></div>
+<div class="prop"><p><b>Propriété.</b> Sa courbe est une droite. Pour deux points $A(x_A\,;\,y_A)$ et $B(x_B\,;\,y_B)$ avec $x_A\neq x_B$ :</p>
+$$a=\dfrac{y_B-y_A}{x_B-x_A}\qquad b=y_A-a\,x_A$$
+<p>Si $a&gt;0$, $f$ est croissante ; si $a&lt;0$, elle est décroissante.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Droite passant par $A(1\,;\,5)$ et $B(4\,;\,-1)$ : $a=\dfrac{-1-5}{4-1}=-2$ puis $b=5-(-2)\times1=7$. Donc $f(x)=-2x+7$.</p></div>
+<figure><svg viewBox="0 0 220 130" width="220"><line x1="10" y1="100" x2="210" y2="100" stroke="#111"/><line x1="40" y1="125" x2="40" y2="5" stroke="#111"/><line x1="20" y1="115" x2="200" y2="25" stroke="#c8102e" stroke-width="2"/><circle cx="40" cy="105" r="3" fill="#c8102e"/><text x="46" y="118" fill="#111" font-size="10">b</text><text x="150" y="30" fill="#c8102e" font-size="11">y = ax + b</text></svg><figcaption>Droite de coefficient directeur positif ; elle coupe l’axe des ordonnées en $b$.</figcaption></figure>
+<div class="remarque"><p><b>Remarque.</b> Le nouveau programme (rentrée 2028) ajoute en 3e la fonction carré $x\mapsto x^2$ et sa représentation ; les fonctions linéaires et affines restent au programme.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $f(x)=ax$ : proportionnalité, droite passant par l’origine. $f(x)=ax+b$ : droite, $a=\dfrac{\Delta y}{\Delta x}$, $b=f(0)$. Image : on calcule $f(x)$ ; antécédent de $k$ : on résout $f(x)=k$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Images et antécédents</h3>
+<p>Soit $f(x)=x^2-3x$.</p>
+<ol><li>Calculer l’image de $2$ et l’image de $-1$.</li>
+<li>Déterminer les antécédents de $0$ puis de $-2$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Déterminer une fonction</h3>
+<ol><li>La fonction linéaire $g$ vérifie $g(3)=12$. Donner $g(x)$, puis $g(-2)$ et l’antécédent de $30$.</li>
+<li>La fonction affine $h$ vérifie $h(1)=5$ et $h(4)=-1$. Déterminer $h(x)$, puis le nombre $x$ tel que $h(x)=0$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Deux salles de sport</h3>
+<p>La salle A fait payer 8 € par séance. La salle B demande un abonnement de 60 € puis 5 € par séance. Pour $n$ séances, on note $f(n)$ et $g(n)$ les prix à payer dans A et B.</p>
+<ol><li>Exprimer $f(n)$ et $g(n)$. Quelle est la nature de chaque fonction ?</li>
+<li>Calculer le prix de 12 séances dans chaque salle.</li>
+<li>Pour quel nombre de séances les deux prix sont-ils égaux ? Quel est alors ce prix ? Conclure sur le choix de la salle.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Image : remplacer $x$ dans la formule $f(x)$. Antécédent de $k$ : résoudre $f(x)=k$.</li>
+<li data-fiche="04-equations-inequations" data-sec="2">Pour résoudre $f(x)=k$, ramener à $0$ puis factoriser : un produit est nul si l’un de ses facteurs est nul.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<ol><li>$f(2)=4-6=-2$ et $f(-1)=1+3=4$.</li>
+<li>$f(x)=0\iff x(x-3)=0\iff x=0$ ou $x=3$. Antécédents de 0 : $0$ et $3$. $f(x)=-2\iff x^2-3x+2=0$. On remarque que $(x-1)(x-2)=x^2-3x+2$, donc $x=1$ ou $x=2$ : antécédents de $-2$ : $1$ et $2$ (vérification : $f(1)=1-3=-2$ ✓).</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Fonction linéaire $f(x)=ax$ : le coefficient se calcule par $a=\dfrac{f(x)}{x}$, donc $f(1)=a$.</li>
+<li data-sec="2">Proportionnalité : une fonction linéaire traduit une situation proportionnelle.</li>
+<li data-fiche="04-equations-inequations" data-sec="1">Équation du premier degré : on peut diviser les deux membres par un même nombre non nul.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<ol><li>$g(x)=ax$ avec $a=\dfrac{12}{3}=4$ : $g(x)=4x$. $g(-2)=-8$. Antécédent de 30 : $4x=30$ donne $x=7{,}5$.</li>
+<li>$a=\dfrac{-1-5}{4-1}=-2$ ; $b=5-(-2)\times1=7$ ; $h(x)=-2x+7$. Vérification : $h(4)=-8+7=-1$ ✓. $h(x)=0\iff-2x+7=0\iff x=3{,}5$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Fonction affine $f(x)=ax+b$ : $b=f(0)$ est l’ordonnée à l’origine, et $a$ est le coefficient directeur.</li>
+<li data-sec="3">Coefficient directeur : $a=\dfrac{y_B-y_A}{x_B-x_A}$, puis $b=y_A-a\,x_A$.</li>
+<li data-fiche="04-equations-inequations" data-sec="1">Résoudre une équation du premier degré : retrancher les termes en $n$ des deux membres, puis diviser.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<ol><li>$f(n)=8n$ : fonction <b>linéaire</b> (proportionnalité). $g(n)=5n+60$ : fonction <b>affine</b>.</li>
+<li>$f(12)=96$ € et $g(12)=5\times12+60=120$ €. À 12 séances, la salle A est moins chère.</li>
+<li>$8n=5n+60\iff3n=60\iff n=20$. Pour 20 séances le prix est $8\times20=160$ € dans les deux salles. Pour moins de 20 séances, A est moins chère ; pour plus de 20 séances, B est moins chère (la droite de $g$ est moins pentue). Exemple : 30 séances donnent 240 € en A et 210 € en B.</li></ol></div>
+</section>

@@ -1,0 +1,60 @@
+<h1>Fonction exponentielle et logarithme népérien</h1>
+<p class="intro">L’exponentielle modélise les phénomènes dont la vitesse est proportionnelle à la quantité présente (croissance de population, désintégration radioactive). Le logarithme est sa réciproque : il permet de « retrouver l’exposant », par exemple le temps nécessaire pour atteindre un seuil.</p>
+
+<h2>1. La fonction exponentielle</h2>
+<div class="def"><p><b>Définition.</b> La fonction exponentielle, notée $\exp$ ou $x\mapsto e^x$, est l’unique fonction dérivable sur $\mathbb{R}$ égale à sa dérivée et valant $1$ en $0$. On a $e=e^1\approx2{,}718$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour tous réels $x$ et $y$ :</p>
+$$e^{x+y}=e^x\,e^y \qquad e^{-x}=\dfrac1{e^x} \qquad e^{x-y}=\dfrac{e^x}{e^y} \qquad (e^x)^n=e^{nx}$$
+<p>$e^x&gt;0$ pour tout $x$ ; $\exp$ est strictement croissante sur $\mathbb{R}$ ; $e^0=1$ ; $e^x=e^y\iff x=y$ ; $e^x&lt;e^y\iff x&lt;y$.</p></div>
+<div class="formule"><p><b>Dérivée et limites.</b></p>
+$$(e^x)'=e^x \qquad (e^{u})'=u'\,e^{u} \qquad \lim_{x\to-\infty}e^x=0 \qquad \lim_{x\to+\infty}e^x=+\infty$$</div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=e^{-3x+1}$ : $f'(x)=-3\,e^{-3x+1}$.</p></div>
+
+<h2>2. Le logarithme népérien</h2>
+<div class="def"><p><b>Définition.</b> Pour $x&gt;0$, $\ln x$ est l’unique réel $y$ tel que $e^y=x$. Ainsi $\ln$ est définie sur $]0\,;\,+\infty[$ et réciproque de $\exp$ :</p>
+$$e^{\ln x}=x\ (x&gt;0) \qquad \ln(e^x)=x\ (x\in\mathbb{R}) \qquad \ln1=0 \qquad \ln e=1$$</div>
+<div class="prop"><p><b>Propriétés algébriques</b> (pour $a&gt;0$, $b&gt;0$, $n$ entier) :</p>
+$$\ln(ab)=\ln a+\ln b \qquad \ln\dfrac1a=-\ln a \qquad \ln\dfrac ab=\ln a-\ln b \qquad \ln(a^n)=n\ln a$$
+<p>$\ln$ est strictement croissante : $\ln a=\ln b\iff a=b$ et $\ln a&lt;\ln b\iff a&lt;b$. De plus $\ln x&lt;0$ si $0&lt;x&lt;1$ et $\ln x&gt;0$ si $x&gt;1$.</p></div>
+<div class="formule"><p><b>Dérivée et limites.</b></p>
+$$(\ln x)'=\dfrac1x \qquad (\ln u)'=\dfrac{u'}{u}\ (u&gt;0) \qquad \lim_{x\to0^+}\ln x=-\infty \qquad \lim_{x\to+\infty}\ln x=+\infty$$</div>
+
+<h2>3. Croissances comparées</h2>
+<div class="prop"><p><b>Propriété.</b> Pour tout entier $n\geqslant1$ :</p>
+$$\lim_{x\to+\infty}\dfrac{e^x}{x^n}=+\infty \qquad \lim_{x\to+\infty}x^n e^{-x}=0 \qquad \lim_{x\to+\infty}\dfrac{\ln x}{x}=0 \qquad \lim_{x\to0^+}x\ln x=0$$
+<p>L’exponentielle « l’emporte » sur toute puissance de $x$, et toute puissance de $x$ l’emporte sur $\ln x$.</p></div>
+
+<h2>4. Résoudre des équations</h2>
+<div class="methode"><p><b>Méthode.</b></p>
+<ul><li>$e^{u}=a$ (avec $a&gt;0$) $\iff u=\ln a$.</li><li>$\ln u=a$ $\iff u=e^{a}$ (avec la condition $u&gt;0$).</li><li>Pour une équation en $\ln$, <b>donner d’abord le domaine</b>, résoudre, puis rejeter les solutions hors du domaine.</li><li>Pour $a^n=b$ ou $q^n\geqslant s$ (avec $q&gt;1$) : passer au $\ln$, $n\ln q\geqslant\ln s$, donc $n\geqslant\dfrac{\ln s}{\ln q}$ (le sens s’inverse si $\ln q&lt;0$).</li></ul></div>
+<div class="remarque"><p><b>Logarithme décimal.</b> $\log x=\dfrac{\ln x}{\ln10}$ : c’est la fonction des échelles pH, décibels et Richter ; $\log(10^k)=k$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $e^{a+b}=e^ae^b$ ; $\ln(ab)=\ln a+\ln b$ ; $\ln(a^n)=n\ln a$. $(e^u)'=u'e^u$ ; $(\ln u)'=\dfrac{u'}{u}$. $e^x=a\iff x=\ln a$. Croissances comparées : $\dfrac{e^x}{x}\to+\infty$, $\dfrac{\ln x}{x}\to0$, $x\ln x\to0$ (en $0^+$).</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Équations</h3><p>Résoudre dans $\mathbb{R}$ : (a) $e^{2x-1}=5$ ; (b) $\ln(x)+\ln(x+2)=\ln3$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Pic de concentration</h3><p>La concentration (en mg/L) d’une substance dans le sang, $t$ heures après son injection, est $C(t)=5t\,e^{-0{,}5t}$, $t\geqslant0$.</p><ol><li>Montrer que $C'(t)=2{,}5\,(2-t)\,e^{-0{,}5t}$.</li><li>Dresser le tableau de variations de $C$ et donner la concentration maximale (valeur exacte puis arrondie au centième).</li><li>Déterminer $\lim_{t\to+\infty}C(t)$ et interpréter.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Désintégration radioactive</h3><p>Le nombre de noyaux d’un échantillon est $N(t)=N_0\,e^{-\lambda t}$ ($t$ en années). La demi-vie, durée au bout de laquelle la moitié des noyaux a disparu, est de 5 ans.</p><ol><li>Calculer $\lambda$ (valeur exacte puis arrondie à $10^{-3}$).</li><li>Au bout de combien de temps ne reste-t-il que 10 % des noyaux ? (arrondi au dixième d’année)</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="4">$e^{u}=a\iff u=\ln a$ (avec $a>0$).</li>
+<li data-sec="4">$\ln u=a\iff u=e^{a}$, avec la condition $u>0$ : déterminer le domaine d’abord, puis rejeter les solutions hors du domaine.</li>
+<li data-sec="2">Somme de logarithmes : $\ln a+\ln b=\ln(ab)$ ; $\ln a=\ln b\iff a=b$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>(a) $e^{2x-1}=5\iff2x-1=\ln5\iff x=\dfrac{1+\ln5}{2}\approx\mathbf{1{,}305}$.</p><p>(b) Domaine : $x&gt;0$ et $x+2&gt;0$, donc $x&gt;0$. L’équation s’écrit $\ln\big(x(x+2)\big)=\ln3$, soit $x^2+2x=3$, ou $x^2+2x-3=0$. Les racines sont $x=1$ et $x=-3$ (car $(x-1)(x+3)=x^2+2x-3$). Comme $-3$ n’est pas dans le domaine, l’unique solution est $\mathbf{x=1}$. Vérification : $\ln1+\ln3=\ln3$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-fiche="02-derivation-convexite" data-sec="2">Dérivée d’un produit : $(uv)'=u'v+uv'$.</li>
+<li data-sec="1">Dérivée de l’exponentielle : $(e^{u})'=u'\,e^{u}$.</li>
+<li data-sec="3">Limite en $+\infty$ d’un produit $x^n\,e^{-x}$ : appliquer la règle des croissances comparées.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>Avec $u=5t$ et $v=e^{-0{,}5t}$ : $C'(t)=5e^{-0{,}5t}+5t\times(-0{,}5)e^{-0{,}5t}=e^{-0{,}5t}(5-2{,}5t)=2{,}5\,(2-t)\,e^{-0{,}5t}$.</li><li>Comme $e^{-0{,}5t}&gt;0$, $C'(t)$ a le signe de $2-t$.
+<table><tr><th>$t$</th><td>$0$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$C'(t)$</th><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td></td></tr><tr><th>$C$</th><td>$0$</td><td>$\nearrow$</td><td>$10e^{-1}$</td><td>$\searrow$</td><td>$0$</td></tr></table>
+Maximum : $C(2)=10e^{-1}\approx\mathbf{3{,}68}$ mg/L, atteint 2 h après l’injection.</li><li>Posons $X=0{,}5t$ : $C(t)=10\,X\,e^{-X}$ et $X\to+\infty$. Par croissances comparées $Xe^{-X}\to0$, donc $\lim C(t)=0$ : la substance est éliminée à long terme.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">$\ln\left(\dfrac1a\right)=-\ln a$ et $\ln(a^n)=n\ln a$.</li>
+<li data-sec="4">Pour résoudre $e^{u}=a$, isoler l’exponentielle puis prendre le logarithme : $u=\ln a$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Demi-vie : $N(5)=\dfrac{N_0}{2}$, donc $e^{-5\lambda}=\dfrac12$, d’où $-5\lambda=-\ln2$ et $\lambda=\dfrac{\ln2}{5}\approx\mathbf{0{,}139}$ an$^{-1}$.</li><li>On veut $e^{-\lambda t}=0{,}1$, soit $-\lambda t=\ln0{,}1=-\ln10$, donc $t=\dfrac{\ln10}{\lambda}=\dfrac{5\ln10}{\ln2}\approx5\times3{,}3219\approx\mathbf{16{,}6}$ ans.</li></ol></div>
+</section>

@@ -1,0 +1,52 @@
+<h1>Théorème de Thalès dans le triangle</h1>
+<p class="intro">Quand on coupe un triangle par une parallèle à l’un de ses côtés, on obtient un petit triangle qui a la même forme que le grand : les longueurs sont proportionnelles. Cela permet de calculer des longueurs inaccessibles (hauteur d’un arbre, largeur d’une rivière).</p>
+
+<h2>1. La configuration</h2>
+<p>On considère un triangle $ABC$, un point $M$ de la droite $(AB)$ et un point $N$ de la droite $(AC)$ tels que les droites $(MN)$ et $(BC)$ soient <b>parallèles</b>.</p>
+<figure><svg viewBox="0 0 220 150" width="220"><polygon points="110,10 20,130 200,130" fill="none" stroke="#111" stroke-width="2"/><line x1="65" y1="70" x2="155" y2="70" stroke="#c8102e" stroke-width="2"/><text x="106" y="8" font-size="12">A</text><text x="5" y="140" font-size="12">B</text><text x="203" y="140" font-size="12">C</text><text x="46" y="68" font-size="12">M</text><text x="160" y="68" font-size="12">N</text></svg><figcaption>$(MN)$ est parallèle à $(BC)$.</figcaption></figure>
+
+<h2>2. Le théorème</h2>
+<div class="thm"><p><b>Théorème de Thalès.</b> Si $(MN)\parallel(BC)$, alors :</p>
+$$\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$$</div>
+<div class="methode"><p><b>Rédaction.</b> (1) « Dans le triangle $ABC$, $M$ est sur $(AB)$, $N$ est sur $(AC)$ et $(MN)\parallel(BC)$. » (2) « D’après le théorème de Thalès, $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$. » (3) Remplacer par les valeurs connues. (4) Calculer l’inconnue avec un produit en croix.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $AM=3$, $AB=5$, $BC=8$ : $\dfrac{MN}{8}=\dfrac35$, donc $MN=\dfrac{3\times8}{5}=4{,}8$.</p></div>
+<div class="remarque"><p><b>Piège.</b> Les trois rapports ont toujours le sommet $A$ commun et comparent « petite longueur sur grande longueur ». Attention : $\dfrac{AM}{MB}$ n’est pas un rapport du théorème ; on utilise $AB=AM+MB$.</p></div>
+
+<h2>3. Cas particulier et agrandissement</h2>
+<div class="prop"><p><b>Droite des milieux.</b> Si $M$ et $N$ sont les milieux de $[AB]$ et $[AC]$, alors $(MN)\parallel(BC)$ et $MN=\dfrac12BC$ (programme 2027).</p></div>
+<div class="remarque"><p><b>Lien avec les agrandissements.</b> Les longueurs du petit triangle $AMN$ sont celles du grand multipliées par $k=\dfrac{AM}{AB}$. Le coefficient $k$ est le même pour les trois côtés.</p></div>
+<div class="remarque"><p><b>Hors programme de 4e.</b> La réciproque du théorème de Thalès (montrer que deux droites sont parallèles) est étudiée en 3e.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $(MN)\parallel(BC)$ avec $M\in(AB)$ et $N\in(AC)$ : $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$. On résout avec un produit en croix.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Application directe</h3><p>$M$ est sur $[AB]$, $N$ est sur $[AC]$, $(MN)\parallel(BC)$. On donne $AM=3$ cm, $AB=5$ cm, $AN=4{,}2$ cm et $BC=8$ cm. Calculer $AC$ et $MN$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Avec une longueur $MB$</h3><p>Même configuration : $AM=2$ cm, $MB=6$ cm, $AC=12$ cm et $BC=10$ cm. Calculer $AN$ et $MN$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Hauteur d’un arbre</h3><p>Un bâton vertical de 1,5 m projette une ombre de 2 m. Au même moment, l’ombre d’un arbre mesure 9 m. Quelle est la hauteur de l’arbre ? Justifier le parallélisme.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Thalès : si $(MN)\parallel(BC)$, avec $M\in(AB)$ et $N\in(AC)$, alors $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$.</li>
+<li data-fiche="05-proportionnalite-pourcentages" data-sec="1">Produit en croix : $\dfrac ab=\dfrac cd$ donne $a\times d=b\times c$, ce qui permet de trouver une inconnue.</li>
+<li data-sec="2">Piège : le rapport $\dfrac{AM}{MB}$ n’apparaît pas dans le théorème.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>Dans le triangle $ABC$, $M\in(AB)$, $N\in(AC)$ et $(MN)\parallel(BC)$. D’après le théorème de Thalès : $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$, soit $\dfrac35=\dfrac{4{,}2}{AC}=\dfrac{MN}{8}$.</p>
+<p>$AC=\dfrac{4{,}2\times5}{3}=7$ cm et $MN=\dfrac{3\times8}{5}=4{,}8$ cm.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Longueur entière : si $M$ est entre $A$ et $B$, $AB=AM+MB$.</li>
+<li data-sec="2">Les trois rapports ont toujours $A$ en commun : petite longueur sur grande longueur, et ces rapports sont égaux.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>$AB=AM+MB=2+6=8$ cm. Par le théorème de Thalès : $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$, soit $\dfrac28=\dfrac{AN}{12}=\dfrac{MN}{10}$.</p>
+<p>$AN=\dfrac{2\times12}{8}=3$ cm et $MN=\dfrac{2\times10}{8}=2{,}5$ cm.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Deux droites parallèles coupant les côtés d’un même angle : on peut appliquer Thalès dans le grand triangle.</li>
+<li data-sec="2">Thalès : les rapports « petit côté sur grand côté » sont égaux pour chaque couple de côtés correspondants ; on résout par produit en croix.</li>
+<li data-fiche="05-proportionnalite-pourcentages" data-sec="1">Quatrième proportionnelle : $x=\dfrac{b\times c}{a}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>Soit $T$ le bout de l’ombre de l’arbre, $H$ son pied, $S$ son sommet, $B$ le pied du bâton, $P$ son sommet. Le bâton et l’arbre sont tous deux perpendiculaires au sol, donc $(BP)\parallel(HS)$. De plus $B$ est sur $(TH)$ et $P$ sur $(TS)$ (rayons du Soleil alignés avec les sommets).</p>
+<p>D’après le théorème de Thalès dans le triangle $THS$ : $\dfrac{TB}{TH}=\dfrac{BP}{HS}$, soit $\dfrac29=\dfrac{1{,}5}{HS}$. Donc $HS=\dfrac{1{,}5\times9}{2}=6{,}75$ m. L’arbre mesure <b>6,75 m</b>.</p></div>
+</section>

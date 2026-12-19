@@ -1,0 +1,57 @@
+<h1>Calcul intégral</h1>
+<p class="intro">L’intégrale d’une fonction positive mesure l’aire sous sa courbe ; plus généralement, elle « cumule » une grandeur qui varie (distance parcourue à partir de la vitesse, quantité produite…). Elle se calcule à l’aide des primitives.</p>
+
+<h2>1. Intégrale d’une fonction continue</h2>
+<div class="def"><p><b>Définition.</b> Soit $f$ continue sur un intervalle $I$ et $F$ une primitive de $f$ sur $I$. Pour $a$ et $b$ dans $I$, l’<b>intégrale</b> de $f$ entre $a$ et $b$ est le réel</p>
+$$\int_a^bf(x)\,dx=\Bigl[F(x)\Bigr]_a^b=F(b)-F(a).$$
+<p>Ce nombre ne dépend pas de la primitive choisie.</p></div>
+<div class="prop"><p><b>Interprétation géométrique.</b> Si $f\geqslant0$ sur $[a\,;b]$ avec $a\leqslant b$, $\displaystyle\int_a^bf(x)\,dx$ est l’<b>aire</b>, en unités d’aire, du domaine compris entre la courbe de $f$, l’axe des abscisses et les droites $x=a$ et $x=b$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\displaystyle\int_0^2(3x^2-2x+1)\,dx=\bigl[x^3-x^2+x\bigr]_0^2=(8-4+2)-0=6$.</p></div>
+<div class="remarque"><p><b>Remarque.</b> Si $f$ est de signe quelconque, l’intégrale est une aire « algébrique » : les parties sous l’axe comptent négativement. Si $f\leqslant0$ sur $[a\,;b]$, l’aire du domaine vaut $-\displaystyle\int_a^bf$.</p></div>
+
+<h2>2. Propriétés</h2>
+<div class="prop"><p><b>Propriétés.</b> Pour $f$ et $g$ continues et $a$, $b$, $c$ dans $I$ :</p>
+<ul><li>$\displaystyle\int_a^af=0$ et $\displaystyle\int_b^af=-\int_a^bf$ ;</li><li><b>Chasles</b> : $\displaystyle\int_a^bf=\int_a^cf+\int_c^bf$ ;</li><li><b>Linéarité</b> : $\displaystyle\int_a^b(\alpha f+\beta g)=\alpha\int_a^bf+\beta\int_a^bg$ ;</li><li><b>Positivité</b> : si $a\leqslant b$ et $f\geqslant0$ sur $[a\,;b]$, alors $\displaystyle\int_a^bf\geqslant0$ ;</li><li><b>Croissance</b> : si $a\leqslant b$ et $f\leqslant g$ sur $[a\,;b]$, alors $\displaystyle\int_a^bf\leqslant\int_a^bg$.</li></ul></div>
+
+<h2>3. Valeur moyenne</h2>
+<div class="def"><p><b>Définition.</b> La <b>valeur moyenne</b> de $f$ continue sur $[a\,;b]$ ($a&lt;b$) est $\ \mu=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx$.</p></div>
+<div class="prop"><p><b>Encadrement.</b> Si $m\leqslant f\leqslant M$ sur $[a\,;b]$, alors $m(b-a)\leqslant\displaystyle\int_a^bf\leqslant M(b-a)$, donc $m\leqslant\mu\leqslant M$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Valeur moyenne de $x\mapsto x^2$ sur $[0\,;3]$ : $\dfrac13\displaystyle\int_0^3x^2dx=\dfrac13\left[\dfrac{x^3}3\right]_0^3=\dfrac13\times9=3$.</p></div>
+
+<h2>4. Intégration par parties</h2>
+<div class="thm"><p><b>Intégration par parties (IPP).</b> Si $u$ et $v$ sont dérivables à dérivées continues sur $[a\,;b]$ :</p>
+$$\int_a^bu(x)\,v'(x)\,dx=\Bigl[u(x)\,v(x)\Bigr]_a^b-\int_a^bu'(x)\,v(x)\,dx.$$</div>
+<div class="methode"><p><b>Méthode.</b> On choisit $u$ (qu’on dérive) et $v'$ (qu’on intègre) de sorte que $u'v$ soit plus simple que $uv'$. Typiquement : $u=x$ ou $u=\ln x$ (que l’on dérive), $v'=e^x$, $\cos x$ ou $1$. Cette formule découle de la dérivée d’un produit $(uv)'=u'v+uv'$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\displaystyle\int_0^1xe^x\,dx$ : $u=x$, $v'=e^x$ ; $u'=1$, $v=e^x$. Alors $=\bigl[xe^x\bigr]_0^1-\displaystyle\int_0^1e^x\,dx=e-(e-1)=1$.</p></div>
+
+<h2>5. Aire entre deux courbes</h2>
+<div class="prop"><p><b>Aire.</b> Si $f\leqslant g$ sur $[a\,;b]$, l’aire du domaine compris entre les courbes de $f$ et de $g$ et les droites $x=a$ et $x=b$ vaut $\displaystyle\int_a^b\bigl(g(x)-f(x)\bigr)\,dx$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\displaystyle\int_a^bf=F(b)-F(a)$ ; Chasles, linéarité, positivité, croissance ; valeur moyenne $\dfrac1{b-a}\int_a^bf$ ; IPP : $\displaystyle\int_a^buv'=[uv]_a^b-\int_a^bu'v$ ; aire entre deux courbes : $\int(g-f)$ avec $g\geqslant f$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculs directs</h3><p>Calculer :</p><ol><li>$\displaystyle\int_0^2(3x^2-2x+1)\,dx$ ;</li><li>$\displaystyle\int_0^1e^{2x}\,dx$ ;</li><li>$\displaystyle\int_1^e\dfrac1x\,dx$ ;</li><li>$\displaystyle\int_0^\pi\sin x\,dx$ ;</li><li>la valeur moyenne de $f(x)=x^2$ sur $[0\,;3]$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Intégration par parties</h3><ol><li>Calculer $\displaystyle\int_0^1xe^x\,dx$.</li><li>Calculer $\displaystyle\int_1^e\ln x\,dx$ (on pourra prendre $v'=1$).</li><li>Calculer l’aire du domaine délimité par la courbe de $f(x)=xe^x$, l’axe des abscisses et les droites $x=0$ et $x=1$ (unité $2$ cm sur chaque axe).</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Suite d’intégrales</h3><p>Pour tout entier naturel $n$, on pose $I_n=\displaystyle\int_0^1x^ne^x\,dx$.</p><ol><li>Calculer $I_0$.</li><li>À l’aide d’une intégration par parties, montrer que $I_{n+1}=e-(n+1)I_n$. En déduire $I_1$ et $I_2$.</li><li>Montrer que $I_n\geqslant0$ pour tout $n$, puis que $(I_n)$ est décroissante. Que peut-on en déduire ?</li><li>Montrer que $0\leqslant I_n\leqslant\dfrac e{n+1}$ et déterminer la limite de $(I_n)$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">$\displaystyle\int_a^bf=F(b)-F(a)$ où $F$ est une primitive de $f$.</li>
+<li data-fiche="07-primitives-et-equations-differentielles" data-sec="2">Primitives de $e^{ax}$ ou $\cos(ax)$ : $\dfrac{u'}{u}$, $u'e^u$ et $u'\cos u$ sont des formes à reconnaître, avec un facteur constant à corriger.</li>
+<li data-sec="3">Valeur moyenne : $\mu=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $\bigl[x^3-x^2+x\bigr]_0^2=8-4+2=6$.</p><p>2. $\left[\dfrac{e^{2x}}2\right]_0^1=\dfrac{e^2-1}2$.</p><p>3. $\bigl[\ln x\bigr]_1^e=\ln e-\ln1=1$.</p><p>4. $\bigl[-\cos x\bigr]_0^\pi=1-(-1)=2$.</p><p>5. $\dfrac13\bigl[\dfrac{x^3}3\bigr]_0^3=\dfrac13\times9=3$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">Intégration par parties : $\displaystyle\int_a^bu\,v'=\bigl[uv\bigr]_a^b-\displaystyle\int_a^bu'v$ ; $u$ est la fonction que l’on dérive.</li>
+<li data-sec="4">Choisir pour $u$ une fonction qui se simplifie en dérivant (par exemple $x$ ou $\ln x$) et pour $v'$ une fonction qu’on sait intégrer.</li>
+<li data-sec="1">Si $f\geqslant0$ sur $[a\,;b]$, $\displaystyle\int_a^bf$ est une aire ; pour une aire en cm², multiplier par l’aire d’une unité du repère.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $u=x$, $v'=e^x$, donc $u'=1$, $v=e^x$ : $\displaystyle\int_0^1xe^x\,dx=\bigl[xe^x\bigr]_0^1-\int_0^1e^x\,dx=e-(e-1)=1$.</p><p>2. $u=\ln x$, $v'=1$, donc $u'=\dfrac1x$, $v=x$ : $\displaystyle\int_1^e\ln x\,dx=\bigl[x\ln x\bigr]_1^e-\int_1^e1\,dx=e-(e-1)=1$.</p><p>3. $f\geqslant0$ sur $[0\,;1]$, donc l’aire vaut $\displaystyle\int_0^1xe^x\,dx=1$ unité d’aire. Une unité d’aire vaut $2\times2=4\ \mathrm{cm}^2$ : l’aire est $4\ \mathrm{cm}^2$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Intégration par parties répétée : prendre la puissance de $x$ comme $u$ fait baisser son degré à chaque étape.</li>
+<li data-sec="2">Positivité et croissance : si $f\leqslant g$ sur $[a\,;b]$, alors $\displaystyle\int_a^bf\leqslant\int_a^bg$.</li>
+<li data-fiche="02-limites-de-suites" data-sec="4">Théorème des gendarmes : $u_n\leqslant v_n\leqslant w_n$ avec $u_n$ et $w_n$ de même limite donne la limite de $v_n$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $I_0=\displaystyle\int_0^1e^x\,dx=e-1$.</p><p>2. On prend $u=x^{n+1}$ et $v'=e^x$ ; $u'=(n+1)x^n$ et $v=e^x$ : $I_{n+1}=\bigl[x^{n+1}e^x\bigr]_0^1-(n+1)\displaystyle\int_0^1x^ne^x\,dx=e-(n+1)I_n$. Alors $I_1=e-I_0=e-(e-1)=1$ et $I_2=e-2I_1=e-2$.</p><p>3. Sur $[0\,;1]$, $x^ne^x\geqslant0$, donc $I_n\geqslant0$ par positivité. De plus, comme $0\leqslant x\leqslant1$, $x^{n+1}\leqslant x^n$, donc $x^{n+1}e^x\leqslant x^ne^x$ et, par croissance de l’intégrale, $I_{n+1}\leqslant I_n$. La suite est décroissante et minorée par $0$ : elle converge.</p><p>4. Sur $[0\,;1]$, $e^x\leqslant e$ donc $x^ne^x\leqslant ex^n$ et $I_n\leqslant e\displaystyle\int_0^1x^n\,dx=\dfrac e{n+1}$. Comme $\dfrac e{n+1}\to0$, le théorème des gendarmes donne $\lim I_n=0$.</p></div>
+</section>

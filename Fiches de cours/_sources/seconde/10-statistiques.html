@@ -1,0 +1,47 @@
+<h1>Statistiques descriptives et tableaux croisés</h1>
+<p class="intro">Résumer une série de données par quelques nombres (moyenne, médiane, écart type) et un dessin (boîte à moustaches), puis étudier le lien entre deux caractères avec un tableau croisé.</p>
+
+<h2>1. Indicateurs de position</h2>
+<div class="def"><p><b>Moyenne.</b> Pour des valeurs $x_i$ d’effectifs $n_i$ et d’effectif total $N=\sum n_i$ : $\bar x=\dfrac{n_1x_1+n_2x_2+\dots+n_px_p}{N}$. Pour des données regroupées en classes, on remplace $x_i$ par le <b>centre</b> de la classe.</p></div>
+<div class="def"><p><b>Médiane $M_e$.</b> Valeur qui partage la série ordonnée en deux groupes de même effectif (au moins la moitié des valeurs sont $\leqslant M_e$ et au moins la moitié $\geqslant M_e$). Pour une série ordonnée de $N$ valeurs : la valeur de rang $\dfrac{N+1}2$ si $N$ est impair, la moyenne des valeurs de rangs $\dfrac N2$ et $\dfrac N2+1$ sinon. <b>Quartiles</b> : $Q_1$ est la plus petite valeur telle qu’au moins $25\,\%$ des données lui sont inférieures ou égales ; $Q_3$ idem avec $75\,\%$.</p></div>
+
+<h2>2. Indicateurs de dispersion</h2>
+<div class="def"><p><b>Étendue</b> : $\max-\min$. <b>Écart interquartile</b> : $Q_3-Q_1$. <b>Variance</b> : $V=\dfrac{1}{N}\sum n_i(x_i-\bar x)^2$, <b>écart type</b> : $\sigma=\sqrt V$.</p></div>
+<div class="formule"><p>Formule pratique : $V=\dfrac{1}{N}\sum n_ix_i^2-\bar x^{\,2}$.</p></div>
+<div class="remarque"><p><b>Interprétation.</b> La médiane et l’écart interquartile sont peu sensibles aux valeurs extrêmes ; la moyenne et l’écart type le sont. Plus $\sigma$ est petit, plus les données sont groupées autour de la moyenne. En classes, la <b>classe médiane</b> est celle qui contient la médiane.</p></div>
+<div class="def"><p><b>Boîte à moustaches.</b> On trace un rectangle de $Q_1$ à $Q_3$, un trait à la médiane, et des moustaches jusqu’au minimum et au maximum. Elle permet de comparer visuellement deux séries.</p></div>
+<figure><svg viewBox="0 0 260 70" width="260"><line x1="20" y1="35" x2="60" y2="35" stroke="#111"/><rect x="60" y="15" width="90" height="40" fill="none" stroke="#111"/><line x1="100" y1="15" x2="100" y2="55" stroke="#c8102e" stroke-width="2"/><line x1="150" y1="35" x2="240" y2="35" stroke="#111"/><line x1="20" y1="25" x2="20" y2="45" stroke="#111"/><line x1="240" y1="25" x2="240" y2="45" stroke="#111"/><text x="14" y="66" font-size="10">min</text><text x="56" y="66" font-size="10">Q1</text><text x="94" y="66" font-size="10">Me</text><text x="146" y="66" font-size="10">Q3</text><text x="230" y="66" font-size="10">max</text></svg><figcaption>Boîte à moustaches.</figcaption></figure>
+
+<h2>3. Tableau croisé de deux caractères qualitatifs</h2>
+<p>Un tableau croisé donne les effectifs selon deux variables. Les <b>effectifs marginaux</b> sont les totaux des lignes et colonnes. La <b>fréquence marginale</b> est un effectif marginal divisé par le total. La <b>fréquence conditionnelle</b> d’un caractère sachant l’autre se calcule en divisant par le total de la ligne (ou colonne) considérée.</p>
+<div class="exemple"><p><b>Exemple.</b> Sur $200$ élèves dont $120$ filles, $48$ filles et $32$ garçons font de la musique. Fréquence conditionnelle « musique sachant fille » : $\dfrac{48}{120}=0{,}4$. Fréquence marginale « musique » : $\dfrac{80}{200}=0{,}4$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\bar x=\dfrac{\sum n_ix_i}N$ ; médiane et quartiles ; $\sigma=\sqrt{\dfrac1N\sum n_i(x_i-\bar x)^2}$ ; $Q_3-Q_1$ ; boîte à moustaches ; fréquences marginales et conditionnelles dans un tableau croisé.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Série simple</h3><p>Notes : $8,\ 10,\ 10,\ 12,\ 14,\ 16$. Calculer la moyenne, la médiane, l’étendue et l’écart type (arrondi au dixième).</p></div>
+<div class="exercice"><h3>Exercice 2 · Données en classes</h3><p>Temps de trajet (en min) de $50$ salariés : $[0\,;\,10[$ : $8$ ; $[10\,;\,20[$ : $19$ ; $[20\,;\,30[$ : $15$ ; $[30\,;\,40[$ : $8$. Estimer la moyenne et donner la classe médiane.</p></div>
+<div class="exercice"><h3>Exercice 3 · Tableau croisé</h3><p>Dans un club de $80$ personnes, $50$ sont adultes et $30$ mineurs. $20$ adultes et $18$ mineurs pratiquent la natation. Dresser le tableau croisé, puis calculer la fréquence de nageurs parmi les mineurs et la proportion de mineurs parmi les nageurs.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Moyenne pondérée : $\bar x=\dfrac{\sum n_ix_i}N$.</li>
+<li data-sec="1">Médiane : valeur de rang $\dfrac{N+1}2$ si $N$ est impair ; moyenne des rangs $\dfrac N2$ et $\dfrac N2+1$ si $N$ est pair.</li>
+<li data-sec="2">Étendue $=\max-\min$ ; écart type $\sigma=\sqrt V$ avec $V=\dfrac1N\sum n_ix_i^2-\bar x^{\,2}$ (formule pratique).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>Somme $=70$, $N=6$ : $\bar x=\dfrac{70}6\approx11{,}67$. Médiane : $\dfrac{10+12}{2}=11$ (rangs $3$ et $4$). Étendue : $16-8=8$. Variance : $\sum x_i^2=64+100+100+144+196+256=860$, $V=\dfrac{860}6-\left(\dfrac{70}6\right)^2\approx143{,}33-136{,}11=7{,}22$. $\sigma\approx2{,}7$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Données en classes : on remplace chaque valeur par le centre de sa classe pour estimer la moyenne.</li>
+<li data-sec="2">Classe médiane : c’est la classe qui contient la médiane ; les effectifs cumulés permettent de la repérer.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>Centres : $5,15,25,35$. $\bar x=\dfrac{8\times5+19\times15+15\times25+8\times35}{50}=\dfrac{40+285+375+280}{50}=\dfrac{980}{50}=19{,}6$ min. Effectifs cumulés : $8,\ 27,\ 42,\ 50$. La médiane est entre les rangs $25$ et $26$, tous deux dans $[10\,;\,20[$ : c’est la <b>classe médiane</b>.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Effectifs marginaux : totaux des lignes et des colonnes du tableau croisé.</li>
+<li data-sec="3">Fréquence conditionnelle : effectif de la case divisé par le total de la ligne (ou de la colonne) considérée.</li>
+<li data-sec="3">Ne pas confondre « sachant A » et « sachant B » : les dénominateurs ne sont pas les mêmes.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<table><tr><th></th><th>Nageurs</th><th>Non nageurs</th><th>Total</th></tr><tr><th>Adultes</th><td>$20$</td><td>$30$</td><td>$50$</td></tr><tr><th>Mineurs</th><td>$18$</td><td>$12$</td><td>$30$</td></tr><tr><th>Total</th><td>$38$</td><td>$42$</td><td>$80$</td></tr></table>
+<p>Fréquence de nageurs parmi les mineurs : $\dfrac{18}{30}=0{,}6$. Proportion de mineurs parmi les nageurs : $\dfrac{18}{38}\approx0{,}474$. Les deux ne sont pas égales : on ne confond pas « sachant A » et « sachant B ».</p></div>
+</section>

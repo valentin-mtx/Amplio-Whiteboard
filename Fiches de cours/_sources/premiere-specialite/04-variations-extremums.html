@@ -1,0 +1,70 @@
+<h1>Dérivation : variations et extremums</h1>
+<p class="intro">Le signe de la dérivée indique si une fonction monte ou descend. On en déduit le tableau de variations, les maximums et minimums, et l’on résout des problèmes d’optimisation (coût minimal, volume maximal…).</p>
+
+<h2>1. Signe de la dérivée et variations</h2>
+<div class="thm"><p><b>Théorème.</b> Soit $f$ dérivable sur un intervalle $I$.</p>
+<ul><li>Si $f'\geqslant0$ sur $I$, alors $f$ est <b>croissante</b> sur $I$ ;</li><li>si $f'\leqslant0$ sur $I$, alors $f$ est <b>décroissante</b> sur $I$ ;</li><li>si $f'=0$ sur $I$, alors $f$ est <b>constante</b> sur $I$.</li></ul>
+<p>Si $f'&gt;0$ (resp. $&lt;0$) sur $I$, sauf éventuellement en des points isolés, la croissance (resp. décroissance) est stricte.</p></div>
+<div class="remarque"><p><b>Lien géométrique.</b> $f'(x)$ est la pente de la tangente : tangente qui monte, fonction qui croît.</p></div>
+
+<h2>2. Extremums</h2>
+<div class="def"><p><b>Définition.</b> $f(a)$ est un <b>maximum local</b> (resp. <b>minimum local</b>) de $f$ s’il existe un intervalle ouvert contenant $a$ sur lequel $f(x)\leqslant f(a)$ (resp. $f(x)\geqslant f(a)$). C’est un <b>extremum global</b> sur $I$ si l’inégalité est vraie pour tout $x$ de $I$.</p></div>
+<div class="thm"><p><b>Théorème.</b> Soit $f$ dérivable sur un intervalle ouvert $I$ et $a\in I$.</p>
+<ul><li>Si $f$ admet un extremum local en $a$, alors $f'(a)=0$ (tangente horizontale).</li><li>Si $f'$ s’annule <b>en changeant de signe</b> en $a$, alors $f$ admet un extremum local en $a$ : un maximum si $f'$ passe de $+$ à $-$, un minimum si elle passe de $-$ à $+$.</li></ul></div>
+<div class="remarque"><p><b>Attention.</b> $f'(a)=0$ ne suffit pas : pour $f(x)=x^3$, $f'(0)=0$ mais $f$ est croissante sur $\mathbb{R}$ et n’a aucun extremum.</p></div>
+
+<h2>3. Méthode d’étude d’une fonction</h2>
+<div class="methode"><p><b>Méthode.</b></p>
+<ol><li>Déterminer l’ensemble de définition et calculer $f'(x)$.</li><li>Étudier le signe de $f'(x)$ : factoriser, utiliser le second degré (racines, signe), signe de chaque facteur.</li><li>Dresser le tableau de signes de $f'$ et le tableau de variations, en calculant les valeurs aux bornes et aux points où $f'$ s’annule.</li><li>Conclure : extremums, nombre de solutions de $f(x)=k$, tangentes…</li></ol></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x^3-3x$ : $f'(x)=3x^2-3=3(x-1)(x+1)$, positive à l’extérieur de $[-1\,;\,1]$.</p>
+<table><tr><th>$x$</th><th>$-\infty$</th><th>$-1$</th><th>$1$</th><th>$+\infty$</th></tr>
+<tr><td>$f'(x)$</td><td></td><td>$+\ 0\ -$</td><td>$0\ +$</td><td></td></tr>
+<tr><td>$f$</td><td>$\nearrow$</td><td>$2$</td><td>$-2$</td><td>$\nearrow$</td></tr></table>
+<p>Entre les deux : $f$ décroît de $2$ à $-2$. Maximum local $f(-1)=2$, minimum local $f(1)=-2$.</p></div>
+
+<h2>4. Problèmes d’optimisation</h2>
+<div class="methode"><p><b>Méthode.</b> (1) Choisir la variable $x$ et préciser l’intervalle où elle varie ; (2) exprimer la grandeur à optimiser sous forme d’une fonction $f(x)$ ; (3) dresser le tableau de variations de $f$ sur cet intervalle ; (4) répondre à la question posée, avec l’unité.</p></div>
+<figure><svg viewBox="0 0 220 120" width="220"><line x1="10" y1="100" x2="210" y2="100" stroke="#111"/><line x1="30" y1="115" x2="30" y2="5" stroke="#111"/><path d="M30 100 Q80 -30 130 40 T200 105" fill="none" stroke="#c8102e" stroke-width="2"/><line x1="68" y1="16" x2="104" y2="16" stroke="#111" stroke-dasharray="3 3"/><text x="72" y="12" font-size="11">maximum</text></svg><figcaption>$f'$ s’annule en changeant de signe au sommet de la courbe.</figcaption></figure>
+
+<div class="retenir"><p><b>À retenir.</b> $f'\geqslant0\Rightarrow f$ croissante ; $f'\leqslant0\Rightarrow f$ décroissante. Extremum local en $a$ $\Rightarrow f'(a)=0$ ; réciproquement, $f'$ s’annulant <b>avec changement de signe</b> donne un extremum. Étude : $f'$, signe, tableau de variations, conclusion.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Un trinôme</h3><p>Soit $f(x)=x^2-4x+3$ sur $\mathbb{R}$. Calculer $f'$, dresser le tableau de variations et donner l’extremum de $f$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Une fonction cubique</h3><p>Soit $f(x)=2x^3-3x^2-12x+1$ sur $\mathbb{R}$. 1) Calculer $f'(x)$ et la factoriser. 2) Dresser le tableau de variations de $f$. 3) Donner les extremums locaux.</p></div>
+<div class="exercice"><h3>Exercice 3 · Une boîte</h3><p>Dans un carré de carton de 12 cm de côté, on découpe aux quatre coins des carrés de côté $x$ (en cm), puis on replie pour former une boîte sans couvercle. 1) Dans quel intervalle varie $x$ ? 2) Montrer que le volume est $V(x)=4x^3-48x^2+144x$. 3) Déterminer $x$ pour que le volume soit maximal et donner ce volume.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-fiche="03-derivation" data-sec="2">Dérivée d’un polynôme : $(x^n)'=n\,x^{n-1}$, terme à terme.</li>
+<li data-sec="1">Si $f'\geqslant0$ sur $I$, $f$ est croissante ; si $f'\leqslant0$ sur $I$, $f$ est décroissante.</li>
+<li data-sec="2">Extremum : $f'$ s’annule en changeant de signe ; minimum si $f'$ passe de $-$ à $+$.</li>
+<li data-sec="3">Tableau de variations : signe de $f'$, puis flèches et valeurs aux points remarquables.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$f'(x)=2x-4$, qui s’annule en $x=2$ ; $f'(x)&gt;0\iff x&gt;2$. $f(2)=4-8+3=-1$.</p>
+<table><tr><th>$x$</th><th>$-\infty$</th><th>$2$</th><th>$+\infty$</th></tr><tr><td>$f'(x)$</td><td></td><td>$-\ 0\ +$</td><td></td></tr><tr><td>$f$</td><td>$\searrow$</td><td>$-1$</td><td>$\nearrow$</td></tr></table>
+<p>$f$ admet un minimum global égal à $-1$, atteint en $x=2$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-fiche="03-derivation" data-sec="2">Dérivée de $x^3$ : $(x^3)'=3x^2$ ; dérivée de $x^n$ : $n\,x^{n-1}$.</li>
+<li data-fiche="01-second-degre" data-sec="3">Racines d’un trinôme par le discriminant $\Delta=b^2-4ac$.</li>
+<li data-fiche="01-second-degre" data-sec="4">Signe d’un trinôme : celui de $a$ à l’extérieur des racines, celui de $-a$ entre elles.</li>
+<li data-sec="2">Extremum local en $a$ : $f'$ change de signe en $a$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) $f'(x)=6x^2-6x-12=6(x^2-x-2)$. Le trinôme $x^2-x-2$ a pour discriminant $1+8=9$ et pour racines $\dfrac{1-3}{2}=-1$ et $\dfrac{1+3}{2}=2$. Donc $f'(x)=6(x+1)(x-2)$.</p>
+<p>2) $f'$ est positive à l’extérieur de $[-1\,;\,2]$ et négative entre les racines. $f(-1)=-2-3+12+1=8$ et $f(2)=16-12-24+1=-19$.</p>
+<table><tr><th>$x$</th><th>$-\infty$</th><th>$-1$</th><th>$2$</th><th>$+\infty$</th></tr><tr><td>$f'(x)$</td><td></td><td>$+\ 0\ -$</td><td>$0\ +$</td><td></td></tr><tr><td>$f$</td><td>$\nearrow$</td><td>$8$</td><td>$-19$</td><td>$\nearrow$</td></tr></table>
+<p>3) Maximum local $f(-1)=8$ ; minimum local $f(2)=-19$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Problème d’optimisation : choisir $x$, exprimer la grandeur $V(x)$, préciser l’intervalle de variation.</li>
+<li data-sec="3">Étude de $V$ : calculer $V'$, la factoriser, puis étudier son signe.</li>
+<li data-fiche="03-derivation" data-sec="3">Dérivée d’un produit : $(uv)'=u'v+uv'$ ; $[g(ax+b)]'=a\,g'(ax+b)$.</li>
+<li data-sec="2">Maximum : $V'$ passe de $+$ à $-$ en un point, ce point donne un maximum.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) Il faut $x&gt;0$ et que la base $12-2x$ soit positive : $x\in\,]0\,;\,6[$.</p>
+<p>2) La base est un carré de côté $12-2x$ et la hauteur vaut $x$ : $V(x)=x(12-2x)^2=x(144-48x+4x^2)=4x^3-48x^2+144x$.</p>
+<p>3) $V'(x)=12x^2-96x+144=12(x^2-8x+12)=12(x-2)(x-6)$. Sur $]0\,;\,6[$ : $V'(x)&gt;0$ si $x&lt;2$ et $V'(x)&lt;0$ si $x&gt;2$. $V$ croît sur $]0\,;\,2]$ puis décroît sur $[2\,;\,6[$ : le maximum est atteint en $x=2$ et vaut $V(2)=2\times8^2=128$.</p>
+<p>Le volume est maximal pour <b>$x=2$ cm</b> et vaut <b>128 cm³</b>.</p></div>
+</section>

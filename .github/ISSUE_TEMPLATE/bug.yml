@@ -1,0 +1,64 @@
+name: "Bug / Anomalie"
+description: "Signaler un problème dans Amplio. Report a problem in Amplio."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Merci de décrire le problème. N’incluez aucune donnée personnelle d’élève. Thanks for reporting. Do not include any student personal data."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "Que s’est-il passé ? / What happened?"
+      description: "Décrivez le comportement observé et celui attendu. Describe the observed and expected behaviour."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Étapes pour reproduire / Steps to reproduce"
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: "Système / Operating system"
+      options:
+        - "Windows"
+        - "macOS"
+        - "Linux"
+        - "ChromeOS"
+        - "iPadOS"
+        - "Android"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: "Navigateur et version / Browser and version"
+      placeholder: "Chrome 130"
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: "Périphérique / Input device"
+      options:
+        - "Tablette graphique / Graphics tablet"
+        - "Souris / Mouse"
+        - "Écran tactile / Touch screen"
+        - "Stylet d’écran / Screen stylus"
+    validations:
+      required: true
+  - type: input
+    id: tablet-model
+    attributes:
+      label: "Modèle de tablette, si concerné / Tablet model, if relevant"
+      placeholder: "XP-Pen Deco 01 V3"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Confidentialité / Privacy"
+      options:
+        - label: "J’ai retiré toute donnée personnelle d’élève de ce ticket / I have removed any student personal data from this issue"
+          required: true

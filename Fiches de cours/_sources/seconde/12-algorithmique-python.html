@@ -1,0 +1,67 @@
+<h1>Algorithmique et programmation en Python</h1>
+<p class="intro">Un algorithme est une suite d’instructions précises qui résout un problème. On les écrit en Python pour automatiser un calcul, tester des valeurs ou simuler une expérience.</p>
+
+<h2>1. Variables et instructions</h2>
+<p>Une <b>variable</b> est un nom qui désigne une valeur. L’<b>affectation</b> <code>x = 5</code> range la valeur $5$ dans <code>x</code>. Types usuels : entier (<code>int</code>), flottant (<code>float</code>), chaîne (<code>str</code>), booléen (<code>True</code>/<code>False</code>). Opérations : <code>+ - * /</code>, puissance <code>**</code>, quotient entier <code>//</code>, reste <code>%</code>.</p>
+<div class="exemple"><p><b>Exemple.</b> <code>x = 3</code> puis <code>x = x + 2</code> donne <code>x = 5</code> : on lit « nouvelle valeur = ancienne valeur + 2 ».</p></div>
+
+<h2>2. Structures de contrôle</h2>
+<ul>
+<li><b>Condition</b> : <code>if … : … else : …</code> (tests <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>and</code>, <code>or</code>, <code>not</code>) ;</li>
+<li><b>Boucle bornée</b> : <code>for i in range(n):</code> répète $n$ fois, avec <code>i</code> de $0$ à $n-1$ ;</li>
+<li><b>Boucle non bornée</b> : <code>while condition:</code> répète tant que la condition est vraie.</li>
+</ul>
+<p>L’indentation (décalage) délimite les blocs.</p>
+
+<h2>3. Fonctions</h2>
+<div class="def"><p><b>Définition.</b> Une fonction Python s’écrit avec <code>def</code> et renvoie un résultat avec <code>return</code> :</p>
+<pre>def f(x):
+    return 2*x + 1</pre>
+<p>L’appel <code>f(3)</code> renvoie <code>7</code>.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour un seuil (par exemple « à partir de quand dépasse-t-on $1000$ ? ») on utilise un <code>while</code> avec un compteur ; pour parcourir tous les entiers de $1$ à $n$ (somme, test de diviseurs), on utilise un <code>for</code>.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Affectation <code>=</code>, test d’égalité <code>==</code> ; <code>for</code> si on connaît le nombre de tours, <code>while</code> sinon ; une fonction se définit par <code>def</code> et <code>return</code> ; <code>n % d == 0</code> teste si $d$ divise $n$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Lire un programme</h3><p>Que contient <code>s</code> à la fin de ce programme ?</p>
+<pre>s = 0
+for i in range(4):
+    s = s + 2*i</pre></div>
+<div class="exercice"><h3>Exercice 2 · Fonction et seuil</h3><p>Une population de $2000$ habitants augmente de $5\,\%$ par an. Écrire un programme qui renvoie le nombre d’années nécessaires pour dépasser $3000$ habitants. Donner le résultat.</p></div>
+<div class="exercice"><h3>Exercice 3 · Nombre premier</h3><p>Écrire une fonction <code>est_premier(n)</code> qui renvoie <code>True</code> si $n\geqslant2$ est premier. Que renvoie-t-elle pour $n=91$ ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Affectation : $x=x+2$ remplace la valeur de $x$ par son ancienne valeur plus $2$.</li>
+<li data-sec="2">Boucle bornée : <code>for i in range(n)</code> ; <code>i</code> prend les valeurs de $0$ à $n-1$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p><code>i</code> prend les valeurs $0,1,2,3$ ; on ajoute $0+2+4+6$ à <code>s</code>. Donc <code>s = 12</code>.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Boucle non bornée : <code>while condition:</code> répète tant que la condition est vraie.</li>
+<li data-sec="2">Compteur : une variable augmentée de $1$ à chaque tour de boucle.</li>
+<li data-fiche="09-pourcentages-evolutions" data-sec="2">Augmentation de $t\,\%$ : multiplier par $CM=1+\dfrac t{100}$ à chaque année.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><pre>p = 2000
+n = 0
+while p &lt;= 3000:
+    p = p * 1.05
+    n = n + 1
+print(n)</pre>
+<p>On cherche le plus petit $n$ tel que $2000\times1{,}05^n&gt;3000$, soit $1{,}05^n&gt;1{,}5$. Comme $1{,}05^8\approx1{,}477$ et $1{,}05^9\approx1{,}551$, le programme affiche <b>9</b> années.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Fonction : <code>def</code> définit la fonction, <code>return</code> renvoie le résultat.</li>
+<li data-sec="2">Test : <code>if</code> exécute un bloc si la condition est vraie, <code>n % d == 0</code> signifie que $d$ divise $n$.</li>
+<li data-fiche="01-nombres-intervalles" data-sec="2">Nombre premier : on teste les $p$ tels que $p^2\leqslant n$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><pre>def est_premier(n):
+    if n &lt; 2:
+        return False
+    d = 2
+    while d*d &lt;= n:
+        if n % d == 0:
+            return False
+        d = d + 1
+    return True</pre>
+<p>Pour $91$ : $d=7$ vérifie $91\%7==0$ ($91=7\times13$), donc la fonction renvoie <code>False</code>.</p></div>
+</section>

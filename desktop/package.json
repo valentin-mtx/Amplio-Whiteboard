@@ -1,0 +1,114 @@
+{
+  "name": "amplio-desktop",
+  "productName": "Amplio",
+  "version": "3.3.0",
+  "description": "Amplio, tableau blanc de maths pour les cours particuliers",
+  "license": "AGPL-3.0-or-later",
+  "author": "Les contributeurs d’Amplio",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^39.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "org.amplio.desktop",
+    "productName": "Amplio",
+    "copyright": "Les contributeurs d’Amplio · AGPL-3.0-or-later",
+    "directories": {
+      "output": "out",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist",
+        "to": "app",
+        "filter": [
+          "**/*",
+          "!_headers"
+        ]
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "../THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "asar": true,
+    "fileAssociations": [
+      {
+        "ext": "amplio",
+        "name": "Sauvegarde Amplio",
+        "description": "Sauvegarde Amplio",
+        "mimeType": "application/x-amplio-backup",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Amplio",
+      "artifactName": "Amplio-Setup-${version}.exe",
+      "installerLanguages": [
+        "fr_FR",
+        "en_US"
+      ],
+      "language": "1036",
+      "license": "build/licence-installation.txt",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "icon": "build/icon.png"
+    },
+    "dmg": {
+      "artifactName": "Amplio-${version}.dmg"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education",
+      "executableName": "amplio",
+      "icon": "build/icon.png",
+      "artifactName": "Amplio-${version}.${ext}"
+    }
+  }
+}

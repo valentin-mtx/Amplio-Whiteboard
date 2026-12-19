@@ -1,0 +1,66 @@
+<h1>Trigonométrie</h1>
+<p class="intro">Le cosinus et le sinus décrivent la position d’un point qui tourne sur un cercle. Ils servent à modéliser tout phénomène qui se répète : ondes, rotations, marées, courant alternatif.</p>
+
+<h2>1. Cercle trigonométrique et radian</h2>
+<div class="def"><p><b>Cercle trigonométrique.</b> Dans un repère orthonormé $(O\,;\,\vec\imath,\vec\jmath)$, c’est le cercle de centre $O$ et de rayon $1$, orienté dans le sens direct (sens inverse des aiguilles d’une montre).</p></div>
+<div class="def"><p><b>Radian.</b> Un angle de $1$ radian intercepte, sur le cercle trigonométrique, un arc de longueur $1$. Le cercle entier mesure $2\pi$ : $\pi\ \text{rad}=180^\circ$. Conversion : $x\ \text{rad}=\dfrac{180}{\pi}\,x$ degrés. Un angle de $\alpha$ radians intercepte un arc de longueur $\alpha$ (cercle de rayon $1$), ou $r\alpha$ pour un cercle de rayon $r$.</p></div>
+<p><b>Enroulement de la droite réelle.</b> À tout réel $x$ on associe le point $M$ du cercle obtenu en enroulant la droite des réels autour du cercle, $0$ étant en $I(1\,;\,0)$ : les réels $x$ et $x+2k\pi$ ($k\in\mathbb{Z}$) correspondent au même point.</p>
+
+<h2>2. Cosinus et sinus</h2>
+<div class="def"><p><b>Définition.</b> Si $M$ est le point du cercle trigonométrique associé au réel $x$, alors $\cos x$ est l’<b>abscisse</b> de $M$ et $\sin x$ son <b>ordonnée</b> : $M(\cos x\,;\,\sin x)$.</p></div>
+<figure><svg viewBox="0 0 200 200" width="190"><circle cx="100" cy="100" r="80" fill="none" stroke="#111"/><line x1="10" y1="100" x2="190" y2="100" stroke="#111"/><line x1="100" y1="190" x2="100" y2="10" stroke="#111"/><line x1="100" y1="100" x2="140" y2="30.7" stroke="#c8102e" stroke-width="2"/><line x1="140" y1="100" x2="140" y2="30.7" stroke="#c8102e" stroke-dasharray="3 3"/><circle cx="140" cy="30.7" r="3" fill="#c8102e"/><text x="146" y="28" font-size="12">M</text><text x="132" y="115" font-size="12">cos x</text><text x="146" y="70" font-size="12">sin x</text><text x="182" y="94" font-size="12">I</text><path d="M118 100 A18 18 0 0 0 109 84.4" fill="none" stroke="#111"/><text x="120" y="92" font-size="11">x</text></svg><figcaption>Le point $M$ associé à $x$ a pour coordonnées $(\cos x\,;\,\sin x)$.</figcaption></figure>
+<div class="prop"><p><b>Propriétés.</b> Pour tout réel $x$ : $-1\leqslant\cos x\leqslant1$ ; $-1\leqslant\sin x\leqslant1$ ; $\cos^2x+\sin^2x=1$.</p></div>
+<div class="formule"><p><b>Valeurs remarquables.</b></p>
+<table><tr><th>$x$ (rad)</th><th>$0$</th><th>$\dfrac\pi6$</th><th>$\dfrac\pi4$</th><th>$\dfrac\pi3$</th><th>$\dfrac\pi2$</th><th>$\pi$</th></tr>
+<tr><td>$\cos x$</td><td>$1$</td><td>$\dfrac{\sqrt3}{2}$</td><td>$\dfrac{\sqrt2}{2}$</td><td>$\dfrac12$</td><td>$0$</td><td>$-1$</td></tr>
+<tr><td>$\sin x$</td><td>$0$</td><td>$\dfrac12$</td><td>$\dfrac{\sqrt2}{2}$</td><td>$\dfrac{\sqrt3}{2}$</td><td>$1$</td><td>$0$</td></tr></table></div>
+
+<h2>3. Angles associés, parité, périodicité</h2>
+<div class="formule"><p><b>Pour tout réel $x$ :</b></p>
+$$\cos(-x)=\cos x,\quad\sin(-x)=-\sin x\qquad(\text{parité : }\cos\text{ est paire, }\sin\text{ est impaire})$$
+$$\cos(x+2\pi)=\cos x,\quad\sin(x+2\pi)=\sin x\qquad(\text{périodicité }2\pi)$$
+$$\cos(\pi-x)=-\cos x,\quad\sin(\pi-x)=\sin x\qquad\cos(\pi+x)=-\cos x,\quad\sin(\pi+x)=-\sin x$$
+$$\cos\left(\tfrac\pi2-x\right)=\sin x,\quad\sin\left(\tfrac\pi2-x\right)=\cos x$$</div>
+<div class="exemple"><p><b>Exemples.</b> $\cos\dfrac{2\pi}{3}=\cos\left(\pi-\dfrac\pi3\right)=-\dfrac12$ ; $\sin\dfrac{7\pi}{6}=\sin\left(\pi+\dfrac\pi6\right)=-\dfrac12$ ; $\cos\left(-\dfrac\pi4\right)=\dfrac{\sqrt2}{2}$.</p></div>
+
+<h2>4. Courbes et équations</h2>
+<p>La courbe du cosinus est symétrique par rapport à l’axe des ordonnées, celle du sinus par rapport à l’origine ; toutes deux se répètent tous les $2\pi$ et oscillent entre $-1$ et $1$. La courbe du sinus est celle du cosinus décalée de $\dfrac\pi2$ vers la droite.</p>
+<div class="prop"><p><b>Équations.</b> Pour $a$ réel : $\cos x=\cos a\iff x=a+2k\pi$ ou $x=-a+2k\pi$ ($k\in\mathbb{Z}$). $\sin x=\sin a\iff x=a+2k\pi$ ou $x=\pi-a+2k\pi$ ($k\in\mathbb{Z}$).</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre $\cos x=c$ ou $\sin x=c$ sur un intervalle comme $[-\pi\,;\,\pi]$ : reconnaître $c$ comme valeur remarquable, écrire les deux familles de solutions, ne garder que celles qui sont dans l’intervalle. Pour une inéquation, s’aider du cercle ou de la courbe.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\pi\ \text{rad}=180^\circ$. $M(\cos x\,;\,\sin x)$ ; $\cos^2x+\sin^2x=1$. $\cos$ paire, $\sin$ impaire, $2\pi$-périodiques. $\cos(\pi-x)=-\cos x$, $\sin(\pi-x)=\sin x$, $\cos(\frac\pi2-x)=\sin x$. Valeurs en $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Conversions et valeurs exactes</h3><p>1) Convertir $150^\circ$ en radians et $\dfrac{7\pi}{4}$ rad en degrés. 2) Donner la valeur exacte de $\cos\dfrac{2\pi}{3}$, $\sin\dfrac{5\pi}{6}$, $\cos\left(-\dfrac\pi4\right)$, $\sin\dfrac{7\pi}{6}$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Relation fondamentale</h3><p>Soit $x\in\left]\dfrac\pi2\,;\,\pi\right[$ tel que $\sin x=\dfrac35$. 1) Calculer $\cos x$. 2) En déduire $\cos(\pi-x)$, $\sin(\pi+x)$ et $\sin\left(\dfrac\pi2-x\right)$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Équations et inéquation</h3><p>Résoudre dans $[-\pi\,;\,\pi]$ : 1) $\cos x=\dfrac12$ ; 2) $2\sin x=\sqrt2$ ; 3) $2\cos x-1\geqslant0$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Conversion : $\pi$ rad $=180^\circ$ ; $x^\circ=\dfrac{\pi}{180}\,x$ rad et $x$ rad $=\dfrac{180}{\pi}\,x$ degrés.</li>
+<li data-sec="3">Angles associés : $\cos(\pi-x)=-\cos x$, $\sin(\pi-x)=\sin x$, $\cos(-x)=\cos x$, $\sin(-x)=-\sin x$.</li>
+<li data-sec="2">Valeurs remarquables de $\cos$ et $\sin$ en $\dfrac\pi6$, $\dfrac\pi4$ et $\dfrac\pi3$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1) $150^\circ=150\times\dfrac{\pi}{180}=\dfrac{5\pi}{6}$ rad. $\dfrac{7\pi}{4}\ \text{rad}=\dfrac{7\pi}{4}\times\dfrac{180}{\pi}=315^\circ$.</p>
+<p>2) $\cos\dfrac{2\pi}{3}=\cos\left(\pi-\dfrac\pi3\right)=-\cos\dfrac\pi3=-\dfrac12$. $\sin\dfrac{5\pi}{6}=\sin\left(\pi-\dfrac\pi6\right)=\sin\dfrac\pi6=\dfrac12$. $\cos\left(-\dfrac\pi4\right)=\cos\dfrac\pi4=\dfrac{\sqrt2}{2}$. $\sin\dfrac{7\pi}{6}=\sin\left(\pi+\dfrac\pi6\right)=-\dfrac12$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Relation fondamentale : $\cos^2x+\sin^2x=1$.</li>
+<li data-sec="2">Le point $M(\cos x\,;\,\sin x)$ : le signe de $\cos x$ est celui de son abscisse.</li>
+<li data-sec="3">Angles associés : $\cos(\pi+x)=-\cos x$, $\sin(\pi+x)=-\sin x$, $\sin\left(\dfrac\pi2-x\right)=\cos x$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) $\cos^2x=1-\sin^2x=1-\dfrac9{25}=\dfrac{16}{25}$ donc $\cos x=\pm\dfrac45$. Comme $x\in\left]\dfrac\pi2\,;\,\pi\right[$, le cosinus est négatif : $\cos x=-\dfrac45$.</p>
+<p>2) $\cos(\pi-x)=-\cos x=\dfrac45$. $\sin(\pi+x)=-\sin x=-\dfrac35$. $\sin\left(\dfrac\pi2-x\right)=\cos x=-\dfrac45$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">$\cos x=\cos a\iff x=a+2k\pi$ ou $x=-a+2k\pi$ ($k\in\mathbb{Z}$).</li>
+<li data-sec="4">$\sin x=\sin a\iff x=a+2k\pi$ ou $x=\pi-a+2k\pi$ ($k\in\mathbb{Z}$).</li>
+<li data-sec="4">Sur un intervalle donné, ne garder que les valeurs de $k$ qui donnent une solution dans cet intervalle.</li>
+<li data-sec="4">Inéquation : lire les points du cercle trigonométrique dont l’abscisse vérifie l’inégalité.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) $\cos x=\cos\dfrac\pi3\iff x=\dfrac\pi3+2k\pi$ ou $x=-\dfrac\pi3+2k\pi$. Dans $[-\pi\,;\,\pi]$ : $S=\left\{-\dfrac\pi3\,;\,\dfrac\pi3\right\}$.</p>
+<p>2) $\sin x=\dfrac{\sqrt2}{2}=\sin\dfrac\pi4\iff x=\dfrac\pi4+2k\pi$ ou $x=\pi-\dfrac\pi4+2k\pi=\dfrac{3\pi}{4}+2k\pi$. Dans $[-\pi\,;\,\pi]$ : $S=\left\{\dfrac\pi4\,;\,\dfrac{3\pi}{4}\right\}$.</p>
+<p>3) $2\cos x-1\geqslant0\iff\cos x\geqslant\dfrac12$. Sur le cercle, les points d’abscisse au moins $\dfrac12$ correspondent à $x\in\left[-\dfrac\pi3\,;\,\dfrac\pi3\right]$. $S=\left[-\dfrac\pi3\,;\,\dfrac\pi3\right]$.</p></div>
+</section>

@@ -1,0 +1,25 @@
+# Copies locales et fichiers temporaires
+sauvegardes/
+release/
+contenu_git/
+*.amplio
+__pycache__/
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
+desktop/node_modules/
+desktop/out/
+tools/infos-projet.json
+
+# Téléchargés par node tools/modele.cjs (liste et SHA-256 dans tools/modele.json)
+dist/engine/encoder_int8.onnx
+dist/engine/decoder_int8.onnx
+dist/engine/vocab.json
+dist/engine/ort-wasm-simd-threaded.wasm
+
+# Fiches PDF : produites depuis « Fiches de cours/_sources » (node tools/fiches/build.mjs), jointes aux versions
+/Fiches de cours/**/*.pdf
+
+# Outils de formatage et de vérification (node tools/lint.cjs les installe)
+tools/lint/node_modules/

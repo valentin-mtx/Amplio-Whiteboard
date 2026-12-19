@@ -1,0 +1,60 @@
+<h1>Variables aléatoires réelles</h1>
+<p class="intro">Une variable aléatoire associe un nombre au résultat d’une expérience (un gain, un nombre de succès…). L’espérance en donne la valeur moyenne à long terme, la variance et l’écart type mesurent sa dispersion.</p>
+
+<h2>1. Loi de probabilité</h2>
+<div class="def"><p><b>Définition.</b> Une <b>variable aléatoire réelle</b> $X$ sur un univers fini associe un réel à chaque issue. Si elle prend les valeurs $x_1,\dots,x_n$, sa <b>loi</b> est la donnée des probabilités $p_i=P(X=x_i)$, avec $p_1+\dots+p_n=1$ (en général présentées dans un tableau).</p></div>
+<div class="exemple"><p><b>Exemple.</b> On lance un dé : $X$ vaut $1$ si le résultat est $6$, $0$ sinon. $P(X=1)=\dfrac16$ et $P(X=0)=\dfrac56$. L’événement $\{X\geqslant1\}$ est « obtenir un 6 ».</p></div>
+
+<h2>2. Espérance, variance, écart type</h2>
+<div class="formule"><p><b>Définitions.</b> Avec $p_i=P(X=x_i)$ :</p>
+$$E(X)=\sum_{i=1}^{n}p_ix_i\qquad V(X)=\sum_{i=1}^{n}p_i\left(x_i-E(X)\right)^2\qquad\sigma(X)=\sqrt{V(X)}.$$</div>
+<p>L’<b>espérance</b> est la moyenne pondérée des valeurs ; si $X$ est le gain d’un jeu, $E(X)$ est le gain moyen par partie sur un grand nombre de parties. Le jeu est <b>équitable</b> si $E(X)=0$. La <b>variance</b> est la moyenne des carrés des écarts à l’espérance ; l’<b>écart type</b> $\sigma$ a la même unité que $X$.</p>
+<div class="thm"><p><b>Formule de König-Huygens.</b> $V(X)=E(X^2)-\left(E(X)\right)^2$, où $E(X^2)=\sum p_ix_i^2$. (La variance est « l’espérance du carré moins le carré de l’espérance » ; elle est toujours positive.)</p></div>
+
+<h2>3. Linéarité</h2>
+<div class="prop"><p><b>Propriétés.</b> Pour $a$ et $b$ réels :
+$$E(aX+b)=aE(X)+b\qquad V(aX+b)=a^2V(X)\qquad\sigma(aX+b)=|a|\,\sigma(X).$$
+De plus, pour deux variables aléatoires $X$ et $Y$ définies sur le même univers : $E(X+Y)=E(X)+E(Y)$.</p></div>
+<div class="remarque"><p><b>Interprétation.</b> Ajouter $b$ décale les valeurs sans changer la dispersion ; multiplier par $a$ étire la dispersion d’un facteur $|a|$ (donc la variance de $a^2$). La linéarité de l’espérance permet de décomposer une variable en somme de variables simples : le nombre de succès $X$ d’un schéma de Bernoulli est une somme de variables valant $0$ ou $1$.</p></div>
+<div class="methode"><p><b>Méthode.</b> (1) Écrire le tableau de la loi et vérifier que la somme vaut $1$ ; (2) calculer $E(X)$ ; (3) calculer $E(X^2)$ puis $V(X)=E(X^2)-E(X)^2$ ; (4) $\sigma=\sqrt V$.</p></div>
+
+<h2>4. Expérimenter</h2>
+<p>On peut simuler une variable aléatoire avec un tableur (fonction aléatoire) ou avec Python : on répète $N$ fois l’expérience et on observe que la moyenne des résultats se rapproche de $E(X)$ quand $N$ grandit.</p>
+
+<div class="retenir"><p><b>À retenir.</b> $E(X)=\sum p_ix_i$ ; $V(X)=\sum p_i(x_i-E(X))^2=E(X^2)-E(X)^2$ ; $\sigma=\sqrt V$. $E(aX+b)=aE(X)+b$ ; $V(aX+b)=a^2V(X)$ ; $E(X+Y)=E(X)+E(Y)$. Jeu équitable : $E(X)=0$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Espérance et variance</h3><p>La variable $X$ prend les valeurs $-1$, $0$ et $2$ avec les probabilités $0{,}3$, $0{,}5$ et $0{,}2$. Calculer $E(X)$, $V(X)$ (avec la formule de König-Huygens) et $\sigma(X)$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Un jeu de dé</h3><p>Pour jouer, on mise 2 €. On lance un dé équilibré : avec un 6 on reçoit 10 €, avec un 5 on reçoit 2 €, sinon on ne reçoit rien. Soit $G$ le gain algébrique (gain moins la mise). Donner la loi de $G$, calculer $E(G)$ et $\sigma(G)$. Le jeu est-il équitable ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Trois pièces</h3><p>On lance trois fois une pièce équilibrée et on note $X$ le nombre de « pile ». 1) Donner la loi de $X$. 2) Calculer $E(X)$ et $V(X)$. 3) Soit $Y=3X-2$. Calculer $E(Y)$, $V(Y)$ et $\sigma(Y)$. 4) Retrouver $E(X)$ par linéarité.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">$E(X)=\sum p_i\,x_i$ ; $V(X)=\sum p_i\,(x_i-E(X))^2$ ; $\sigma(X)=\sqrt{V(X)}$.</li>
+<li data-sec="2">Formule de König-Huygens : $V(X)=E(X^2)-\left(E(X)\right)^2$, avec $E(X^2)=\sum p_i\,x_i^2$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$E(X)=0{,}3\times(-1)+0{,}5\times0+0{,}2\times2=-0{,}3+0{,}4=0{,}1$.</p>
+<p>$E(X^2)=0{,}3\times1+0{,}5\times0+0{,}2\times4=0{,}3+0{,}8=1{,}1$. Donc $V(X)=1{,}1-0{,}1^2=1{,}09$ et $\sigma(X)=\sqrt{1{,}09}\approx1{,}04$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Loi d’une variable : tableau des valeurs prises et de leurs probabilités, dont la somme vaut $1$.</li>
+<li data-sec="3">Gain algébrique $G$ = gain moins la mise ; linéarité : $E(aX+b)=aE(X)+b$ et $V(aX+b)=a^2V(X)$.</li>
+<li data-sec="2">Jeu équitable : $E(G)=0$ ; l’écart type $\sigma=\sqrt{V}$ s’exprime dans l’unité de $X$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>$G$ prend les valeurs : $10-2=8$ (probabilité $\dfrac16$), $2-2=0$ (probabilité $\dfrac16$), $-2$ (probabilité $\dfrac46$).</p>
+<p>$E(G)=8\times\dfrac16+0\times\dfrac16-2\times\dfrac46=\dfrac86-\dfrac86=0$ : le jeu est <b>équitable</b>.</p>
+<p>$E(G^2)=64\times\dfrac16+0+4\times\dfrac46=\dfrac{80}{6}=\dfrac{40}{3}$, donc $V(G)=\dfrac{40}{3}-0=\dfrac{40}{3}$ et $\sigma(G)=\sqrt{\dfrac{40}{3}}\approx3{,}65$ €.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-fiche="10-independance-bernoulli" data-sec="3">Schéma de Bernoulli : nombre de succès sur $n$ épreuves indépendantes ; $P(X=k)=(\text{chemins})\times p^k(1-p)^{n-k}$.</li>
+<li data-sec="2">$E(X)$ et $V(X)=E(X^2)-E(X)^2$ se calculent à partir du tableau de la loi.</li>
+<li data-sec="3">Linéarité : $E(3X-2)=3E(X)-2$ ; $V(3X-2)=3^2\,V(X)$ ; $\sigma(aX+b)=|a|\,\sigma(X)$.</li>
+<li data-sec="3">Décomposer $X$ en somme de variables valant $0$ ou $1$ : $E(X)$ est la somme des espérances.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) Il y a $8$ issues équiprobables : $P(X=0)=\dfrac18$, $P(X=1)=\dfrac38$, $P(X=2)=\dfrac38$, $P(X=3)=\dfrac18$.</p>
+<p>2) $E(X)=\dfrac{0+3+6+3}{8}=\dfrac{12}{8}=1{,}5$. $E(X^2)=\dfrac{0\times1+1\times3+4\times3+9\times1}{8}=\dfrac{24}{8}=3$. $V(X)=3-1{,}5^2=0{,}75$.</p>
+<p>3) $E(Y)=3\times1{,}5-2=2{,}5$. $V(Y)=3^2\times0{,}75=6{,}75$ et $\sigma(Y)=\sqrt{6{,}75}\approx2{,}60$.</p>
+<p>4) $X=X_1+X_2+X_3$ où $X_i$ vaut $1$ si le $i$-ième lancer donne pile et $0$ sinon : $E(X_i)=\dfrac12$, donc $E(X)=3\times\dfrac12=1{,}5$.</p></div>
+</section>

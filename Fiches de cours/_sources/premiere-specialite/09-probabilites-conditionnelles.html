@@ -1,0 +1,65 @@
+<h1>Probabilités conditionnelles</h1>
+<p class="intro">Quand on dispose d’une information supplémentaire (« la personne est malade », « la pièce est rouge »), la probabilité d’un événement change. Les probabilités conditionnelles permettent de la recalculer, notamment avec un arbre pondéré.</p>
+
+<h2>1. Probabilité conditionnelle</h2>
+<div class="def"><p><b>Définition.</b> Soit $A$ un événement de probabilité non nulle. La probabilité de $B$ <b>sachant</b> $A$ est
+$$P_A(B)=\frac{P(A\cap B)}{P(A)}.$$</p></div>
+<div class="prop"><p><b>Propriétés.</b> $0\leqslant P_A(B)\leqslant1$ ; $P_A(\overline B)=1-P_A(B)$ ; et surtout la <b>formule des probabilités composées</b> :
+$$P(A\cap B)=P(A)\times P_A(B).$$</p></div>
+<div class="remarque"><p><b>Attention.</b> $P_A(B)$ et $P_B(A)$ sont en général différentes : $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ alors que $P_B(A)=\dfrac{P(A\cap B)}{P(B)}$.</p></div>
+<div class="exemple"><p><b>Exemple (tableau).</b> Sur 100 personnes : 40 hommes dont 25 sportifs, 60 femmes dont 30 sportives. On choisit une personne au hasard. $P(S)=\dfrac{55}{100}$. $P_S(F)=\dfrac{30}{55}=\dfrac6{11}$ (parmi les sportifs) alors que $P_F(S)=\dfrac{30}{60}=\dfrac12$.</p></div>
+
+<h2>2. Arbre pondéré</h2>
+<p>Un <b>arbre pondéré</b> représente une expérience en deux étapes. Sur chaque branche on écrit une probabilité : celle de $A$ (ou $\overline A$) à la première étape, et la probabilité conditionnelle ($P_A(B)$, $P_A(\overline B)$, …) à la seconde.</p>
+<ul><li>La somme des probabilités des branches issues d’un même nœud vaut $1$.</li><li>La probabilité d’un chemin est le <b>produit</b> des probabilités de ses branches : $P(A\cap B)=P(A)P_A(B)$.</li></ul>
+<figure><svg viewBox="0 0 280 150" width="280"><line x1="20" y1="75" x2="100" y2="35" stroke="#111"/><line x1="20" y1="75" x2="100" y2="115" stroke="#111"/><line x1="130" y1="35" x2="220" y2="15" stroke="#111"/><line x1="130" y1="35" x2="220" y2="55" stroke="#111"/><line x1="130" y1="115" x2="220" y2="95" stroke="#111"/><line x1="130" y1="115" x2="220" y2="135" stroke="#111"/><text x="105" y="38" font-size="13" fill="#c8102e">A</text><text x="105" y="118" font-size="13" fill="#c8102e">Ā</text><text x="225" y="18" font-size="13" fill="#c8102e">B</text><text x="225" y="58" font-size="13" fill="#c8102e">B̄</text><text x="225" y="98" font-size="13" fill="#c8102e">B</text><text x="225" y="138" font-size="13" fill="#c8102e">B̄</text><text x="45" y="45" font-size="11">P(A)</text><text x="45" y="112" font-size="11">P(Ā)</text><text x="150" y="20" font-size="11">P_A(B)</text><text x="150" y="68" font-size="11">P_A(B̄)</text></svg><figcaption>Arbre pondéré à deux niveaux.</figcaption></figure>
+
+<h2>3. Formule des probabilités totales</h2>
+<div class="def"><p><b>Partition.</b> Des événements $A_1,\dots,A_n$ de probabilités non nulles forment une <b>partition</b> de l’univers s’ils sont deux à deux incompatibles et si leur réunion est l’univers (par exemple $A$ et $\overline A$).</p></div>
+<div class="thm"><p><b>Formule des probabilités totales.</b> Pour $A_1,\dots,A_n$ partition de l’univers :
+$$P(B)=P(A_1\cap B)+\dots+P(A_n\cap B)=P(A_1)P_{A_1}(B)+\dots+P(A_n)P_{A_n}(B).$$
+En particulier : $P(B)=P(A)P_A(B)+P(\overline A)P_{\overline A}(B)$.</p></div>
+<p>Dans un arbre, $P(B)$ est la somme des probabilités des chemins qui aboutissent à $B$.</p>
+
+<h2>4. Inverser un conditionnement ; faux positifs</h2>
+<div class="methode"><p><b>Méthode.</b> Pour calculer $P_B(A)$ à partir de $P(A)$ et $P_A(B)$ : calculer $P(A\cap B)=P(A)P_A(B)$, calculer $P(B)$ par la formule des probabilités totales, puis $P_B(A)=\dfrac{P(A\cap B)}{P(B)}$.</p></div>
+<div class="remarque"><p><b>Faux positifs.</b> Pour une maladie rare, même un test fiable donne beaucoup de faux positifs : la probabilité d’être malade <i>sachant</i> que le test est positif est bien plus faible que la probabilité que le test soit positif <i>sachant</i> qu’on est malade. Il faut distinguer $P_M(T)$ (sensibilité) et $P_T(M)$ (valeur prédictive).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ ; $P(A\cap B)=P(A)P_A(B)$ ; $P(B)=P(A)P_A(B)+P(\overline A)P_{\overline A}(B)$ ; $P_B(A)=\dfrac{P(A\cap B)}{P(B)}$. Branches d’un nœud : somme $1$ ; chemin : produit.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Lecture d’un tableau</h3><p>Dans un club de 100 adhérents, 40 sont des hommes et 60 des femmes. 25 hommes et 30 femmes pratiquent un sport de raquette. On choisit un adhérent au hasard. Calculer la probabilité qu’il pratique un sport de raquette, puis qu’il soit une femme sachant qu’il en pratique un, et qu’il en pratique un sachant que c’est une femme.</p></div>
+<div class="exercice"><h3>Exercice 2 · Arbre pondéré</h3><p>Dans un lycée, 55 % des élèves sont des filles. 40 % des filles et 20 % des garçons sont inscrits au théâtre. On choisit un élève au hasard. 1) Dessiner l’arbre pondéré. 2) Calculer la probabilité que l’élève soit une fille inscrite au théâtre. 3) Calculer la probabilité qu’il soit inscrit au théâtre. 4) L’élève est inscrit au théâtre : quelle est la probabilité que ce soit une fille ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Faux positifs</h3><p>Une maladie touche 1 % de la population. Un test donne un résultat positif pour 95 % des personnes malades et pour 10 % des personnes saines. Une personne choisie au hasard est testée. 1) Quelle est la probabilité que le test soit positif ? 2) Le test est positif : quelle est la probabilité que la personne soit malade ? Commenter.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Probabilité conditionnelle : $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$, on se restreint à la population $A$.</li>
+<li data-sec="1">Attention : $P_A(B)$ et $P_B(A)$ diffèrent en général ; ne pas inverser le conditionnement.</li>
+<li>Dans un tableau d’effectifs, lire les effectifs demandés puis diviser par le total.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>Notons $S$ : « pratique un sport de raquette » et $F$ : « est une femme ». $P(S)=\dfrac{25+30}{100}=0{,}55$. $P_S(F)=\dfrac{P(F\cap S)}{P(S)}=\dfrac{0{,}30}{0{,}55}=\dfrac6{11}\approx0{,}545$. $P_F(S)=\dfrac{0{,}30}{0{,}60}=0{,}5$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Arbre pondéré : la somme des branches issues d’un nœud vaut $1$ ; un chemin a pour probabilité le produit de ses branches.</li>
+<li data-sec="1">Probabilités composées : $P(A\cap B)=P(A)\times P_A(B)$.</li>
+<li data-sec="3">Probabilités totales : $P(B)=P(A)P_A(B)+P(\overline A)P_{\overline A}(B)$.</li>
+<li data-sec="4">Inversion : $P_B(A)=\dfrac{P(A\cap B)}{P(B)}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>Soit $F$ : « fille », $T$ : « inscrit au théâtre ». 1) De $F$ ($0{,}55$) partent $T$ ($0{,}4$) et $\overline T$ ($0{,}6$) ; de $\overline F$ ($0{,}45$) partent $T$ ($0{,}2$) et $\overline T$ ($0{,}8$).</p>
+<p>2) $P(F\cap T)=0{,}55\times0{,}4=0{,}22$.</p>
+<p>3) Probabilités totales : $P(T)=0{,}22+0{,}45\times0{,}2=0{,}22+0{,}09=0{,}31$.</p>
+<p>4) $P_T(F)=\dfrac{0{,}22}{0{,}31}=\dfrac{22}{31}\approx0{,}71$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Probabilités totales avec la partition $\{M,\overline M\}$ : $P(T)=P(M)P_M(T)+P(\overline M)P_{\overline M}(T)$.</li>
+<li data-sec="4">Malade sachant le test positif : $P_T(M)=\dfrac{P(M\cap T)}{P(T)}$, avec $P(M\cap T)=P(M)P_M(T)$.</li>
+<li data-sec="4">Faux positifs : $P_T(M)$ n’est pas $P_M(T)$ ; comparer les effectifs de vrais et de faux positifs.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>Soit $M$ : « malade », $T$ : « test positif ». $P(M)=0{,}01$, $P_M(T)=0{,}95$, $P_{\overline M}(T)=0{,}10$.</p>
+<p>1) $P(T)=P(M)P_M(T)+P(\overline M)P_{\overline M}(T)=0{,}01\times0{,}95+0{,}99\times0{,}10=0{,}0095+0{,}099=0{,}1085$.</p>
+<p>2) $P_T(M)=\dfrac{P(M\cap T)}{P(T)}=\dfrac{0{,}0095}{0{,}1085}=\dfrac{19}{217}\approx0{,}088$.</p>
+<p>Malgré un test « fiable », seulement environ <b>8,8 %</b> des tests positifs correspondent à une personne malade : la maladie étant rare, les faux positifs (personnes saines) sont bien plus nombreux que les vrais positifs.</p></div>
+</section>

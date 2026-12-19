@@ -1,0 +1,61 @@
+<h1>Produit scalaire</h1>
+<p class="intro">Le produit scalaire de deux vecteurs est un nombre qui mesure à quel point ils « vont dans la même direction ». Il permet de tester l’orthogonalité, de calculer des angles et des longueurs, et de démontrer des résultats de géométrie.</p>
+
+<h2>1. Définitions</h2>
+<div class="def"><p><b>Définition (par les normes).</b> Le produit scalaire de deux vecteurs $\vec u$ et $\vec v$ est le réel
+$$\vec u\cdot\vec v=\frac12\left(\|\vec u+\vec v\|^2-\|\vec u\|^2-\|\vec v\|^2\right).$$
+En particulier $\vec u\cdot\vec u=\|\vec u\|^2$.</p></div>
+<div class="prop"><p><b>Avec le cosinus.</b> Si $\vec u$ et $\vec v$ sont non nuls et forment un angle $\theta$ : $\vec u\cdot\vec v=\|\vec u\|\times\|\vec v\|\times\cos\theta$. Si l’un est nul, le produit scalaire vaut $0$.</p></div>
+<div class="prop"><p><b>Avec les coordonnées</b> (base orthonormée). Si $\vec u(x\,;\,y)$ et $\vec v(x'\,;\,y')$ :
+$$\vec u\cdot\vec v=xx'+yy'\qquad\text{et}\qquad\|\vec u\|=\sqrt{x^2+y^2}.$$</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\vec u(3\,;\,-2)$ et $\vec v(4\,;\,5)$ : $\vec u\cdot\vec v=12-10=2$.</p></div>
+
+<h2>2. Projection orthogonale</h2>
+<div class="prop"><p><b>Propriété.</b> Soit $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Alors $\overrightarrow{AB}\cdot\overrightarrow{AC}=\overrightarrow{AB}\cdot\overrightarrow{AH}$. C’est $AB\times AH$ si $\overrightarrow{AH}$ et $\overrightarrow{AB}$ ont le même sens, et $-AB\times AH$ sinon.</p></div>
+<figure><svg viewBox="0 0 230 120" width="230"><line x1="10" y1="100" x2="220" y2="100" stroke="#111"/><line x1="130" y1="100" x2="130" y2="25" stroke="#c8102e" stroke-dasharray="3 3"/><line x1="30" y1="100" x2="130" y2="25" stroke="#111" stroke-width="1.5"/><circle cx="30" cy="100" r="3" fill="#111"/><circle cx="130" cy="25" r="3" fill="#111"/><circle cx="130" cy="100" r="3" fill="#c8102e"/><circle cx="190" cy="100" r="3" fill="#111"/><text x="22" y="116" font-size="12">A</text><text x="135" y="22" font-size="12">C</text><text x="125" y="116" font-size="12" fill="#c8102e">H</text><text x="186" y="116" font-size="12">B</text></svg><figcaption>$H$ est le projeté orthogonal de $C$ sur $(AB)$.</figcaption></figure>
+
+<h2>3. Propriétés</h2>
+<div class="prop"><p><b>Propriétés.</b> Pour tous vecteurs $\vec u$, $\vec v$, $\vec w$ et tout réel $k$ :</p>
+<ul><li>symétrie : $\vec u\cdot\vec v=\vec v\cdot\vec u$ ;</li><li>bilinéarité : $\vec u\cdot(\vec v+\vec w)=\vec u\cdot\vec v+\vec u\cdot\vec w$ et $(k\vec u)\cdot\vec v=k(\vec u\cdot\vec v)$ ;</li><li>identités remarquables : $\|\vec u+\vec v\|^2=\|\vec u\|^2+2\vec u\cdot\vec v+\|\vec v\|^2$ ; $\|\vec u-\vec v\|^2=\|\vec u\|^2-2\vec u\cdot\vec v+\|\vec v\|^2$.</li></ul></div>
+<div class="thm"><p><b>Orthogonalité.</b> Deux vecteurs $\vec u$ et $\vec v$ sont <b>orthogonaux</b> si et seulement si $\vec u\cdot\vec v=0$. Ainsi, $(AB)\perp(AC)$ si et seulement si $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.</p></div>
+
+<h2>4. Applications</h2>
+<div class="methode"><p><b>Calculer un angle.</b> $\cos\widehat{BAC}=\dfrac{\overrightarrow{AB}\cdot\overrightarrow{AC}}{AB\times AC}$ ; on en déduit l’angle à la calculatrice ($\cos^{-1}$).</p></div>
+<div class="thm"><p><b>Formule d’Al-Kashi.</b> Dans un triangle $ABC$ : $BC^2=AB^2+AC^2-2\,AB\times AC\times\cos\widehat{A}$. (C’est $\|\overrightarrow{AC}-\overrightarrow{AB}\|^2$ développé ; si $\widehat A=90^\circ$, on retrouve Pythagore.)</p></div>
+<p>On en tire aussi $\cos\widehat A=\dfrac{AB^2+AC^2-BC^2}{2\,AB\times AC}$ : on connaît un angle dès qu’on connaît les trois côtés.</p>
+
+<div class="retenir"><p><b>À retenir.</b> $\vec u\cdot\vec v=\|\vec u\|\|\vec v\|\cos\theta=xx'+yy'=\overrightarrow{AB}\cdot\overrightarrow{AH}$. $\vec u\cdot\vec u=\|\vec u\|^2$. $\vec u\perp\vec v\iff\vec u\cdot\vec v=0$. Al-Kashi : $BC^2=AB^2+AC^2-2AB\cdot AC\cos\widehat A$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculs avec les coordonnées</h3><p>Soit $\vec u(3\,;\,-2)$ et $\vec v(4\,;\,5)$. 1) Calculer $\vec u\cdot\vec v$, $\|\vec u\|$ et $\|\vec v\|$. 2) Donner une valeur approchée de l’angle formé par $\vec u$ et $\vec v$. 3) Trouver un vecteur orthogonal à $\vec u$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Triangle rectangle ?</h3><p>Dans un repère orthonormé, $A(-1\,;\,2)$, $B(2\,;\,3)$, $C(0\,;\,-1)$. 1) Calculer $\overrightarrow{AB}\cdot\overrightarrow{AC}$. Que peut-on dire du triangle $ABC$ ? 2) Calculer son aire.</p></div>
+<div class="exercice"><h3>Exercice 3 · Al-Kashi</h3><p>1) Dans le triangle $ABC$, $AB=5$, $AC=7$ et $\widehat A=60^\circ$. Calculer $BC$ et $\overrightarrow{AB}\cdot\overrightarrow{AC}$. 2) Dans le triangle $A'B'C'$ de côtés $B'C'=4$, $A'C'=5$ et $A'B'=6$, calculer $\cos\widehat{A'}$ puis une valeur approchée de $\widehat{A'}$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Avec les coordonnées : $\vec u\cdot\vec v=xx'+yy'$ et $\|\vec u\|=\sqrt{x^2+y^2}$.</li>
+<li data-sec="4">Angle : $\cos\theta=\dfrac{\vec u\cdot\vec v}{\|\vec u\|\times\|\vec v\|}$, puis $\theta$ à la calculatrice ($\cos^{-1}$).</li>
+<li data-sec="3">Vecteurs orthogonaux : $\vec u\cdot\vec w=0$ ; c’est une équation à deux inconnues, une solution simple suffit.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1) $\vec u\cdot\vec v=3\times4+(-2)\times5=2$. $\|\vec u\|=\sqrt{9+4}=\sqrt{13}$ et $\|\vec v\|=\sqrt{16+25}=\sqrt{41}$.</p>
+<p>2) $\cos\theta=\dfrac{2}{\sqrt{13}\sqrt{41}}=\dfrac{2}{\sqrt{533}}\approx0{,}0866$, donc $\theta\approx85^\circ$.</p>
+<p>3) $\vec w(2\,;\,3)$ convient : $\vec u\cdot\vec w=6-6=0$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Triangle rectangle en $A$ : $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.</li>
+<li data-sec="1">Norme : $AB=\sqrt{x^2+y^2}$ pour $\overrightarrow{AB}(x\,;\,y)$, avec $\overrightarrow{AB}(x_B-x_A\,;\,y_B-y_A)$.</li>
+<li>Aire d’un triangle rectangle : la moitié du produit des deux côtés de l’angle droit.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) $\overrightarrow{AB}(3\,;\,1)$ et $\overrightarrow{AC}(1\,;\,-3)$, donc $\overrightarrow{AB}\cdot\overrightarrow{AC}=3\times1+1\times(-3)=0$. Les vecteurs sont orthogonaux : le triangle $ABC$ est <b>rectangle en $A$</b>.</p>
+<p>2) $AB=\sqrt{10}$ et $AC=\sqrt{1+9}=\sqrt{10}$ : le triangle est aussi isocèle. Aire $=\dfrac{AB\times AC}{2}=\dfrac{10}{2}=5$. Contrôle : $BC^2=(-2)^2+(-4)^2=20=10+10$ (Pythagore).</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Formule d’Al-Kashi : $BC^2=AB^2+AC^2-2\,AB\times AC\times\cos\widehat A$.</li>
+<li data-sec="1">Produit scalaire et cosinus : $\overrightarrow{AB}\cdot\overrightarrow{AC}=AB\times AC\times\cos\widehat A$.</li>
+<li data-sec="4">Trois côtés connus : $\cos\widehat A=\dfrac{AB^2+AC^2-BC^2}{2\,AB\times AC}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) Al-Kashi : $BC^2=25+49-2\times5\times7\times\cos60^\circ=74-35=39$, donc $BC=\sqrt{39}\approx6{,}24$. Et $\overrightarrow{AB}\cdot\overrightarrow{AC}=5\times7\times\dfrac12=17{,}5$.</p>
+<p>2) $\cos\widehat{A'}=\dfrac{A'B'^2+A'C'^2-B'C'^2}{2\,A'B'\times A'C'}=\dfrac{36+25-16}{60}=\dfrac{45}{60}=\dfrac34$. Donc $\widehat{A'}\approx41{,}4^\circ$.</p></div>
+</section>

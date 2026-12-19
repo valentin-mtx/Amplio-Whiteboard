@@ -1,0 +1,42 @@
+<h1>Droites du plan et systèmes</h1>
+<p class="intro">Une droite se décrit par une équation. Résoudre un système de deux équations revient à trouver le point d’intersection de deux droites.</p>
+
+<h2>1. Équation réduite</h2>
+<div class="prop"><p><b>Propriété.</b> Dans un repère, toute droite non verticale a une équation <b>réduite</b> $y=mx+p$ : $m$ est le <b>coefficient directeur</b> (pente), $p$ l’<b>ordonnée à l’origine</b>. Une droite verticale a pour équation $x=c$.</p></div>
+<div class="formule"><p>Pour $A(x_A\,;\,y_A)$ et $B(x_B\,;\,y_B)$ avec $x_A\neq x_B$ : $\ m=\dfrac{y_B-y_A}{x_B-x_A}\ $ puis $\ p=y_A-m\,x_A$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $A(1\,;\,2)$, $B(3\,;\,8)$ : $m=\dfrac{6}{2}=3$, $p=2-3=-1$ ; $(AB)\ :\ y=3x-1$. Le point $C(2\,;\,5)$ est sur la droite car $3\times2-1=5$.</p></div>
+
+<h2>2. Parallélisme et vecteur directeur</h2>
+<div class="prop"><p><b>Propriété.</b> Deux droites non verticales sont <b>parallèles</b> si et seulement si elles ont le même coefficient directeur. Un vecteur directeur de $y=mx+p$ est $\vec u\begin{pmatrix}1\\m\end{pmatrix}$ ; de $x=c$, $\vec u\begin{pmatrix}0\\1\end{pmatrix}$. Une droite $ax+by+c=0$ (équation cartésienne) a pour vecteur directeur $\begin{pmatrix}-b\\a\end{pmatrix}$.</p></div>
+
+<h2>3. Intersection et systèmes</h2>
+<p>Deux droites non parallèles sont <b>sécantes</b> en un unique point, dont les coordonnées sont l’unique solution du système formé par leurs équations. Deux droites parallèles sont soit strictement parallèles (aucune solution), soit confondues (infinité de solutions).</p>
+<div class="methode"><p><b>Méthode : résoudre un système $2\times2$.</b> <i>Par substitution</i> : exprimer une inconnue dans une équation et la remplacer dans l’autre. <i>Par combinaison</i> : multiplier les équations pour faire disparaître une inconnue en les additionnant. On vérifie en remplaçant dans les deux équations.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\begin{cases}2x+y=7\\x-y=-1\end{cases}$ : on additionne, $3x=6$, $x=2$, puis $y=3$. Solution $(2\,;\,3)$ : point d’intersection des droites.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $y=mx+p$ ; $m=\dfrac{\Delta y}{\Delta x}$ ; parallèles $\iff$ même $m$ ; vecteur directeur $(1\,;\,m)$ ; intersection = résolution du système ; $x=c$ droite verticale.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Équation d’une droite</h3><p>Déterminer l’équation réduite de la droite $(AB)$ avec $A(-1\,;\,4)$ et $B(3\,;\,-4)$. Le point $C(2\,;\,-2)$ lui appartient-il ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Système</h3><p>Résoudre $\begin{cases}3x+2y=12\\x-y=1\end{cases}$ puis interpréter graphiquement.</p></div>
+<div class="exercice"><h3>Exercice 3 · Parallèle et intersection</h3><p>Soit $d\ :\ y=-2x+3$ et $A(1\,;\,5)$. 1) Déterminer la droite $d'$ parallèle à $d$ passant par $A$. 2) Déterminer l’intersection de $d'$ avec $\Delta\ :\ y=x-4$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Coefficient directeur : $m=\dfrac{y_B-y_A}{x_B-x_A}$ ; puis $p=y_A-m\,x_A$.</li>
+<li data-sec="1">Un point $C(x_C\,;\,y_C)$ est sur la droite $y=mx+p$ si $y_C=mx_C+p$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$m=\dfrac{-4-4}{3-(-1)}=-2$ ; $p=4-(-2)\times(-1)=4-2=2$. $(AB)\ :\ y=-2x+2$. Pour $C$ : $-2\times2+2=-2$, donc $C\in(AB)$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Résolution d’un système : par substitution ou par combinaison (addition des équations).</li>
+<li data-sec="3">La solution du système donne les coordonnées du point d’intersection des deux droites.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>De la seconde équation, $y=x-1$. Substitution : $3x+2(x-1)=12$, $5x=14$, $x=\dfrac{14}5$, $y=\dfrac95$. $S=\left\{\left(\dfrac{14}5\,;\,\dfrac95\right)\right\}$. Vérification : $\dfrac{42}5+\dfrac{18}5=12$. Les droites $y=-\dfrac32x+6$ et $y=x-1$ se coupent en ce point.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Droites parallèles : même coefficient directeur $m$ ; vecteur directeur $\vec u\begin{pmatrix}1\\m\end{pmatrix}$.</li>
+<li data-sec="1">Droite $y=mx+p$ passant par $A$ : $p=y_A-m\,x_A$.</li>
+<li data-sec="3">Intersection : résoudre l’égalité des deux expressions de $y$ pour trouver $x$, puis calculer $y$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) $d'$ a le même coefficient directeur $-2$ : $y=-2x+p$, avec $5=-2+p$, donc $p=7$ : $d'\ :\ y=-2x+7$.<br>2) $-2x+7=x-4\iff3x=11\iff x=\dfrac{11}3$, puis $y=\dfrac{11}3-4=-\dfrac13$. Intersection : $\left(\dfrac{11}3\,;\,-\dfrac13\right)$.</p></div>
+</section>

@@ -1,0 +1,47 @@
+<h1>Probabilités</h1>
+<p class="intro">Peut-on prévoir le résultat d’un lancer de dé ? Pas un seul, mais on peut mesurer la chance qu’il se produise. C’est le rôle des probabilités.</p>
+
+<h2>1. Vocabulaire</h2>
+<div class="def"><p><b>Définitions.</b> Une <b>expérience aléatoire</b> a des résultats possibles, les <b>issues</b>, dont on ne peut pas prévoir laquelle se produira. Un <b>évènement</b> est un ensemble d’issues. Un évènement est <b>certain</b> s’il se réalise toujours, <b>impossible</b> s’il ne se réalise jamais.</p></div>
+<div class="exemple"><p><b>Exemple.</b> On lance un dé à 6 faces. Issues : $1,2,3,4,5,6$. L’évènement « obtenir un nombre pair » est réalisé par $2$, $4$ et $6$.</p></div>
+
+<h2>2. Probabilité</h2>
+<div class="def"><p><b>Définition.</b> La <b>probabilité</b> d’un évènement est un nombre entre $0$ et $1$ qui mesure ses chances de se réaliser : $0$ pour l’impossible, $1$ pour le certain.</p></div>
+<div class="prop"><p><b>Équiprobabilité.</b> Si toutes les issues ont la même probabilité :</p>
+$$P(A)=\frac{\text{nombre d’issues favorables à }A}{\text{nombre total d’issues}}$$</div>
+<div class="exemple"><p><b>Exemple.</b> $P(\text{pair})=\dfrac36=\dfrac12$ ; $P(\text{multiple de }3)=\dfrac26=\dfrac13$ ; $P(\text{nombre inférieur à 7})=1$.</p></div>
+<div class="remarque"><p><b>Contraire.</b> Si $\bar A$ est « $A$ ne se réalise pas » : $P(\bar A)=1-P(A)$. La somme des probabilités de toutes les issues vaut $1$.</p></div>
+
+<h2>3. Fréquences et probabilités</h2>
+<p>Quand on répète l’expérience un très grand nombre de fois, la <b>fréquence</b> d’une issue se rapproche de sa probabilité. Sur de petits nombres d’essais, la fréquence peut être très différente.</p>
+
+<h2>4. Expériences à deux épreuves</h2>
+<p>On liste toutes les issues dans un tableau à double entrée ou un arbre.</p>
+<div class="exemple"><p><b>Exemple.</b> On lance deux pièces. Issues : PP, PF, FP, FF (4 issues équiprobables). $P(\text{deux faces})=\dfrac14$ ; $P(\text{une seule face})=\dfrac24=\dfrac12$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $0\leq P(A)\leq1$ ; $P(A)=\dfrac{\text{cas favorables}}{\text{cas possibles}}$ (équiprobabilité) ; $P(\bar A)=1-P(A)$ ; on dresse la liste complète des issues pour deux épreuves.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Urne</h3><p>Une urne contient $5$ boules rouges, $3$ vertes et $2$ bleues. On tire une boule au hasard. Calculer la probabilité de tirer une rouge, une verte, une jaune, une non bleue.</p></div>
+<div class="exercice"><h3>Exercice 2 · Deux dés</h3><p>On lance deux dés équilibrés et on additionne les résultats. Combien y a-t-il d’issues ? Calculer la probabilité d’obtenir la somme $7$ puis la somme $12$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Fréquences</h3><p>Sur $200$ lancers d’une pièce truquée, on obtient $130$ fois « face ». Calculer la fréquence de « face ». Peut-on affirmer que $P(\text{face})=0{,}5$ ? Justifier.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Équiprobabilité : $P(A)=\dfrac{\text{nombre d’issues favorables à }A}{\text{nombre total d’issues}}$.</li>
+<li data-sec="2">Évènement impossible : probabilité $0$ ; évènement certain : probabilité $1$.</li>
+<li data-sec="2">Évènement contraire : $P(\bar A)=1-P(A)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>Total : $10$ boules. $P(\text{rouge})=\dfrac{5}{10}=\dfrac12$ ; $P(\text{verte})=\dfrac{3}{10}$ ; $P(\text{jaune})=0$ (impossible) ; $P(\text{non bleue})=1-\dfrac{2}{10}=\dfrac{8}{10}=\dfrac45$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">Pour deux épreuves : dresser la liste complète des issues avec un tableau à double entrée ou un arbre.</li>
+<li data-sec="2">Compter les issues favorables et le nombre total d’issues, puis diviser.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$6\times6=36$ issues équiprobables. Somme $7$ : $(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)$, soit $6$ cas : $P=\dfrac{6}{36}=\dfrac16$. Somme $12$ : seulement $(6,6)$ : $P=\dfrac{1}{36}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Fréquence $=\dfrac{\text{nombre de réalisations}}{\text{nombre d’essais}}$.</li>
+<li data-sec="3">Sur un grand nombre d’essais, la fréquence se rapproche de la probabilité ; sur peu d’essais, elle peut en être très éloignée.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>Fréquence : $\dfrac{130}{200}=0{,}65=65\,\%$. Sur $200$ lancers, un tel écart avec $0{,}5$ est trop grand pour être dû au hasard : la pièce n’est sans doute pas équilibrée. On <b>ne peut pas</b> affirmer $P=0{,}5$ ; la probabilité de « face » est plutôt proche de $0{,}65$.</p></div>
+</section>

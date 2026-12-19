@@ -1,0 +1,58 @@
+<h1>Dérivation et convexité</h1>
+<p class="intro">La dérivée mesure la vitesse de variation d’une grandeur (coût marginal, vitesse d’une réaction). Elle sert à trouver les maximums, les minimums et la forme d’une courbe ; la convexité décrit si cette vitesse augmente ou diminue.</p>
+
+<h2>1. Nombre dérivé et tangente</h2>
+<div class="def"><p><b>Définition.</b> Si $f$ est dérivable en $a$, le <b>nombre dérivé</b> $f'(a)$ est la limite du taux de variation $\dfrac{f(a+h)-f(a)}{h}$ quand $h\to0$. C’est le coefficient directeur de la <b>tangente</b> à la courbe au point d’abscisse $a$.</p></div>
+<div class="prop"><p><b>Équation de la tangente en $a$.</b></p>
+$$y=f'(a)\,(x-a)+f(a)$$</div>
+
+<h2>2. Dérivées usuelles et opérations</h2>
+<table><tr><th>$f(x)$</th><th>$f'(x)$</th></tr>
+<tr><td>$k$ (constante)</td><td>$0$</td></tr>
+<tr><td>$x^n$ ($n$ entier non nul)</td><td>$n\,x^{n-1}$</td></tr>
+<tr><td>$\dfrac1x$</td><td>$-\dfrac{1}{x^2}$</td></tr>
+<tr><td>$\sqrt{x}$</td><td>$\dfrac{1}{2\sqrt{x}}$</td></tr></table>
+<div class="formule"><p><b>Opérations.</b> Pour $u$ et $v$ dérivables :</p>
+$$(u+v)'=u'+v' \qquad (ku)'=ku' \qquad (uv)'=u'v+uv'$$
+$$\left(\dfrac1v\right)'=-\dfrac{v'}{v^2} \qquad \left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2} \qquad \big(f(ax+b)\big)'=a\,f'(ax+b)$$</div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=(2x+1)(x^2-3)$ : $f'(x)=2(x^2-3)+(2x+1)\times2x=6x^2+2x-6$.</p></div>
+
+<h2>3. Dérivée et variations</h2>
+<div class="thm"><p><b>Théorème.</b> Sur un intervalle : si $f'\geqslant0$, $f$ est croissante ; si $f'\leqslant0$, $f$ est décroissante ; si $f'=0$, $f$ est constante.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour étudier une fonction : calculer $f'$, étudier son signe (factoriser !), dresser le tableau de variations, en déduire les extremums. Un extremum local se produit là où $f'$ s’annule <i>en changeant de signe</i>.</p></div>
+
+<h2>4. Dérivée seconde et convexité</h2>
+<div class="def"><p><b>Définition.</b> La <b>dérivée seconde</b> $f''$ est la dérivée de $f'$. La fonction $f$ est <b>convexe</b> sur un intervalle si sa courbe est située au-dessus de ses tangentes ; <b>concave</b> si elle est en dessous.</p></div>
+<div class="prop"><p><b>Propriété.</b> Si $f''\geqslant0$ sur $I$, $f$ est convexe sur $I$ (la pente $f'$ augmente). Si $f''\leqslant0$, $f$ est concave (la pente diminue).</p></div>
+<div class="def"><p><b>Point d’inflexion.</b> C’est un point où la courbe traverse sa tangente, c’est-à-dire où $f''$ s’annule <i>en changeant de signe</i> : la convexité change.</p></div>
+<div class="remarque"><p><b>Interprétation.</b> Pour une quantité $f(t)$ : $f'$ est la vitesse de variation ; un point d’inflexion marque l’instant où la croissance est la plus rapide (ou la plus lente).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Tangente : $y=f'(a)(x-a)+f(a)$. $(uv)'=u'v+uv'$ ; $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$. $f'\geqslant0\Rightarrow$ croissante. $f''\geqslant0\Rightarrow$ convexe ; $f''$ change de signe $\Rightarrow$ point d’inflexion.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Dérivée et tangente</h3><p>Soit $f(x)=3x^3-2x^2+5x-1$. Calculer $f'(x)$, puis déterminer l’équation de la tangente à la courbe au point d’abscisse $1$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Bénéfice d’une entreprise</h3><p>Une entreprise fabrique $x$ centaines d’objets par jour, $x\in[0\,;\,8]$. Son bénéfice en milliers d’euros est $B(x)=-x^3+6x^2+15x-10$.</p><ol><li>Calculer $B'(x)$ et vérifier que $B'(x)=-3(x-5)(x+1)$.</li><li>Dresser le tableau de variations de $B$. Pour quelle production le bénéfice est-il maximal ? Quel est-il ?</li><li>Étudier la convexité de $B$ et préciser le point d’inflexion.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Concentration d’un médicament</h3><p>La concentration (en mg/L) d’un médicament dans le sang, $t$ heures après la prise, est $C(t)=\dfrac{2t}{t^2+1}$ pour $t\geqslant0$.</p><ol><li>Calculer $C'(t)$ et étudier son signe.</li><li>En déduire le moment où la concentration est maximale et sa valeur.</li><li>À quels instants la concentration vaut-elle $0{,}5$ mg/L ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Dérivées d’un polynôme : $(x^n)'=n\,x^{n-1}$, $(ku)'=ku'$ et $(u+v)'=u'+v'$.</li>
+<li data-sec="1">Tangente au point d’abscisse $a$ : $y=f'(a)\,(x-a)+f(a)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$f'(x)=3\times3x^2-2\times2x+5=9x^2-4x+5$. On a $f(1)=3-2+5-1=5$ et $f'(1)=9-4+5=10$. La tangente a pour équation $y=10(x-1)+5$, soit $\mathbf{y=10x-5}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Dérivée d’un polynôme : $(x^n)'=n\,x^{n-1}$ ; factoriser $f'$ pour étudier son signe.</li>
+<li data-sec="3">Un extremum local apparaît là où $f'$ s’annule en changeant de signe.</li>
+<li data-sec="4">Convexité : si $f''\geqslant0$ sur un intervalle, $f$ est convexe ; un point d’inflexion est un point où $f''$ change de signe.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$B'(x)=-3x^2+12x+15=-3(x^2-4x-5)$. Or $(x-5)(x+1)=x^2-4x-5$, donc $B'(x)=-3(x-5)(x+1)$.</li><li>Sur $[0\,;\,8]$, $x+1&gt;0$ donc $B'(x)$ a le signe de $-(x-5)$ : positif pour $x&lt;5$, négatif pour $x&gt;5$. Valeurs : $B(0)=-10$, $B(5)=-125+150+75-10=90$, $B(8)=-512+384+120-10=-18$.
+<table><tr><th>$x$</th><td>$0$</td><td></td><td>$5$</td><td></td><td>$8$</td></tr><tr><th>$B'(x)$</th><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td></td></tr><tr><th>$B$</th><td>$-10$</td><td>$\nearrow$</td><td>$90$</td><td>$\searrow$</td><td>$-18$</td></tr></table>
+Le bénéfice est maximal pour $x=5$ (500 objets) et vaut <b>90 milliers d’euros</b>.</li><li>$B''(x)=-6x+12$ s’annule en $x=2$ : $B''\geqslant0$ sur $[0\,;\,2]$ ($B$ convexe), $B''\leqslant0$ sur $[2\,;\,8]$ ($B$ concave). Point d’inflexion en $x=2$, avec $B(2)=-8+24+30-10=36$ : le point $(2\,;\,36)$. C’est là que le bénéfice croît le plus vite.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Quotient : $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$.</li>
+<li data-sec="3">Étudier le signe de $f'$ (factoriser) pour dresser le tableau de variations, puis lire le maximum.</li>
+<li>Équation du second degré : discriminant $\Delta=b^2-4ac$ et racines $\dfrac{-b\pm\sqrt{\Delta}}{2a}$ si $\Delta\geqslant0$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Avec $u=2t$ et $v=t^2+1$ : $C'(t)=\dfrac{2(t^2+1)-2t\times2t}{(t^2+1)^2}=\dfrac{2-2t^2}{(t^2+1)^2}=\dfrac{2(1-t)(1+t)}{(t^2+1)^2}$. Le dénominateur et $1+t$ sont positifs : $C'(t)$ a le signe de $1-t$, positif sur $[0\,;\,1[$, négatif sur $]1\,;\,+\infty[$.</li><li>$C$ est croissante jusqu’à $t=1$ puis décroissante : maximum en $t=1$, soit <b>1 heure après la prise</b>, avec $C(1)=\dfrac22=\mathbf{1}$ mg/L.</li><li>$\dfrac{2t}{t^2+1}=0{,}5\iff4t=t^2+1\iff t^2-4t+1=0$. $\Delta=16-4=12$, d’où $t=\dfrac{4\pm2\sqrt3}{2}=2\pm\sqrt3$. La concentration vaut $0{,}5$ mg/L à $t=2-\sqrt3\approx0{,}27$ h (environ 16 min) et à $t=2+\sqrt3\approx3{,}73$ h.</li></ol></div>
+</section>

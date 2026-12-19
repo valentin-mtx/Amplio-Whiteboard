@@ -1,0 +1,53 @@
+<h1>Équations différentielles simples</h1>
+<p class="intro">Beaucoup de phénomènes obéissent à une règle du type « la vitesse de variation dépend de la quantité présente » : refroidissement d’une boisson, concentration d’un médicament, croissance d’une population. Cette règle s’écrit comme une équation différentielle, dont la solution est une fonction.</p>
+
+<h2>1. Vocabulaire</h2>
+<div class="def"><p><b>Définition.</b> Une <b>équation différentielle</b> est une équation dont l’inconnue est une fonction $y$ et qui relie $y$ à sa dérivée $y'$. <b>Résoudre</b> l’équation, c’est trouver toutes les fonctions dérivables vérifiant cette relation pour tout $x$ d’un intervalle. Une <b>condition initiale</b> (par exemple $y(0)=y_0$) sélectionne une solution unique.</p></div>
+
+<h2>2. L’équation $y'=ay$</h2>
+<div class="thm"><p><b>Théorème.</b> Soit $a$ un réel. Les solutions de $y'=ay$ sont les fonctions
+$$y(x)=C\,e^{ax},\quad C\in\mathbb{R}.$$
+Avec la condition $y(x_0)=y_0$, il y a une seule solution : $C=y_0\,e^{-ax_0}$ ; en particulier $y(0)=y_0$ donne $y=y_0e^{ax}$.</p></div>
+<div class="remarque"><p><b>Pourquoi ?</b> $(Ce^{ax})'=aCe^{ax}=a\,y$. Si $a&gt;0$ la solution croît (croissance exponentielle) ; si $a&lt;0$ elle décroît vers $0$ (décroissance, refroidissement).</p></div>
+
+<h2>3. L’équation $y'=ay+b$</h2>
+<div class="thm"><p><b>Théorème.</b> Soient $a\neq0$ et $b$ deux réels. Les solutions de $y'=ay+b$ sont les fonctions
+$$y(x)=C\,e^{ax}-\dfrac{b}{a},\quad C\in\mathbb{R}.$$</p></div>
+<div class="methode"><p><b>Méthode.</b></p>
+<ol><li>Chercher la <b>solution constante</b> $y=-\dfrac ba$ (c’est l’état d’équilibre : $y'=0$).</li><li>Ajouter la solution générale de $y'=ay$ : $Ce^{ax}$.</li><li>Utiliser la condition initiale pour calculer $C$.</li><li>Si $a&lt;0$ : $y$ tend vers l’équilibre $-\dfrac ba$ quand $x\to+\infty$.</li></ol></div>
+<div class="exemple"><p><b>Exemple.</b> $y'=-2y+4$, $y(0)=5$. L’équilibre est $-\dfrac4{-2}=2$ donc $y=Ce^{-2x}+2$ ; $y(0)=C+2=5$ donne $C=3$ : $y(x)=3e^{-2x}+2$.</p></div>
+
+<h2>4. Modèles classiques</h2>
+<ul>
+<li><b>Croissance ou décroissance proportionnelle</b> : $N'=kN$ donne $N=N_0e^{kt}$.</li>
+<li><b>Loi de refroidissement de Newton</b> : la température $T$ d’un objet dans une pièce à $T_a$ vérifie $T'=-k(T-T_a)$, donc $T=T_a+(T_0-T_a)e^{-kt}$.</li>
+<li><b>Perfusion</b> : une quantité $q$ de médicament, éliminée à la vitesse $k\,q$ et apportée à débit constant $d$, vérifie $q'=-kq+d$, qui tend vers l’équilibre $\dfrac dk$.</li>
+</ul>
+
+<div class="retenir"><p><b>À retenir.</b> $y'=ay\iff y=Ce^{ax}$. $y'=ay+b\iff y=Ce^{ax}-\dfrac ba$. La condition initiale donne $C$. Si $a&lt;0$, la solution converge vers l’équilibre $-\dfrac ba$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Résolutions</h3><p>Résoudre : (a) $y'=3y$ avec $y(0)=2$ ; (b) $y'=-2y+4$ avec $y(0)=5$ ; (c) $y'=0{,}5y+3$ avec $y(0)=1$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Un café qui refroidit</h3><p>Un café à $90\,^\circ\text{C}$ est posé dans une pièce à $20\,^\circ\text{C}$. Sa température $T(t)$ (en $^\circ\text{C}$, $t$ en minutes) vérifie $T'=-0{,}1\,(T-20)$.</p><ol><li>Montrer que $T'=-0{,}1T+2$, puis déterminer $T(t)$.</li><li>Au bout de combien de temps le café atteint-il $50\,^\circ\text{C}$ ? (arrondi à la seconde près)</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Perfusion</h3><p>Un patient reçoit en perfusion un médicament à raison de 10 mg par heure. L’organisme en élimine chaque heure une fraction proportionnelle à la quantité présente : la quantité $q(t)$ (en mg) vérifie $q'=-0{,}2\,q+10$, avec $q(0)=0$.</p><ol><li>Déterminer $q(t)$.</li><li>Quelle quantité maximale approche-t-on à long terme ?</li><li>Au bout de combien d’heures la quantité atteint-elle 40 mg ? (arrondi au dixième)</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Solutions de $y'=ay$ : $y=C\,e^{ax}$ ; la condition initiale donne $C$.</li>
+<li data-sec="3">Solutions de $y'=ay+b$ : $y=C\,e^{ax}-\dfrac ba$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>(a) $y=Ce^{3x}$ et $y(0)=C=2$ : $\mathbf{y=2e^{3x}}$.</p><p>(b) Équilibre $-\dfrac{4}{-2}=2$, donc $y=Ce^{-2x}+2$ ; $y(0)=C+2=5$ donne $C=3$ : $\mathbf{y=3e^{-2x}+2}$.</p><p>(c) Équilibre $-\dfrac{3}{0{,}5}=-6$, donc $y=Ce^{0{,}5x}-6$ ; $y(0)=C-6=1$ donne $C=7$ : $\mathbf{y=7e^{0{,}5x}-6}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">Refroidissement : $T'=-k\,(T-T_a)$, donc $T=T_a+(T_0-T_a)\,e^{-kt}$.</li>
+<li data-sec="3">Forme $y'=ay+b$ : solution $Ce^{ax}-\dfrac ba$, la constante $C$ vient de la condition initiale.</li>
+<li data-fiche="03-exponentielle-logarithme" data-sec="4">Résoudre $e^{u}=a$ : $u=\ln a$ (avec $a>0$).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$-0{,}1(T-20)=-0{,}1T+2$. L’équilibre est $-\dfrac{2}{-0{,}1}=20$, donc $T(t)=Ce^{-0{,}1t}+20$. Avec $T(0)=90$ : $C=70$ et $T(t)=\mathbf{20+70e^{-0{,}1t}}$.</li><li>$T(t)=50\iff70e^{-0{,}1t}=30\iff e^{-0{,}1t}=\dfrac37\iff-0{,}1t=\ln\dfrac37\iff t=10\ln\dfrac73\approx10\times0{,}8473\approx8{,}47$ min, soit environ <b>8 min 28 s</b>.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Perfusion : $q'=-kq+d$, qui tend vers l’équilibre $\dfrac dk$.</li>
+<li data-sec="3">Forme $y'=ay+b$ : $y=Ce^{ax}-\dfrac ba$, puis la condition initiale donne $C$.</li>
+<li data-fiche="03-exponentielle-logarithme" data-sec="4">Pour trouver un instant où une exponentielle atteint une valeur, isoler $e^{u}$ puis prendre le logarithme : $u=\ln a$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Équilibre : $-\dfrac{10}{-0{,}2}=50$. Donc $q(t)=Ce^{-0{,}2t}+50$ ; $q(0)=C+50=0$ donne $C=-50$ : $q(t)=\mathbf{50-50e^{-0{,}2t}}$.</li><li>Comme $e^{-0{,}2t}\to0$, $q(t)\to\mathbf{50}$ mg : la quantité tend vers 50 mg sans jamais l’atteindre.</li><li>$q(t)=40\iff50e^{-0{,}2t}=10\iff e^{-0{,}2t}=0{,}2\iff t=\dfrac{\ln5}{0{,}2}=5\ln5\approx8{,}05$. Il faut environ <b>8,0 heures</b>.</li></ol></div>
+</section>

@@ -1,0 +1,62 @@
+<h1>Nombres, intervalles et valeur absolue</h1>
+<p class="intro">Avant de calculer, il faut savoir de quels nombres on parle. Cette fiche fixe le vocabulaire des ensembles de nombres, de l’arithmétique, des intervalles et de la valeur absolue, qui servent à décrire des solutions d’équations et d’inéquations.</p>
+
+<h2>1. Les ensembles de nombres</h2>
+<ul>
+<li>$\mathbb{N}$ : entiers naturels $0,1,2,\dots$ ; $\mathbb{Z}$ : entiers relatifs ;</li>
+<li>$\mathbb{D}$ : nombres décimaux (fractions de dénominateur $10^n$) ; $\mathbb{Q}$ : rationnels (quotients $\dfrac{p}{q}$ d’entiers, $q\neq0$) ;</li>
+<li>$\mathbb{R}$ : réels (tous les nombres de la droite numérique, dont $\sqrt2$ et $\pi$, qui ne sont pas rationnels).</li>
+</ul>
+<p>On a $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}$. Le symbole $\in$ se lit « appartient à », $\subset$ « est inclus dans ». Un réel qui n’est pas rationnel est dit <b>irrationnel</b>.</p>
+<div class="exemple"><p><b>Exemple.</b> $-3\in\mathbb{Z}$ mais $-3\notin\mathbb{N}$ ; $\dfrac13\in\mathbb{Q}$ mais $\dfrac13\notin\mathbb{D}$ ; $\sqrt2\in\mathbb{R}\setminus\mathbb{Q}$.</p></div>
+
+<h2>2. Arithmétique</h2>
+<div class="def"><p><b>Définition.</b> Soient $a$ et $b$ deux entiers, $b\neq0$. On dit que $b$ <b>divise</b> $a$ (ou que $a$ est un <b>multiple</b> de $b$) s’il existe un entier $k$ tel que $a=kb$. Un entier $p\geqslant2$ est <b>premier</b> s’il n’a que deux diviseurs positifs : $1$ et lui-même.</p></div>
+<div class="prop"><p><b>Propriété.</b> Tout entier $n\geqslant2$ se décompose de façon unique (à l’ordre près) en produit de nombres premiers. Un entier est pair s’il est de la forme $2k$, impair s’il est de la forme $2k+1$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour savoir si $n$ est premier, on teste les nombres premiers $p$ avec $p^2\leqslant n$ : si aucun ne divise $n$, alors $n$ est premier.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $360=2^3\times3^2\times5$. Pour $97$ : $2,3,5,7$ ne le divisent pas et $11^2=121&gt;97$, donc $97$ est premier.</p></div>
+
+<h2>3. Intervalles</h2>
+<p>Un intervalle est une partie « sans trou » de $\mathbb{R}$. Pour $a&lt;b$ :</p>
+<table><tr><th>Intervalle</th><th>Inégalité</th><th>Nom</th></tr>
+<tr><td>$[a\,;\,b]$</td><td>$a\leqslant x\leqslant b$</td><td>fermé</td></tr>
+<tr><td>$]a\,;\,b[$</td><td>$a&lt; x&lt; b$</td><td>ouvert</td></tr>
+<tr><td>$[a\,;\,b[$</td><td>$a\leqslant x&lt; b$</td><td>semi-ouvert</td></tr>
+<tr><td>$[a\,;\,+\infty[$</td><td>$x\geqslant a$</td><td>non borné</td></tr>
+<tr><td>$]-\infty\,;\,b[$</td><td>$x&lt; b$</td><td>non borné</td></tr></table>
+<p>Les crochets sont toujours <b>ouverts en $\pm\infty$</b>. L’<b>intersection</b> $I\cap J$ contient les réels qui sont dans $I$ <b>et</b> dans $J$ ; la <b>réunion</b> $I\cup J$ ceux qui sont dans $I$ <b>ou</b> dans $J$.</p>
+<div class="exemple"><p><b>Exemple.</b> $[-2\,;\,3[\,\cap\,[1\,;\,5]=[1\,;\,3[$ et $[-2\,;\,3[\,\cup\,[1\,;\,5]=[-2\,;\,5]$.</p></div>
+
+<h2>4. Valeur absolue et distance</h2>
+<div class="def"><p><b>Définition.</b> La <b>valeur absolue</b> d’un réel $x$ est $|x|=x$ si $x\geqslant0$ et $|x|=-x$ si $x&lt;0$. La <b>distance</b> entre deux réels $a$ et $b$ est $|a-b|$.</p></div>
+<div class="prop"><p><b>Propriété.</b> Pour $r\geqslant0$ : $|x-a|\leqslant r \iff a-r\leqslant x\leqslant a+r\iff x\in[a-r\,;\,a+r]$. L’intervalle $[a-r\,;\,a+r]$ est l’intervalle de <b>centre $a$ et de rayon $r$</b>. De même, $|x-a|&gt;r\iff x\in\,]-\infty\,;\,a-r[\,\cup\,]a+r\,;\,+\infty[$.</p></div>
+<div class="remarque"><p><b>Attention.</b> $|x|\geqslant0$ toujours, et $\sqrt{x^2}=|x|$ (et non $x$).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}$ ; $b\mid a\iff a=kb$ ; $|x-a|\leqslant r\iff x\in[a-r\,;\,a+r]$ ; $|a-b|$ = distance de $a$ à $b$ ; $\cap$ = « et », $\cup$ = « ou ».</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Appartenances</h3><p>Pour chaque nombre, donner le plus petit ensemble parmi $\mathbb{N},\mathbb{Z},\mathbb{D},\mathbb{Q},\mathbb{R}$ qui le contient : $-7$ ; $\dfrac{12}{4}$ ; $0{,}125$ ; $\dfrac{5}{3}$ ; $\sqrt{9}$ ; $\sqrt{5}$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Intervalles</h3><p>1) Écrire à l’aide d’intervalles : $\{x\in\mathbb{R}\mid |x-2|\leqslant 3\}$ et $\{x\in\mathbb{R}\mid |x+1|&gt;4\}$.<br>2) Déterminer $[-3\,;\,2]\cap\,]0\,;\,5]$ et $[-3\,;\,2]\cup\,]0\,;\,5]$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Arithmétique</h3><p>1) Décomposer $420$ en facteurs premiers. 2) $391$ est-il premier ? 3) Montrer que la somme de trois entiers consécutifs est un multiple de $3$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Inclusions : $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{D}\subset\mathbb{Q}\subset\mathbb{R}$ ; on cherche le plus petit de ces ensembles qui contient le nombre.</li>
+<li data-fiche="02-calcul-numerique-litteral" data-sec="2">$\sqrt a$ est le réel positif dont le carré vaut $a$ ; pour $a\geqslant0$, $\sqrt{a^2}=a$.</li>
+<li data-sec="1">Décimal : nombre de la forme $\dfrac{p}{10^n}$, fraction de dénominateur une puissance de $10$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$-7\in\mathbb{Z}$ ; $\dfrac{12}{4}=3\in\mathbb{N}$ ; $0{,}125=\dfrac{125}{1000}\in\mathbb{D}$ ; $\dfrac53\in\mathbb{Q}$ (non décimal) ; $\sqrt9=3\in\mathbb{N}$ ; $\sqrt5\in\mathbb{R}$ (irrationnel).</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">$|x-a|\leqslant r\iff x\in[a-r\,;\,a+r]$ : intervalle de centre $a$ et de rayon $r$.</li>
+<li data-sec="4">$|x-a|&gt;r\iff x\in\,]-\infty\,;\,a-r[\,\cup\,]a+r\,;\,+\infty[$.</li>
+<li data-sec="3">Intersection $I\cap J$ : nombres dans $I$ et dans $J$ ; réunion $I\cup J$ : nombres dans $I$ ou dans $J$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1) $|x-2|\leqslant3\iff 2-3\leqslant x\leqslant 2+3$, donc $x\in[-1\,;\,5]$. Puis $|x+1|=|x-(-1)|&gt;4\iff x&lt;-5$ ou $x&gt;3$, donc $x\in\,]-\infty\,;\,-5[\,\cup\,]3\,;\,+\infty[$.<br>2) Les réels communs vont de $0$ (exclu) à $2$ (inclus) : $[-3\,;\,2]\cap\,]0\,;\,5]=\,]0\,;\,2]$. La réunion couvre de $-3$ à $5$ : $[-3\,;\,5]$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Tout entier $n\geqslant2$ se décompose de façon unique en produit de nombres premiers.</li>
+<li data-sec="2">Pour tester si $n$ est premier, on regarde les nombres premiers $p$ tels que $p^2\leqslant n$.</li>
+<li data-sec="2">$b$ divise $a$ s’il existe un entier $k$ tel que $a=kb$ ; un multiple de $3$ s’écrit $3k$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) $420=2\times210=2^2\times105=2^2\times3\times35=2^2\times3\times5\times7$.<br>2) $\sqrt{391}\approx19{,}8$ : on teste les premiers $\leqslant19$. $391=17\times23$ (car $17\times23=391$). Donc $391$ n’est pas premier.<br>3) Soient $n$, $n+1$, $n+2$ : leur somme vaut $3n+3=3(n+1)$, multiple de $3$.</p></div>
+</section>

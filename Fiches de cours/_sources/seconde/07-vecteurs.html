@@ -1,0 +1,48 @@
+<h1>Vecteurs et repérage</h1>
+<p class="intro">Un vecteur décrit un déplacement : direction, sens et longueur. Avec des coordonnées, il permet de démontrer qu’un quadrilatère est un parallélogramme, que des points sont alignés ou que des droites sont parallèles.</p>
+
+<h2>1. Vecteurs</h2>
+<div class="def"><p><b>Définition.</b> Le vecteur $\vec{AB}$ est caractérisé par sa <b>direction</b> (celle de $(AB)$), son <b>sens</b> (de $A$ vers $B$) et sa <b>norme</b> $\|\vec{AB}\|=AB$. Deux vecteurs sont <b>égaux</b> s’ils ont même direction, sens et norme.</p></div>
+<div class="prop"><p><b>Propriétés.</b> $\vec{AB}=\vec{DC}\iff ABCD$ est un parallélogramme (éventuellement aplati) ; $I$ est le milieu de $[AB]$ $\iff\vec{AI}=\vec{IB}$. <b>Relation de Chasles</b> : $\vec{AB}+\vec{BC}=\vec{AC}$. L’opposé de $\vec{AB}$ est $\vec{BA}=-\vec{AB}$.</p></div>
+
+<h2>2. Coordonnées</h2>
+<p>Dans un repère $(O\,;\,\vec\imath,\vec\jmath)$, un vecteur $\vec u$ a des coordonnées $\begin{pmatrix}x\\y\end{pmatrix}$ : $\vec u=x\vec\imath+y\vec\jmath$.</p>
+<div class="formule"><p><b>Formules.</b> Pour $A(x_A\,;\,y_A)$, $B(x_B\,;\,y_B)$, $\vec u\begin{pmatrix}x\\y\end{pmatrix}$, $\vec v\begin{pmatrix}x'\\y'\end{pmatrix}$ et $k$ réel :</p>
+$$\vec{AB}\begin{pmatrix}x_B-x_A\\y_B-y_A\end{pmatrix},\quad \vec u+\vec v\begin{pmatrix}x+x'\\y+y'\end{pmatrix},\quad k\vec u\begin{pmatrix}kx\\ky\end{pmatrix}.$$
+$$\text{Milieu de }[AB]\ :\ I\left(\dfrac{x_A+x_B}{2}\,;\,\dfrac{y_A+y_B}{2}\right).$$
+<p>Dans un repère <b>orthonormé</b> : $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$ et $\|\vec u\|=\sqrt{x^2+y^2}$.</p></div>
+
+<h2>3. Colinéarité</h2>
+<div class="def"><p><b>Définition.</b> Deux vecteurs $\vec u$ et $\vec v$ sont <b>colinéaires</b> si l’un est un multiple de l’autre : $\vec v=k\vec u$ (ou $\vec u=\vec 0$).</p></div>
+<div class="prop"><p><b>Propriété (critère).</b> $\vec u\begin{pmatrix}x\\y\end{pmatrix}$ et $\vec v\begin{pmatrix}x'\\y'\end{pmatrix}$ sont colinéaires $\iff xy'-x'y=0$ (le <b>déterminant</b>).</p></div>
+<div class="prop"><p><b>Conséquences.</b> $(AB)\parallel(CD)\iff\vec{AB}$ et $\vec{CD}$ colinéaires ; $A,B,C$ sont alignés $\iff\vec{AB}$ et $\vec{AC}$ colinéaires.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\vec u\begin{pmatrix}2\\-3\end{pmatrix}$, $\vec v\begin{pmatrix}-4\\6\end{pmatrix}$ : $2\times6-(-4)\times(-3)=12-12=0$, colinéaires ($\vec v=-2\vec u$).</p></div>
+<div class="methode"><p><b>Méthode : parallélogramme.</b> Pour montrer que $ABCD$ est un parallélogramme, calculer $\vec{AB}$ et $\vec{DC}$ et vérifier qu’ils sont égaux (mêmes coordonnées).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\vec{AB}(x_B-x_A\,;\,y_B-y_A)$ ; milieu = moyennes ; $AB=\sqrt{\Delta x^2+\Delta y^2}$ (repère orthonormé) ; colinéaires $\iff xy'-x'y=0$ ; $\vec{AB}=\vec{DC}\iff ABCD$ parallélogramme ; Chasles $\vec{AB}+\vec{BC}=\vec{AC}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Coordonnées</h3><p>Dans un repère orthonormé, $A(-2\,;\,1)$, $B(4\,;\,3)$, $C(1\,;\,-2)$. Calculer les coordonnées de $\vec{AB}$, du milieu $I$ de $[AC]$, et la longueur $AB$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Parallélogramme</h3><p>Avec $A(1\,;\,1)$, $B(5\,;\,2)$, $C(6\,;\,5)$, déterminer les coordonnées du point $D$ tel que $ABCD$ soit un parallélogramme. Vérifier avec les milieux des diagonales.</p></div>
+<div class="exercice"><h3>Exercice 3 · Alignement</h3><p>Soient $A(1\,;\,2)$, $B(3\,;\,8)$ et $C(m\,;\,5)$. Pour quelle valeur de $m$ les points $A$, $B$ et $C$ sont-ils alignés ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Coordonnées : $\vec{AB}\begin{pmatrix}x_B-x_A\\y_B-y_A\end{pmatrix}$.</li>
+<li data-sec="2">Milieu de $[AC]$ : $I\left(\dfrac{x_A+x_C}2\,;\,\dfrac{y_A+y_C}2\right)$.</li>
+<li data-sec="2">Repère orthonormé : $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$\vec{AB}\begin{pmatrix}4-(-2)\\3-1\end{pmatrix}=\begin{pmatrix}6\\2\end{pmatrix}$. $I\left(\dfrac{-2+1}2\,;\,\dfrac{1+(-2)}2\right)=\left(-\dfrac12\,;\,-\dfrac12\right)$. $AB=\sqrt{36+4}=\sqrt{40}=2\sqrt{10}\approx6{,}32$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">$ABCD$ est un parallélogramme si et seulement si $\vec{AB}=\vec{DC}$.</li>
+<li data-sec="2">Deux vecteurs sont égaux si leurs coordonnées sont égales.</li>
+<li data-sec="2">Milieu : $I\left(\dfrac{x_A+x_B}2\,;\,\dfrac{y_A+y_B}2\right)$ pour vérifier le résultat.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$ABCD$ parallélogramme $\iff\vec{AB}=\vec{DC}$. $\vec{AB}\begin{pmatrix}4\\1\end{pmatrix}$ et $\vec{DC}\begin{pmatrix}6-x_D\\5-y_D\end{pmatrix}$ : $6-x_D=4$, $5-y_D=1$, donc $D(2\,;\,4)$. Vérification : milieu de $[AC]$ : $\left(\dfrac72\,;\,3\right)$ ; milieu de $[BD]$ : $\left(\dfrac{5+2}2\,;\,\dfrac{2+4}2\right)=\left(\dfrac72\,;\,3\right)$. Les diagonales se coupent en leur milieu.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Colinéarité : $\vec u$ et $\vec v$ sont colinéaires si $xy'-x'y=0$.</li>
+<li data-sec="3">Alignement : $A$, $B$, $C$ sont alignés si et seulement si $\vec{AB}$ et $\vec{AC}$ sont colinéaires.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>$\vec{AB}\begin{pmatrix}2\\6\end{pmatrix}$, $\vec{AC}\begin{pmatrix}m-1\\3\end{pmatrix}$. Alignés $\iff2\times3-6(m-1)=0\iff6-6m+6=0\iff m=2$. Vérification : $\vec{AC}\begin{pmatrix}1\\3\end{pmatrix}=\dfrac12\vec{AB}$.</p></div>
+</section>

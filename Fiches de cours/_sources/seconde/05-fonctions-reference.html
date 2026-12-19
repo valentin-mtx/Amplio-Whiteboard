@@ -1,0 +1,55 @@
+<h1>Fonctions de référence</h1>
+<p class="intro">Six fonctions simples reviennent partout : carré, cube, inverse, racine carrée, valeur absolue et affines. Connaître leurs courbes et leurs variations permet de comparer des expressions et de résoudre des inéquations.</p>
+
+<h2>1. La fonction carré $x\mapsto x^2$</h2>
+<p>Définie sur $\mathbb{R}$, <b>paire</b> (courbe : parabole symétrique par rapport à l’axe des ordonnées). Décroissante sur $]-\infty\,;\,0]$, croissante sur $[0\,;\,+\infty[$ ; minimum $0$ en $0$.</p>
+<table><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$0$</td><td></td><td>$+\infty$</td></tr><tr><th>$x^2$</th><td></td><td>$\searrow$</td><td>$0$</td><td>$\nearrow$</td><td></td></tr></table>
+
+<h2>2. La fonction cube $x\mapsto x^3$</h2>
+<p>Définie sur $\mathbb{R}$, <b>impaire</b>, strictement croissante sur $\mathbb{R}$.</p>
+
+<h2>3. La fonction inverse $x\mapsto\dfrac1x$</h2>
+<p>Définie sur $\mathbb{R}^*=\mathbb{R}\setminus\{0\}$, <b>impaire</b>, décroissante sur $]-\infty\,;\,0[$ et sur $]0\,;\,+\infty[$ (mais pas sur $\mathbb{R}^*$ entier : $-1&lt;1$ et pourtant $\frac1{-1}&lt;\frac11$). Courbe : une <b>hyperbole</b>.</p>
+
+<h2>4. La fonction racine carrée $x\mapsto\sqrt x$</h2>
+<p>Définie sur $[0\,;\,+\infty[$, strictement croissante. Ni paire ni impaire (ensemble non symétrique).</p>
+
+<h2>5. La fonction valeur absolue $x\mapsto|x|$</h2>
+<p>Définie sur $\mathbb{R}$, <b>paire</b>, décroissante sur $]-\infty\,;\,0]$, croissante sur $[0\,;\,+\infty[$ ; minimum $0$ en $0$. Sa courbe est formée de deux demi-droites ($y=-x$ puis $y=x$).</p>
+<figure><svg viewBox="0 0 220 130" width="220"><line x1="10" y1="100" x2="210" y2="100" stroke="#111"/><line x1="110" y1="125" x2="110" y2="5" stroke="#111"/><polyline points="30,20 110,100 190,20" fill="none" stroke="#c8102e" stroke-width="2"/><text x="150" y="18" fill="#c8102e" font-size="11">y = |x|</text></svg><figcaption>Courbe de la valeur absolue.</figcaption></figure>
+
+<h2>6. Comparaisons utiles</h2>
+<div class="prop"><p><b>Propriété.</b> Pour $a,b\geqslant0$ : $a&lt;b\iff a^2&lt;b^2\iff\sqrt a&lt;\sqrt b$. Pour $a,b&gt;0$ : $a&lt;b\iff\dfrac1a&gt;\dfrac1b$. Pour $a,b&lt;0$, le carré <b>renverse</b> l’ordre. Sur $[0\,;\,1]$ : $x^3\leqslant x^2\leqslant x\leqslant\sqrt x$ ; sur $[1\,;\,+\infty[$ : $\sqrt x\leqslant x\leqslant x^2\leqslant x^3$.</p></div>
+<div class="methode"><p><b>Méthode : encadrer.</b> Si $2\leqslant x\leqslant3$ alors $\dfrac13\leqslant\dfrac1x\leqslant\dfrac12$ (l’inverse renverse l’ordre) et $4\leqslant x^2\leqslant9$ (le carré le conserve sur $\mathbb{R}_+$).</p></div>
+<div class="exemple"><p><b>Équations clés.</b> $x^2=k$ : $x=\pm\sqrt k$ ; $\sqrt x=k$ : $x=k^2$ si $k\geqslant0$ ; $\dfrac1x=k$ : $x=\dfrac1k$ si $k\neq0$ ; $|x|=k$ : $x=\pm k$ si $k\geqslant0$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Paires : carré, valeur absolue. Impaires : cube, inverse, identité. Racine : définie sur $\mathbb{R}_+$, croissante. Inverse : décroissante sur chaque intervalle de $\mathbb{R}^*$, renverse l’ordre. Carré : renverse l’ordre sur $\mathbb{R}_-$, le conserve sur $\mathbb{R}_+$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Encadrements</h3><p>Soit $x$ tel que $1\leqslant x\leqslant4$. Encadrer $x^2$, $\sqrt x$ et $\dfrac1x$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Résoudre avec les courbes</h3><p>Résoudre dans $\mathbb{R}$ : 1) $x^2\leqslant 9$ ; 2) $\dfrac1x\geqslant\dfrac12$ ; 3) $x^2&gt;5$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Comparer sans calculatrice</h3><p>1) Comparer $(-3)^2$ et $(-2)^2$ puis $(-0{,}5)^2$ et $(-0{,}2)^2$. 2) Comparer $\sqrt{7}+\sqrt{3}$ et $\sqrt{10}+1$ en comparant leurs carrés (ils sont positifs). 3) Montrer que, pour $x&gt;0$, $x+\dfrac1x\geqslant2$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="6">Méthode : pour encadrer, on applique la fonction aux bornes ; l’inverse renverse l’ordre, le carré le conserve sur les positifs.</li>
+<li data-sec="1">Fonction carré : croissante sur $[0\,;\,+\infty[$.</li>
+<li data-sec="4">Fonction racine : strictement croissante sur $[0\,;\,+\infty[$.</li>
+<li data-sec="3">Fonction inverse : décroissante sur $]0\,;\,+\infty[$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>Carré croissant sur $\mathbb{R}_+$ : $1\leqslant x^2\leqslant16$. Racine croissante : $1\leqslant\sqrt x\leqslant2$. Inverse décroissante sur $]0\,;\,+\infty[$ : $\dfrac14\leqslant\dfrac1x\leqslant1$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="6">Équations clés : $x^2=k$, $\sqrt x=k$, $\dfrac1x=k$, $|x|=k$, chacune avec sa condition d’existence.</li>
+<li data-fiche="01-nombres-intervalles" data-sec="4">$|x|\leqslant r\iff x\in[-r\,;\,r]$ ; $|x|&gt;r$ : $x$ est en dehors de $[-r\,;\,r]$.</li>
+<li data-sec="3">Fonction inverse : le signe de $\dfrac1x$ est celui de $x$ ; sur $]0\,;\,+\infty[$, l’inverse renverse l’ordre.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1) $x^2\leqslant9\iff|x|\leqslant3\iff x\in[-3\,;\,3]$.<br>2) Il faut $x\neq0$. Si $x&lt;0$, $\dfrac1x&lt;0&lt;\dfrac12$ : pas de solution. Si $x&gt;0$, $\dfrac1x\geqslant\dfrac12\iff x\leqslant2$ (inverse décroissante). $S=\,]0\,;\,2]$.<br>3) $x^2&gt;5\iff|x|&gt;\sqrt5\iff x\in\,]-\infty\,;\,-\sqrt5[\,\cup\,]\sqrt5\,;\,+\infty[$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="6">Sur $\mathbb{R}_-$, le carré renverse l’ordre : pour $a&lt;b&lt;0$, on a $a^2&gt;b^2$.</li>
+<li data-sec="6">Comparer deux nombres positifs revient à comparer leurs carrés.</li>
+<li data-fiche="02-calcul-numerique-litteral" data-sec="3">Identité $(a-b)^2=a^2-2ab+b^2$ pour écrire $x^2-2x+1$ sous forme de carré.</li>
+<li data-fiche="02-calcul-numerique-litteral" data-sec="4">Pour montrer une inégalité, on étudie le signe de la différence.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) $(-3)^2=9&gt;4=(-2)^2$ (nombres $-3&lt;-2$ mais le carré renverse l’ordre sur $\mathbb{R}_-$) ; $(-0{,}5)^2=0{,}25&gt;0{,}04=(-0{,}2)^2$.<br>2) Les deux nombres sont positifs. $(\sqrt7+\sqrt3)^2=10+2\sqrt{21}$ et $(\sqrt{10}+1)^2=11+2\sqrt{10}$. Or $\sqrt{21}&gt;4{,}5$ (car $4{,}5^2=20{,}25$) et $\sqrt{10}&lt;3{,}2$ (car $3{,}2^2=10{,}24$), donc $2\sqrt{21}-2\sqrt{10}&gt;2\times1{,}3=2{,}6&gt;1$, c’est-à-dire $10+2\sqrt{21}&gt;11+2\sqrt{10}$. Ainsi $\sqrt7+\sqrt3&gt;\sqrt{10}+1$.<br>3) $x+\dfrac1x-2=\dfrac{x^2-2x+1}{x}=\dfrac{(x-1)^2}{x}\geqslant0$ car $x&gt;0$. Donc $x+\dfrac1x\geqslant2$.</p></div>
+</section>

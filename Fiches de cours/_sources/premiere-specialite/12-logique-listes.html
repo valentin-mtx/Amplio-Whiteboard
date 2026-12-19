@@ -1,0 +1,57 @@
+<h1>Vocabulaire ensembliste, logique et listes en Python</h1>
+<p class="intro">Ce chapitre donne le langage commun des mathématiques (ensembles, quantificateurs, implications) et introduit les listes, indispensables pour programmer des suites, des simulations et des calculs de statistiques ou de probabilités.</p>
+
+<h2>1. Ensembles</h2>
+<div class="def"><p><b>Vocabulaire.</b> $x\in E$ : $x$ appartient à $E$. $A\subset E$ : $A$ est <b>inclus</b> dans $E$ (tout élément de $A$ est dans $E$). $A\cap B$ : <b>intersection</b> (éléments communs). $A\cup B$ : <b>réunion</b> (éléments de $A$ ou de $B$, éventuellement des deux). $\overline A$ : <b>complémentaire</b> de $A$ dans l’ensemble de référence. $\emptyset$ : ensemble vide. $\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}$.</p></div>
+<div class="prop"><p><b>Lois de Morgan.</b> $\overline{A\cap B}=\overline A\cup\overline B$ et $\overline{A\cup B}=\overline A\cap\overline B$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $A=[1\,;\,5]$, $B=]3\,;\,8]$ : $A\cap B=]3\,;\,5]$, $A\cup B=[1\,;\,8]$, $\overline A=]-\infty\,;\,1[\,\cup\,]5\,;\,+\infty[$.</p></div>
+
+<h2>2. Logique</h2>
+<div class="def"><p><b>Quantificateurs.</b> $\forall$ : « pour tout » ; $\exists$ : « il existe ». <b>Négation</b> : la négation de « $\forall x,\ P(x)$ » est « $\exists x,\ \text{non }P(x)$ » ; la négation de « $\exists x,\ P(x)$ » est « $\forall x,\ \text{non }P(x)$ ».</p></div>
+<div class="def"><p><b>Implication.</b> « $P\Rightarrow Q$ » : si $P$ est vraie alors $Q$ est vraie. Sa <b>réciproque</b> est « $Q\Rightarrow P$ » ; sa <b>contraposée</b> est « $\text{non }Q\Rightarrow\text{non }P$ », <b>équivalente</b> à l’implication de départ (pas la réciproque !). « $P\iff Q$ » signifie $P\Rightarrow Q$ et $Q\Rightarrow P$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> « Si $n$ est un multiple de $4$, alors $n$ est pair » est vraie ; sa réciproque est fausse (contre-exemple : $n=6$). Sa contraposée : « si $n$ est impair, alors $n$ n’est pas un multiple de $4$ ».</p></div>
+<div class="methode"><p><b>Raisonnements.</b> Pour <b>réfuter</b> une propriété universelle, un seul <b>contre-exemple</b> suffit ; un exemple ne <i>démontre</i> pas une propriété universelle. <b>Disjonction de cas</b> : on traite tous les cas possibles (ex. $n$ pair, $n$ impair). <b>Contraposée</b> : pour démontrer $P\Rightarrow Q$, on démontre $\text{non }Q\Rightarrow\text{non }P$. <b>Absurde</b> : on suppose le contraire de ce qu’on veut prouver et on aboutit à une contradiction.</p></div>
+
+<h2>3. Listes en Python</h2>
+<p>Une <b>liste</b> est une suite ordonnée d’éléments, notée entre crochets. Les <b>indices</b> commencent à $0$.</p>
+<div class="prop"><p><code>L = [4, 7, 1]</code> crée une liste ; <code>L[0]</code> vaut 4 ; <code>len(L)</code> vaut 3 ; <code>L.append(9)</code> ajoute 9 à la fin ; <code>L[1] = 5</code> modifie un élément ; <code>sum(L)</code> donne la somme ; <code>L[-1]</code> est le dernier élément ; <code>[0] * 5</code> donne <code>[0, 0, 0, 0, 0]</code>.</p></div>
+<div class="methode"><p><b>Parcourir une liste.</b> <code>for x in L:</code> parcourt les éléments ; <code>for i in range(len(L)):</code> parcourt les indices.</p></div>
+<div class="exemple"><p><b>Exemple (suite).</b> Liste des termes de $u_0=2$, $u_{n+1}=3u_n-1$ :<br>
+<code>u = 2</code><br><code>L = [u]</code><br><code>for n in range(5):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;u = 3 * u - 1</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;L.append(u)</code><br>
+La liste obtenue est $[2, 5, 14, 41, 122, 365]$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\cap$ = « et », $\cup$ = « ou ». Négation : $\forall\leftrightarrow\exists$ et on nie la propriété. Contraposée $\equiv$ implication ; réciproque $\not\equiv$ implication. Contre-exemple pour réfuter. Liste Python : indices depuis $0$, <code>len</code>, <code>append</code>, <code>for x in L</code>.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Ensembles</h3><p>Soit $A=[-2\,;\,4]$ et $B=]1\,;\,6]$ des intervalles de $\mathbb{R}$. Déterminer $A\cap B$, $A\cup B$ et le complémentaire de $A$ dans $\mathbb{R}$. Que vaut $\overline{A\cap B}$ ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Logique</h3><p>1) Écrire la négation de : « tous les élèves de la classe ont plus de 15 ans » et de « il existe un réel $x$ tel que $x^2&lt;0$ ». 2) Pour l’implication « si $n$ est pair alors $n^2$ est pair », écrire la réciproque et la contraposée, puis dire si chacune est vraie. 3) La proposition « pour tout réel $x$, $x^2\geqslant x$ » est-elle vraie ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Listes</h3><p>1) Qu’affichent <code>L = [3, 8, 5]</code> puis <code>print(L[1], len(L), sum(L))</code> ? 2) Écrire un programme qui construit la liste des $10$ premiers termes ($u_0$ à $u_9$) de la suite arithmétique de premier terme $4$ et de raison $3$. 3) Écrire un programme qui calcule la moyenne des valeurs d’une liste <code>L</code>.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">$A\cap B$ : éléments communs ; $A\cup B$ : éléments de $A$ ou de $B$.</li>
+<li data-sec="1">Complémentaire $\overline A$ dans l’ensemble de référence ; lois de Morgan : $\overline{A\cap B}=\overline A\cup\overline B$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$A\cap B=]1\,;\,4]$ (éléments à la fois dans $A$ et dans $B$). $A\cup B=[-2\,;\,6]$. $\overline A=]-\infty\,;\,-2[\,\cup\,]4\,;\,+\infty[$. Par les lois de Morgan, $\overline{A\cap B}=\overline A\cup\overline B=]-\infty\,;\,1]\,\cup\,]4\,;\,+\infty[$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Négation : la négation de « $\forall x,\ P(x)$ » est « $\exists x,\ \text{non }P(x)$ ».</li>
+<li data-sec="2">Réciproque : $Q\Rightarrow P$ ; contraposée : $\text{non }Q\Rightarrow\text{non }P$, équivalente à $P\Rightarrow Q$.</li>
+<li data-sec="2">Pour réfuter une propriété « pour tout », un seul contre-exemple suffit.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) Négation de la première : « il existe un élève de la classe qui a 15 ans ou moins ». Négation de la seconde : « pour tout réel $x$, $x^2\geqslant0$ » (vraie).</p>
+<p>2) Réciproque : « si $n^2$ est pair alors $n$ est pair » — vraie. Contraposée : « si $n^2$ est impair alors $n$ est impair » — vraie (équivalente à l’implication de départ, qui est vraie). Preuve de la réciproque par contraposée : si $n=2k+1$ est impair, alors $n^2=4k^2+4k+1=2(2k^2+2k)+1$ est impair.</p>
+<p>3) Fausse : contre-exemple $x=\dfrac12$, $x^2=\dfrac14<\dfrac12$. (Elle est vraie seulement pour $x\leqslant0$ ou $x\geqslant1$.)</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Indices depuis $0$ ; <code>len(L)</code> donne le nombre d’éléments, <code>sum(L)</code> leur somme.</li>
+<li data-sec="3">Construire une liste : <code>L = [u]</code>, puis dans une boucle <code>for</code> ajouter les termes avec <code>L.append(...)</code>.</li>
+<li data-fiche="02-suites" data-sec="2">Suite arithmétique : $u_n=u_0+nr$, chaque terme s’obtient en ajoutant $r$.</li>
+<li>Moyenne : somme des valeurs divisée par leur nombre.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) <code>L[1]</code> est le deuxième élément, donc 8 ; <code>len(L)</code> vaut 3 ; <code>sum(L)</code> vaut 16. Affichage : <code>8 3 16</code>.</p>
+<p>2) <code>u = 4</code><br><code>L = [u]</code><br><code>for n in range(9):</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;u = u + 3</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;L.append(u)</code><br>On obtient $[4, 7, 10, 13, 16, 19, 22, 25, 28, 31]$ (10 termes : $u_n=4+3n$, $u_9=31$).</p>
+<p>3) <code>moyenne = sum(L) / len(L)</code>. Par exemple, pour <code>L = [3, 8, 5]</code> : $\dfrac{16}{3}\approx5{,}33$. Sans <code>sum</code> : <code>s = 0</code>, puis <code>for x in L: s = s + x</code>, puis <code>s / len(L)</code>.</p></div>
+</section>

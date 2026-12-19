@@ -1,0 +1,74 @@
+<h1>Arithmétique : nombres premiers, PGCD, fractions irréductibles</h1>
+<p class="intro">L’arithmétique étudie les nombres entiers et leurs diviseurs. Elle sert à simplifier des fractions au maximum, à partager équitablement des quantités et à comprendre la structure des nombres.</p>
+
+<h2>1. Multiples, diviseurs, critères</h2>
+<div class="def"><p><b>Définition.</b> Si $a=b\times k$ avec $a$, $b$, $k$ entiers (et $b\neq0$), on dit que $b$ est un <b>diviseur</b> de $a$ et que $a$ est un <b>multiple</b> de $b$. On dit aussi que $a$ est <b>divisible</b> par $b$.</p></div>
+<div class="prop"><p><b>Critères de divisibilité.</b> Un entier est divisible :</p>
+<ul><li>par 2 s’il se termine par 0, 2, 4, 6 ou 8 ; par 5 s’il se termine par 0 ou 5 ; par 10 s’il se termine par 0 ;</li>
+<li>par 3 (resp. 9) si la somme de ses chiffres est divisible par 3 (resp. 9).</li></ul></div>
+<div class="exemple"><p><b>Exemple.</b> $5\,412$ : somme des chiffres $5+4+1+2=12$, divisible par 3 mais pas par 9. Donc $5\,412$ est divisible par 3, pas par 9. Il est pair, donc divisible par 2.</p></div>
+
+<h2>2. Nombres premiers et décomposition</h2>
+<div class="def"><p><b>Définition.</b> Un entier naturel est <b>premier</b> s’il possède exactement deux diviseurs : 1 et lui-même. Ainsi 1 n’est pas premier ; 2 est le seul premier pair.</p></div>
+<p>Les premiers nombres premiers sont : $2,\ 3,\ 5,\ 7,\ 11,\ 13,\ 17,\ 19,\ 23,\ 29,\ 31,\ 37\ldots$</p>
+<div class="thm"><p><b>Théorème.</b> Tout entier supérieur ou égal à 2 s’écrit de façon <b>unique</b> (à l’ordre près) comme produit de nombres premiers : c’est sa <b>décomposition en facteurs premiers</b>.</p></div>
+<div class="methode"><p><b>Méthode.</b> On divise successivement par les plus petits nombres premiers possibles (2, 3, 5, 7…) jusqu’à obtenir 1. Pour savoir si $n$ est premier, il suffit de tester les nombres premiers $p$ tels que $p^2\leqslant n$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $180=2\times90=2\times2\times45=2^2\times3^2\times5$. Et $97$ est premier : il n’est divisible ni par 2, 3, 5, ni par 7 (car $11^2=121&gt;97$).</p></div>
+
+<h2>3. PGCD de deux entiers</h2>
+<div class="def"><p><b>Définition.</b> Le <b>PGCD</b> de deux entiers $a$ et $b$ est le plus grand entier qui divise à la fois $a$ et $b$. On le note $\mathrm{PGCD}(a\,;\,b)$. Deux entiers dont le PGCD vaut 1 sont dits <b>premiers entre eux</b>.</p></div>
+<div class="methode"><p><b>Méthode 1 : algorithme d’Euclide.</b> On remplace le couple $(a\,;\,b)$, avec $a&gt;b$, par $(b\,;\,r)$ où $r$ est le reste de la division euclidienne de $a$ par $b$. Le PGCD est le <b>dernier reste non nul</b>.</p></div>
+<div class="methode"><p><b>Méthode 2 : décompositions.</b> On décompose $a$ et $b$ en facteurs premiers ; le PGCD est le produit des facteurs communs, pris avec le plus petit exposant.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\mathrm{PGCD}(150\,;\,84)$. $150=1\times84+66$ ; $84=1\times66+18$ ; $66=3\times18+12$ ; $18=1\times12+6$ ; $12=2\times6+0$. Le dernier reste non nul est 6 : $\mathrm{PGCD}=6$. Avec les décompositions : $150=2\times3\times5^2$ et $84=2^2\times3\times7$, donc $\mathrm{PGCD}=2\times3=6$.</p></div>
+
+<h2>4. Fractions irréductibles</h2>
+<div class="def"><p><b>Définition.</b> Une fraction $\dfrac{a}{b}$ est <b>irréductible</b> si on ne peut plus la simplifier, c’est-à-dire si $\mathrm{PGCD}(a\,;\,b)=1$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour rendre $\dfrac{a}{b}$ irréductible, on divise numérateur et dénominateur par $\mathrm{PGCD}(a\,;\,b)$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\dfrac{150}{84}=\dfrac{150\div6}{84\div6}=\dfrac{25}{14}$, irréductible car $25=5^2$ et $14=2\times7$ n’ont aucun facteur commun.</p></div>
+<div class="remarque"><p><b>Remarque.</b> Le PGCD sert aussi dans les problèmes de partage : « combien de lots identiques au maximum, sans reste ? » La réponse est un PGCD.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Premier : deux diviseurs exactement (2, 3, 5, 7, 11…). Décomposition en facteurs premiers unique. $\mathrm{PGCD}(a\,;\,b)$ = dernier reste non nul dans l’algorithme d’Euclide. $\dfrac{a}{b}$ irréductible $\iff \mathrm{PGCD}(a\,;\,b)=1$ ; on simplifie en divisant par le PGCD.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Décomposer et simplifier</h3>
+<ol><li>Le nombre 91 est-il premier ? Justifier.</li>
+<li>Décomposer 84 et 360 en produit de facteurs premiers.</li>
+<li>En déduire $\mathrm{PGCD}(84\,;\,360)$ puis écrire $\dfrac{84}{360}$ sous forme irréductible.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Algorithme d’Euclide</h3>
+<ol><li>Calculer $\mathrm{PGCD}(252\,;\,198)$ avec l’algorithme d’Euclide.</li>
+<li>Rendre irréductible la fraction $\dfrac{198}{252}$.</li>
+<li>Les nombres 252 et 198 sont-ils premiers entre eux ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Composition de sachets</h3>
+<p>Une confiserie a 168 chocolats et 140 bonbons. Elle veut réaliser des sachets identiques, contenant chacun le même nombre de chocolats et le même nombre de bonbons, en utilisant toute la marchandise.</p>
+<ol><li>Quel est le nombre maximal de sachets ?</li>
+<li>Quelle est alors la composition de chaque sachet ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Un nombre premier n’a que deux diviseurs, 1 et lui-même. Pour tester $n$, on essaie les nombres premiers $p$ tels que $p^2\leqslant n$.</li>
+<li data-sec="2">Décomposition en facteurs premiers : diviser successivement par 2, 3, 5, 7… jusqu’à obtenir 1.</li>
+<li data-sec="3">PGCD par les décompositions : produit des facteurs communs, affectés du plus petit exposant.</li>
+<li data-sec="4">Fraction irréductible : diviser le numérateur et le dénominateur par leur PGCD.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<ol><li>$91=7\times13$ : il admet 7 comme diviseur autre que 1 et 91, donc <b>91 n’est pas premier</b>.</li>
+<li>$84=2\times42=2^2\times21=2^2\times3\times7$. $360=2\times180=2^2\times90=2^3\times45=2^3\times3^2\times5$.</li>
+<li>Facteurs communs : $2$ (exposant minimal 2), $3$ (exposant minimal 1). $\mathrm{PGCD}(84\,;\,360)=2^2\times3=12$. Alors $\dfrac{84}{360}=\dfrac{84\div12}{360\div12}=\dfrac{7}{30}$, irréductible.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Algorithme d’Euclide : on remplace $(a\,;\,b)$ par $(b\,;\,r)$, où $r$ est le reste de la division de $a$ par $b$ ; le PGCD est le dernier reste non nul.</li>
+<li data-sec="4">Fraction irréductible : diviser le numérateur et le dénominateur par le PGCD.</li>
+<li data-sec="4">Deux entiers sont premiers entre eux si leur PGCD vaut 1.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<ol><li>$252=1\times198+54$ ; $198=3\times54+36$ ; $54=1\times36+18$ ; $36=2\times18+0$. Le dernier reste non nul est 18 : $\mathrm{PGCD}(252\,;\,198)=18$.</li>
+<li>$\dfrac{198}{252}=\dfrac{198\div18}{252\div18}=\dfrac{11}{14}$.</li>
+<li>Leur PGCD vaut 18, différent de 1 : <b>ils ne sont pas premiers entre eux</b>.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Un partage en lots identiques, sans reste et au nombre maximal de lots, correspond à un PGCD.</li>
+<li data-sec="3">Chaque lot reçoit le quotient de chaque quantité totale par le nombre de lots.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<ol><li>Le nombre de sachets doit diviser 168 et 140, et on cherche le plus grand : c’est le PGCD. $168=1\times140+28$ ; $140=5\times28+0$. Donc $\mathrm{PGCD}(168\,;\,140)=28$ : <b>28 sachets</b> au maximum.</li>
+<li>Chocolats par sachet : $168\div28=6$. Bonbons par sachet : $140\div28=5$. Chaque sachet contient <b>6 chocolats et 5 bonbons</b>. Vérification : $28\times6=168$ et $28\times5=140$.</li></ol></div>
+</section>

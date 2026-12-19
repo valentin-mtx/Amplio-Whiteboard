@@ -1,0 +1,49 @@
+<h1>Lois à densité : uniforme et exponentielle</h1>
+<p class="intro">Quand une grandeur peut prendre n’importe quelle valeur d’un intervalle (temps d’attente, durée de vie), on ne peut plus compter les cas : on décrit la probabilité par l’aire sous une courbe appelée densité.</p>
+
+<h2>1. Densité de probabilité</h2>
+<div class="def"><p><b>Définition.</b> Une fonction $f$ est une <b>densité</b> sur un intervalle $I$ si elle est continue, positive sur $I$, et si l’aire totale sous sa courbe vaut $1$ : $\int_If(x)\,dx=1$. Une variable aléatoire $X$ de densité $f$ vérifie</p>
+$$P(a\leqslant X\leqslant b)=\int_a^bf(x)\,dx$$</div>
+<div class="prop"><p><b>Propriétés.</b> $P(X=a)=0$ pour tout $a$, donc inégalités larges ou strictes donnent le même résultat : $P(X\leqslant a)=P(X&lt;a)$. Aussi $P(X&gt;a)=1-P(X\leqslant a)$.</p></div>
+<div class="def"><p><b>Espérance.</b> Si $X$ a pour densité $f$ sur $[a\,;\,b]$ : $E(X)=\int_a^bx\,f(x)\,dx$ (moyenne théorique de la variable).</p></div>
+
+<h2>2. Loi uniforme sur $[a\,;\,b]$</h2>
+<div class="def"><p><b>Définition.</b> $X$ suit la <b>loi uniforme</b> $\mathcal U([a\,;\,b])$ si sa densité est constante : $f(x)=\dfrac1{b-a}$ sur $[a\,;\,b]$. Chaque sous-intervalle de même longueur est équiprobable.</p></div>
+<div class="formule"><p><b>Formules.</b> Pour $a\leqslant c\leqslant d\leqslant b$ :</p>
+$$P(c\leqslant X\leqslant d)=\dfrac{d-c}{b-a} \qquad E(X)=\dfrac{a+b}2$$</div>
+<div class="exemple"><p><b>Exemple.</b> Un nombre tiré au hasard dans $[0\,;\,10]$ : $P(2\leqslant X\leqslant7)=\dfrac{5}{10}=0{,}5$ et $E(X)=5$.</p></div>
+
+<h2>3. Loi exponentielle $\mathcal E(\lambda)$</h2>
+<div class="def"><p><b>Définition.</b> Pour $\lambda&gt;0$, $X$ suit la <b>loi exponentielle de paramètre $\lambda$</b> si sa densité est $f(x)=\lambda e^{-\lambda x}$ sur $[0\,;\,+\infty[$. Elle modélise des durées de vie ou d’attente sans vieillissement.</p></div>
+<div class="formule"><p><b>Formules.</b> Pour $t\geqslant0$ :</p>
+$$P(X\leqslant t)=1-e^{-\lambda t} \qquad P(X&gt;t)=e^{-\lambda t} \qquad P(a\leqslant X\leqslant b)=e^{-\lambda a}-e^{-\lambda b} \qquad E(X)=\dfrac1\lambda$$</div>
+<div class="thm"><p><b>Absence de mémoire.</b> Pour tous $s,t\geqslant0$ : $P_{X&gt;s}(X&gt;s+t)=P(X&gt;t)$. Sachant que l’appareil a déjà fonctionné $s$ heures, la probabilité qu’il tienne encore $t$ heures est la même que celle d’un appareil neuf.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour trouver $\lambda$ à partir de la moyenne : $\lambda=\dfrac1{E(X)}$. Pour trouver le temps $t$ tel que $P(X\leqslant t)=p$ : $t=-\dfrac{\ln(1-p)}\lambda$ ; la <b>médiane</b> est $t=\dfrac{\ln2}\lambda$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $P(a\leqslant X\leqslant b)=\int_a^bf$ ; $\int f=1$ ; $P(X=a)=0$. Uniforme : $\dfrac{d-c}{b-a}$ et $E=\dfrac{a+b}2$. Exponentielle : $P(X&gt;t)=e^{-\lambda t}$, $E=\dfrac1\lambda$, sans mémoire.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Attente du bus</h3><p>Un bus passe toutes les 10 minutes. Un voyageur arrive à un instant aléatoire ; son temps d’attente $X$ (en minutes) suit la loi uniforme sur $[0\,;\,10]$.</p><ol><li>Donner la densité de $X$.</li><li>Calculer la probabilité d’attendre au plus 3 minutes, puis entre 2 et 7 minutes, puis plus de 8 minutes.</li><li>Quelle est l’attente moyenne ?</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Trouver une densité</h3><p>Soit $f(x)=k\,x$ sur $[0\,;\,2]$ et $0$ ailleurs.</p><ol><li>Déterminer $k$ pour que $f$ soit une densité.</li><li>Calculer $P(X\leqslant1)$.</li><li>Calculer $E(X)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Centre d’appels</h3><p>La durée d’attente (en minutes) avant qu’un opérateur réponde suit une loi exponentielle de moyenne 4 minutes.</p><ol><li>Déterminer $\lambda$.</li><li>Calculer la probabilité d’attendre plus de 6 minutes, puis moins de 2 minutes (arrondis à $10^{-3}$).</li><li>Un client a déjà attendu 2 minutes. Quelle est la probabilité qu’il attende encore plus de 4 minutes ?</li><li>Déterminer le temps d’attente médian.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Loi uniforme : densité constante $\dfrac{1}{b-a}$ et $P(c\leqslant X\leqslant d)=\dfrac{d-c}{b-a}$.</li>
+<li data-sec="2">Espérance d’une loi uniforme sur $[a\,;\,b]$ : $E(X)=\dfrac{a+b}{2}$.</li>
+<li data-sec="1">$P(X>a)=1-P(X\leqslant a)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$f(x)=\dfrac1{10-0}=\mathbf{0{,}1}$ sur $[0\,;\,10]$.</li><li>$P(X\leqslant3)=\dfrac3{10}=\mathbf{0{,}3}$ ; $P(2\leqslant X\leqslant7)=\dfrac5{10}=\mathbf{0{,}5}$ ; $P(X&gt;8)=\dfrac2{10}=\mathbf{0{,}2}$.</li><li>$E(X)=\dfrac{0+10}2=\mathbf5$ minutes.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Densité : fonction continue et positive dont l’intégrale sur $I$ vaut $1$ : $\int_I f=1$.</li>
+<li data-sec="1">$P(a\leqslant X\leqslant b)=\int_a^b f(x)\,dx$ ; espérance $E(X)=\int_a^b x\,f(x)\,dx$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$f$ est positive si $k\geqslant0$ et $\int_0^2kx\,dx=k\left[\dfrac{x^2}2\right]_0^2=2k$. On veut $2k=1$ : $\mathbf{k=\dfrac12}$.</li><li>$P(X\leqslant1)=\int_0^1\dfrac x2\,dx=\left[\dfrac{x^2}4\right]_0^1=\mathbf{\dfrac14}$.</li><li>$E(X)=\int_0^2x\times\dfrac x2\,dx=\int_0^2\dfrac{x^2}2\,dx=\left[\dfrac{x^3}6\right]_0^2=\dfrac86=\mathbf{\dfrac43}$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Loi exponentielle : $\lambda=\dfrac{1}{E(X)}$ et $P(X>t)=e^{-\lambda t}$.</li>
+<li data-sec="3">Absence de mémoire : $P_{X>s}(X>s+t)=P(X>t)$.</li>
+<li data-sec="3">Pour $P(X\leqslant t)=p$ : $t=-\dfrac{\ln(1-p)}{\lambda}$ ; la médiane correspond à $p=0{,}5$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>$E(X)=\dfrac1\lambda=4$, donc $\lambda=\mathbf{0{,}25}$ min$^{-1}$.</li><li>$P(X&gt;6)=e^{-0{,}25\times6}=e^{-1{,}5}\approx\mathbf{0{,}223}$. $P(X&lt;2)=1-e^{-0{,}5}\approx1-0{,}607=\mathbf{0{,}393}$.</li><li>Par absence de mémoire : $P_{X&gt;2}(X&gt;6)=P(X&gt;4)=e^{-0{,}25\times4}=e^{-1}\approx\mathbf{0{,}368}$.</li><li>La médiane $m$ vérifie $P(X\leqslant m)=0{,}5$, soit $e^{-0{,}25m}=0{,}5$, d’où $m=\dfrac{\ln2}{0{,}25}=4\ln2\approx\mathbf{2{,}77}$ min. Une personne sur deux attend moins de 2 min 46 s, alors que la moyenne est de 4 min.</li></ol></div>
+</section>

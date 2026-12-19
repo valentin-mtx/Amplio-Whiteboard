@@ -1,0 +1,53 @@
+<h1>Lois de probabilité discrètes : binomiale et géométrique</h1>
+<p class="intro">Répéter la même expérience à deux issues (réussite ou échec) apparaît partout : pièces défectueuses sur une chaîne, patients qui réagissent à un traitement, appels commerciaux. Deux lois en découlent : la loi binomiale (combien de succès ?) et la loi géométrique (quand le premier succès ?).</p>
+
+<h2>1. Variable aléatoire discrète</h2>
+<div class="def"><p><b>Définition.</b> Une variable aléatoire $X$ prend des valeurs $x_1,\dots,x_k$ avec des probabilités $p_i=P(X=x_i)$ dont la somme vaut $1$. Son <b>espérance</b> (moyenne théorique) est $E(X)=\sum x_ip_i$ ; sa <b>variance</b> est $V(X)=\sum p_i\,(x_i-E(X))^2$ et son <b>écart-type</b> $\sigma(X)=\sqrt{V(X)}$.</p></div>
+
+<h2>2. Épreuve de Bernoulli et schéma de Bernoulli</h2>
+<div class="def"><p><b>Définitions.</b> Une <b>épreuve de Bernoulli</b> de paramètre $p$ a deux issues : le <b>succès</b> (probabilité $p$) et l’<b>échec</b> (probabilité $q=1-p$). Un <b>schéma de Bernoulli</b> est la répétition de $n$ épreuves de Bernoulli identiques et <b>indépendantes</b>.</p></div>
+
+<h2>3. Loi binomiale $\mathcal{B}(n\,;\,p)$</h2>
+<div class="def"><p><b>Définition.</b> Le nombre $X$ de succès dans un schéma de Bernoulli de $n$ épreuves suit la <b>loi binomiale</b> $\mathcal{B}(n\,;\,p)$.</p></div>
+<div class="formule"><p><b>Formules.</b> Pour $k\in\{0,1,\dots,n\}$ :</p>
+$$P(X=k)=\binom nk p^k(1-p)^{n-k} \qquad E(X)=np \qquad V(X)=np(1-p)$$
+<p>où $\binom nk$ (« $k$ parmi $n$ ») est le nombre de chemins à $k$ succès ; $\binom nk=\dfrac{n!}{k!\,(n-k)!}$, $\binom n0=\binom nn=1$.</p></div>
+<div class="prop"><p><b>Calculs usuels.</b> $P(X\geqslant1)=1-P(X=0)=1-(1-p)^n$ ; $P(X\leqslant k)=\sum_{i=0}^kP(X=i)$ s’obtient à la calculatrice (BinomFdp, BinomFRép).</p></div>
+<div class="remarque"><p><b>Quand l’utiliser ?</b> Il faut : un nombre fixé $n$ d’épreuves, deux issues, même probabilité $p$ à chaque épreuve, indépendance. Un tirage « avec remise » ou dans une grande population convient.</p></div>
+
+<h2>4. Loi géométrique $\mathcal{G}(p)$</h2>
+<div class="def"><p><b>Définition.</b> Dans une suite d’épreuves de Bernoulli indépendantes de paramètre $p\in]0\,;\,1[$, le <b>rang $X$ du premier succès</b> suit la <b>loi géométrique</b> $\mathcal{G}(p)$.</p></div>
+<div class="formule"><p><b>Formules.</b> Pour $k\geqslant1$ :</p>
+$$P(X=k)=(1-p)^{k-1}\,p \qquad P(X\leqslant k)=1-(1-p)^k \qquad P(X&gt;k)=(1-p)^k$$
+$$E(X)=\dfrac1p \qquad V(X)=\dfrac{1-p}{p^2}$$</div>
+<div class="remarque"><p><b>Sens.</b> Si le succès a une chance sur $5$, il faut en moyenne $5$ essais pour l’obtenir. La loi géométrique est « sans mémoire » : le passé n’influence pas la suite.</p></div>
+<div class="methode"><p><b>Méthode.</b> « Combien d’essais au minimum pour avoir au moins un succès avec une probabilité $\geqslant s$ ? » : résoudre $1-(1-p)^n\geqslant s$, soit $(1-p)^n\leqslant1-s$, puis passer au logarithme ($\ln(1-p)&lt;0$ : le sens de l’inégalité s’inverse).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\mathcal B(n\,;\,p)$ : $P(X=k)=\binom nkp^k(1-p)^{n-k}$, $E=np$, $V=np(1-p)$. $\mathcal G(p)$ : $P(X=k)=(1-p)^{k-1}p$, $P(X&gt;k)=(1-p)^k$, $E=\dfrac1p$. « Au moins un succès » : passer par le contraire.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Contrôle qualité</h3><p>Dans une usine, 5 % des pièces sont défectueuses. On prélève un lot de 20 pièces (tirage assimilé à des épreuves indépendantes). Soit $X$ le nombre de pièces défectueuses.</p><ol><li>Quelle est la loi de $X$ ?</li><li>Calculer la probabilité qu’aucune pièce ne soit défectueuse, puis qu’il y en ait au moins une (arrondis à $10^{-3}$).</li><li>Calculer $E(X)$ et $V(X)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Essai thérapeutique</h3><p>Un traitement est efficace avec une probabilité de $0{,}3$. On le teste sur 12 patients indépendants ; soit $X$ le nombre de patients chez qui il est efficace.</p><ol><li>Donner la loi de $X$ et calculer $E(X)$.</li><li>Calculer $P(X=2)$.</li><li>Calculer $P(X\leqslant1)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Démarchage téléphonique</h3><p>Un commercial conclut une vente à chaque appel avec une probabilité $0{,}2$, indépendamment des autres. Soit $X$ le rang de l’appel qui aboutit à la première vente.</p><ol><li>Quelle est la loi de $X$ ? Calculer $P(X=3)$ et $E(X)$.</li><li>Calculer $P(X\leqslant3)$ et $P(X&gt;10)$.</li><li>Combien d’appels doit-il passer au minimum pour être sûr à 95 % au moins d’obtenir au moins une vente ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="3">Répétition de $n$ épreuves identiques et indépendantes à deux issues : loi binomiale $\mathcal B(n\,;\,p)$.</li>
+<li data-sec="3">$E(X)=np$ et $V(X)=np(1-p)$ ; $P(X\geqslant1)=1-P(X=0)$.</li>
+<li data-sec="3">$P(X=k)=\binom nk p^k(1-p)^{n-k}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>20 épreuves identiques et indépendantes, deux issues, $p=0{,}05$ : $X$ suit $\mathcal B(20\,;\,0{,}05)$.</li><li>$P(X=0)=0{,}95^{20}\approx\mathbf{0{,}358}$. Donc $P(X\geqslant1)=1-0{,}358\approx\mathbf{0{,}642}$.</li><li>$E(X)=20\times0{,}05=\mathbf1$ ; $V(X)=20\times0{,}05\times0{,}95=\mathbf{0{,}95}$. En moyenne, une pièce défectueuse par lot.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">$P(X=k)=\binom nk p^k(1-p)^{n-k}$ avec $\binom nk=\dfrac{n!}{k!\,(n-k)!}$.</li>
+<li data-sec="3">$P(X\leqslant k)=\sum_{i=0}^{k}P(X=i)$, obtenue à la calculatrice (BinomFRép).</li>
+<li data-sec="3">Espérance d’une loi binomiale : $E(X)=np$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$X\sim\mathcal B(12\,;\,0{,}3)$ et $E(X)=12\times0{,}3=\mathbf{3{,}6}$.</li><li>$P(X=2)=\binom{12}2\times0{,}3^2\times0{,}7^{10}=66\times0{,}09\times0{,}0282\approx\mathbf{0{,}168}$.</li><li>$P(X\leqslant1)=P(X=0)+P(X=1)=0{,}7^{12}+12\times0{,}3\times0{,}7^{11}\approx0{,}0138+0{,}0712\approx\mathbf{0{,}085}$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Rang du premier succès : loi géométrique $\mathcal G(p)$, avec $P(X=k)=(1-p)^{k-1}\,p$.</li>
+<li data-sec="4">$P(X>k)=(1-p)^k$ et $E(X)=\dfrac1p$.</li>
+<li data-sec="4">Au moins un succès avec une probabilité au moins égale à $s$ : passer par le contraire, $(1-p)^n\leqslant1-s$, puis prendre le logarithme (le sens s’inverse si $\ln(1-p)<0$).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>$X$ suit la loi géométrique $\mathcal G(0{,}2)$. $P(X=3)=0{,}8^2\times0{,}2=0{,}64\times0{,}2=\mathbf{0{,}128}$ et $E(X)=\dfrac1{0{,}2}=\mathbf5$ appels en moyenne.</li><li>$P(X\leqslant3)=1-0{,}8^3=1-0{,}512=\mathbf{0{,}488}$. $P(X&gt;10)=0{,}8^{10}\approx\mathbf{0{,}107}$.</li><li>On veut $1-0{,}8^n\geqslant0{,}95\iff0{,}8^n\leqslant0{,}05\iff n\ln0{,}8\leqslant\ln0{,}05\iff n\geqslant\dfrac{\ln0{,}05}{\ln0{,}8}\approx\dfrac{-2{,}996}{-0{,}2231}\approx13{,}4$. Il faut donc <b>14 appels</b> (vérification : $0{,}8^{13}\approx0{,}055&gt;0{,}05$ et $0{,}8^{14}\approx0{,}044$).</li></ol></div>
+</section>

@@ -1,0 +1,13 @@
+{
+  "6e": {"dossier": "Collège/6e", "label": "Collège · 6e"},
+  "5e": {"dossier": "Collège/5e", "label": "Collège · 5e"},
+  "4e": {"dossier": "Collège/4e", "label": "Collège · 4e"},
+  "3e": {"dossier": "Collège/3e", "label": "Collège · 3e"},
+  "seconde": {"dossier": "Lycée/Seconde", "label": "Lycée · Seconde"},
+  "premiere-tronc-commun": {"dossier": "Lycée/Première tronc commun", "label": "Lycée · Première · maths du tronc commun"},
+  "premiere-specialite": {"dossier": "Lycée/Première spécialité", "label": "Lycée · Première · spécialité maths"},
+  "terminale-specialite": {"dossier": "Lycée/Terminale spécialité", "label": "Lycée · Terminale · spécialité maths"},
+  "maths-complementaires": {"dossier": "Lycée/Maths complémentaires", "label": "Lycée · Terminale · maths complémentaires"},
+  "maths-expertes": {"dossier": "Lycée/Maths expertes", "label": "Lycée · Terminale · maths expertes"},
+  "vocabulaire": {"dossier": "", "label": "Fiche · anglais des maths", "exercices": false}
+}

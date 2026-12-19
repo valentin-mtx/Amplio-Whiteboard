@@ -1,0 +1,58 @@
+<h1>Sommes de variables aléatoires et loi des grands nombres</h1>
+<p class="intro">Quand on additionne des résultats aléatoires (lancers répétés, gains successifs, mesures), on peut calculer espérance et variance de la somme. On en déduit que la moyenne d’un grand nombre d’épreuves se stabilise : c’est la loi des grands nombres.</p>
+
+<h2>1. Rappels : espérance et variance</h2>
+<div class="def"><p>Pour $X$ prenant les valeurs $x_i$ avec les probabilités $p_i$ : $E(X)=\sum p_ix_i$ ; $V(X)=E\bigl((X-E(X))^2\bigr)=E(X^2)-\bigl(E(X)\bigr)^2$ ; $\sigma(X)=\sqrt{V(X)}$.</p></div>
+<div class="prop"><p><b>Transformation affine.</b> Pour $a$ et $b$ réels : $E(aX+b)=aE(X)+b$ ; $V(aX+b)=a^2V(X)$ ; $\sigma(aX+b)=|a|\sigma(X)$.</p></div>
+
+<h2>2. Somme de variables aléatoires</h2>
+<div class="thm"><p><b>Linéarité de l’espérance.</b> Pour deux variables $X$ et $Y$ définies sur le même univers (indépendantes ou non) : $E(X+Y)=E(X)+E(Y)$.</p></div>
+<div class="def"><p><b>Indépendance.</b> $X$ et $Y$ sont <b>indépendantes</b> si, pour toutes valeurs $x$ et $y$, $P(X=x\text{ et }Y=y)=P(X=x)\times P(Y=y)$.</p></div>
+<div class="thm"><p><b>Variance d’une somme.</b> Si $X$ et $Y$ sont <b>indépendantes</b> : $V(X+Y)=V(X)+V(Y)$. (Faux en général sans indépendance.)</p></div>
+<div class="exemple"><p><b>Exemple.</b> Deux dés équilibrés : un dé a $E=3{,}5$ et $V=\dfrac{35}{12}$. La somme $S$ des deux a $E(S)=7$ et $V(S)=\dfrac{35}6$. Retrouver l’espérance $np$ de la loi binomiale : $X=X_1+\dots+X_n$ avec $X_i$ de Bernoulli ($E=p$, $V=p(1-p)$), d’où $E(X)=np$ et $V(X)=np(1-p)$.</p></div>
+
+<h2>3. Échantillon et moyenne</h2>
+<div class="def"><p><b>Échantillon.</b> Un échantillon de taille $n$ d’une loi est une liste $(X_1,\dots,X_n)$ de variables <b>indépendantes</b> suivant toutes cette loi (d’espérance $m$, de variance $V$, d’écart type $\sigma$). On note $S_n=X_1+\dots+X_n$ et $M_n=\dfrac{S_n}n$ la <b>moyenne</b>.</p></div>
+<div class="formule"><p>$E(S_n)=nm$ ; $V(S_n)=nV$ ; $\sigma(S_n)=\sigma\sqrt n$.</p><p>$E(M_n)=m$ ; $V(M_n)=\dfrac Vn$ ; $\sigma(M_n)=\dfrac\sigma{\sqrt n}$.</p></div>
+<p>La moyenne a la même espérance que chaque variable, mais sa variance <b>diminue</b> quand $n$ augmente : les moyennes se concentrent autour de $m$.</p>
+
+<h2>4. Inégalités de concentration</h2>
+<div class="thm"><p><b>Inégalité de Bienaymé-Tchebychev.</b> Pour toute variable aléatoire $X$ d’espérance $E(X)$ et de variance $V(X)$, et tout réel $\delta&gt;0$ :</p>
+$$P\bigl(|X-E(X)|\geqslant\delta\bigr)\leqslant\dfrac{V(X)}{\delta^2}.$$</div>
+<div class="thm"><p><b>Inégalité de concentration.</b> Appliquée à $M_n$ (d’espérance $m$ et de variance $\dfrac Vn$) :</p>
+$$P\bigl(|M_n-m|\geqslant\delta\bigr)\leqslant\dfrac{V}{n\,\delta^2}.$$</div>
+<div class="remarque"><p><b>Lecture.</b> La probabilité que la moyenne s’écarte de $m$ d’au moins $\delta$ est majorée par une quantité qui tend vers $0$ quand $n$ augmente. L’inégalité est souvent grossière, mais valable pour <b>toute</b> loi.</p></div>
+
+<h2>5. Loi des grands nombres</h2>
+<div class="thm"><p><b>Loi (faible) des grands nombres.</b> Pour tout $\delta&gt;0$, $\displaystyle\lim_{n\to+\infty}P\bigl(|M_n-m|\geqslant\delta\bigr)=0$.</p></div>
+<p>Autrement dit, la moyenne observée sur un grand échantillon est très probablement proche de l’espérance. En particulier, pour une loi binomiale $\mathcal B(n\,;p)$, la <b>fréquence</b> $\dfrac Xn$ de succès est proche de $p$ pour $n$ grand. Cela justifie l’approche fréquentiste des probabilités et les simulations.</p>
+<div class="methode"><p><b>Méthode.</b> Pour déterminer une taille d’échantillon $n$ garantissant $P(|M_n-m|\geqslant\delta)\leqslant\varepsilon$ : écrire $\dfrac V{n\delta^2}\leqslant\varepsilon$, soit $n\geqslant\dfrac V{\varepsilon\delta^2}$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $E(X+Y)=E(X)+E(Y)$ ; $V(X+Y)=V(X)+V(Y)$ si indépendantes ; $V(aX+b)=a^2V(X)$ ; $E(M_n)=m$ et $V(M_n)=\dfrac Vn$ ; Bienaymé-Tchebychev : $P(|X-E(X)|\geqslant\delta)\leqslant\dfrac{V(X)}{\delta^2}$ ; LGN : $P(|M_n-m|\geqslant\delta)\to0$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Espérance et variance</h3><p>Un jeu rapporte un gain $X$ (en euros) dont la loi est : $P(X=0)=0{,}5$, $P(X=1)=0{,}3$, $P(X=3)=0{,}2$.</p><ol><li>Calculer $E(X)$, $V(X)$ et $\sigma(X)$.</li><li>Un second jeu donne $Y=2X-1$. Calculer $E(Y)$ et $V(Y)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Somme de dés</h3><p>On lance $10$ fois un dé équilibré ; $X_i$ est le résultat du $i$-ème lancer, et $S=X_1+\dots+X_{10}$. On admet que $E(X_i)=3{,}5$ et $V(X_i)=\dfrac{35}{12}$.</p><ol><li>Calculer $E(S)$ et $V(S)$.</li><li>Calculer l’espérance et la variance de la moyenne $M=\dfrac S{10}$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Pile ou face</h3><p>On lance $n$ fois une pièce équilibrée. $X_i=1$ si pile, $0$ sinon, et $M_n=\dfrac{X_1+\dots+X_n}n$ est la fréquence de pile.</p><ol><li>Donner $E(X_i)$ et $V(X_i)$.</li><li>Montrer que $P\bigl(|M_n-0{,}5|\geqslant0{,}1\bigr)\leqslant\dfrac{25}n$.</li><li>Pour $n=1000$, que peut-on en déduire ?</li><li>Quelle valeur de $n$ garantit que la fréquence de pile est à moins de $0{,}1$ de $0{,}5$ avec une probabilité d’au moins $0{,}99$ ?</li><li>Soit $X\sim\mathcal B(100\,;0{,}5)$. Majorer $P(|X-50|\geqslant10)$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">$E(X)=\sum p_ix_i$ ; $V(X)=E(X^2)-E(X)^2$ ; $\sigma(X)=\sqrt{V(X)}$.</li>
+<li data-sec="1">Transformation affine : $E(aX+b)=aE(X)+b$ et $V(aX+b)=a^2V(X)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $E(X)=0\times0{,}5+1\times0{,}3+3\times0{,}2=0{,}9$. $E(X^2)=0+1\times0{,}3+9\times0{,}2=2{,}1$. $V(X)=2{,}1-0{,}9^2=2{,}1-0{,}81=1{,}29$ et $\sigma(X)=\sqrt{1{,}29}\approx1{,}14$.</p><p>2. $E(Y)=2\times0{,}9-1=0{,}8$ et $V(Y)=2^2\times1{,}29=5{,}16$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Linéarité de l’espérance : $E(X+Y)=E(X)+E(Y)$, sans hypothèse d’indépendance.</li>
+<li data-sec="2">Variance d’une somme : $V(X+Y)=V(X)+V(Y)$ si $X$ et $Y$ sont indépendantes.</li>
+<li data-sec="3">Moyenne d’un échantillon : $E(M_n)=m$ et $V(M_n)=\dfrac Vn$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. Les lancers sont indépendants : $E(S)=10\times3{,}5=35$ et $V(S)=10\times\dfrac{35}{12}=\dfrac{175}6\approx29{,}2$.</p><p>2. $E(M)=\dfrac{35}{10}=3{,}5$ et $V(M)=\dfrac1{100}V(S)=\dfrac{175}{600}=\dfrac7{24}\approx0{,}29$ (c’est bien $\dfrac{V}{n}=\dfrac{35/12}{10}$).</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Bienaymé-Tchebychev : $P(|X-E(X)|\geqslant\delta)\leqslant\dfrac{V(X)}{\delta^2}$.</li>
+<li data-sec="4">Appliquée à la moyenne : $P(|M_n-m|\geqslant\delta)\leqslant\dfrac{V}{n\,\delta^2}$.</li>
+<li data-sec="5">Taille d’échantillon : résoudre $\dfrac V{n\delta^2}\leqslant\varepsilon$ en $n$.</li>
+<li data-fiche="10-loi-binomiale" data-sec="4">Si $X\sim\mathcal B(n\,;p)$ : $E(X)=np$ et $V(X)=np(1-p)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $X_i$ suit une loi de Bernoulli de paramètre $0{,}5$ : $E(X_i)=0{,}5$ et $V(X_i)=0{,}5\times0{,}5=0{,}25$.</p><p>2. $E(M_n)=0{,}5$ et $V(M_n)=\dfrac{0{,}25}n$. D’après l’inégalité de Bienaymé-Tchebychev avec $\delta=0{,}1$ : $P(|M_n-0{,}5|\geqslant0{,}1)\leqslant\dfrac{0{,}25}{n\times0{,}01}=\dfrac{25}n$.</p><p>3. Pour $n=1000$ : probabilité au plus $\dfrac{25}{1000}=0{,}025$. La fréquence de pile est donc à moins de $0{,}1$ de $0{,}5$ avec une probabilité d’au moins $0{,}975$.</p><p>4. On veut $\dfrac{25}n\leqslant0{,}01\iff n\geqslant2500$. Avec $n=2500$ lancers, la garantie est atteinte.</p><p>5. $E(X)=50$, $V(X)=100\times0{,}5\times0{,}5=25$ ; donc $P(|X-50|\geqslant10)\leqslant\dfrac{25}{100}=0{,}25$.</p></div>
+</section>

@@ -1,0 +1,65 @@
+<h1>Statistiques et probabilités</h1>
+<p class="intro">Les statistiques résument une série de données par quelques nombres ; les probabilités mesurent les chances qu’un événement se produise. Deux outils pour décider face à l’incertitude.</p>
+
+<h2>1. Indicateurs statistiques</h2>
+<div class="def"><p><b>Définitions.</b> Soit une série de $n$ valeurs.</p>
+<ul><li>La <b>moyenne</b> est la somme des valeurs divisée par $n$. Avec des effectifs : $\bar x=\dfrac{n_1x_1+n_2x_2+\cdots+n_px_p}{n}$ (moyenne pondérée).</li>
+<li>La <b>médiane</b> partage la série <b>rangée dans l’ordre croissant</b> en deux groupes de même effectif : au moins la moitié des valeurs lui sont inférieures ou égales, au moins la moitié lui sont supérieures ou égales.</li>
+<li>L’<b>étendue</b> est la différence entre la plus grande et la plus petite valeur.</li></ul></div>
+<div class="methode"><p><b>Médiane.</b> Si $n$ est impair, c’est la valeur centrale (rang $\dfrac{n+1}{2}$). Si $n$ est pair, c’est la moyenne des deux valeurs centrales (rangs $\dfrac n2$ et $\dfrac n2+1$).</p></div>
+<div class="exemple"><p><b>Exemple.</b> Série : $7,\ 8,\ 9,\ 10,\ 11,\ 12,\ 12,\ 12,\ 14,\ 15$ ($n=10$). Moyenne $=\dfrac{110}{10}=11$ ; médiane $=\dfrac{11+12}{2}=11{,}5$ ; étendue $=15-7=8$.</p></div>
+<div class="remarque"><p><b>Remarque.</b> La moyenne est sensible aux valeurs extrêmes, la médiane beaucoup moins. Le programme de 2028 ajoute les <b>quartiles</b> et les boîtes à moustaches.</p></div>
+
+<h2>2. Probabilités</h2>
+<div class="def"><p><b>Définitions.</b> Une <b>expérience aléatoire</b> a plusieurs issues possibles dont on ne peut pas prévoir laquelle se réalisera. Un <b>événement</b> est un ensemble d’issues. Dans une situation d’<b>équiprobabilité</b> : $P(A)=\dfrac{\text{nombre d’issues favorables}}{\text{nombre d’issues possibles}}$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> $0\leqslant P(A)\leqslant1$ ; $P(\text{événement certain})=1$ ; $P(\text{événement impossible})=0$ ; $P(\bar A)=1-P(A)$ où $\bar A$ est l’événement contraire ; la somme des probabilités de toutes les issues vaut 1.</p></div>
+
+<h2>3. Expériences à deux épreuves</h2>
+<div class="methode"><p><b>Méthode.</b> On représente les issues par un <b>arbre</b> ou un <b>tableau à double entrée</b>. Sur un arbre, on multiplie les probabilités le long d’un chemin ; on additionne les probabilités des chemins qui réalisent l’événement. Avec remise, les deux épreuves sont <b>indépendantes</b> : $P(A\text{ puis }B)=P(A)\times P(B)$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> On lance deux dés équilibrés à 6 faces et on additionne. Il y a $6\times6=36$ issues ; la somme 7 apparaît dans 6 cas ($1+6,\ 2+5\ldots$), donc $P(\text{somme }7)=\dfrac{6}{36}=\dfrac16$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Moyenne $=\dfrac{\text{somme}}{n}$ ; médiane : valeur centrale de la série ordonnée ; étendue $=\max-\min$. $P(A)=\dfrac{\text{cas favorables}}{\text{cas possibles}}$ ; $P(\bar A)=1-P(A)$ ; on multiplie le long d’une branche, on additionne entre branches.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Une série de notes</h3>
+<p>Notes de 10 élèves : $8,\ 12,\ 15,\ 10,\ 12,\ 9,\ 14,\ 12,\ 7,\ 11$. Calculer la moyenne, la médiane et l’étendue.</p></div>
+<div class="exercice"><h3>Exercice 2 · Pointures</h3>
+<table><tr><th>Pointure</th><th>37</th><th>38</th><th>39</th><th>40</th></tr><tr><td>Effectif</td><td>3</td><td>5</td><td>8</td><td>4</td></tr></table>
+<ol><li>Calculer l’effectif total et la pointure moyenne.</li>
+<li>Déterminer la médiane et l’étendue.</li>
+<li>Quel pourcentage des élèves chausse du 39 ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Tirages avec remise</h3>
+<p>Un sac contient 2 boules rouges et 3 boules vertes indiscernables au toucher. On tire une boule, on note sa couleur, on la remet, puis on tire une seconde boule.</p>
+<ol><li>Construire l’arbre des probabilités.</li>
+<li>Calculer la probabilité d’obtenir deux boules rouges, puis deux boules de même couleur.</li>
+<li>Calculer la probabilité d’obtenir au moins une boule rouge.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Moyenne : somme des valeurs divisée par $n$ ; avec des effectifs, moyenne pondérée $\bar x=\dfrac{\sum n_i x_i}{n}$.</li>
+<li data-sec="1">Médiane : série rangée dans l’ordre croissant ; si $n$ est pair, moyenne des deux valeurs centrales.</li>
+<li data-sec="1">Étendue : $\max-\min$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>Somme : $8+12+15+10+12+9+14+12+7+11=110$, donc moyenne $=\dfrac{110}{10}=11$.</p>
+<p>Série ordonnée : $7,\ 8,\ 9,\ 10,\ 11,\ 12,\ 12,\ 12,\ 14,\ 15$. $n=10$ est pair : la médiane est la moyenne des 5e et 6e valeurs, $\dfrac{11+12}{2}=11{,}5$. Étendue : $15-7=8$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Médiane avec effectifs : repérer les rangs de la série ordonnée (en cumulant les effectifs) avant de lire la valeur centrale.</li>
+<li data-sec="1">Étendue : différence entre la plus grande et la plus petite valeur.</li>
+<li data-fiche="06-proportionnalite-pourcentages" data-sec="2">Proportion : $\dfrac{\text{partie}}{\text{total}}\times100\ \%$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<ol><li>Effectif total : $3+5+8+4=20$. Moyenne $=\dfrac{37\times3+38\times5+39\times8+40\times4}{20}=\dfrac{111+190+312+160}{20}=\dfrac{773}{20}=38{,}65$.</li>
+<li>$n=20$ : médiane entre les 10e et 11e valeurs. Les rangs 1 à 3 valent 37, 4 à 8 valent 38, 9 à 16 valent 39 : les 10e et 11e valeurs valent 39, médiane $=39$. Étendue : $40-37=3$.</li>
+<li>$\dfrac{8}{20}=0{,}4$ : <b>40 %</b> des élèves.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Probabilité d’un événement : $P(A)=\dfrac{\text{cas favorables}}{\text{cas possibles}}$ ; $P(\bar A)=1-P(A)$.</li>
+<li data-sec="3">Arbre : on multiplie les probabilités le long d’une branche, puis on additionne les branches qui réalisent l’événement.</li>
+<li data-sec="3">Avec remise, les deux épreuves sont indépendantes : $P(A\text{ puis }B)=P(A)\times P(B)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<ol><li>À chaque tirage : $P(R)=\dfrac25$ et $P(V)=\dfrac35$ (la boule est remise). L’arbre a deux niveaux avec ces probabilités sur chaque branche ; issues : $RR,\ RV,\ VR,\ VV$.</li>
+<li>$P(RR)=\dfrac25\times\dfrac25=\dfrac4{25}$. $P(VV)=\dfrac35\times\dfrac35=\dfrac9{25}$. Deux boules de même couleur : $\dfrac4{25}+\dfrac9{25}=\dfrac{13}{25}$.</li>
+<li>L’événement contraire est « aucune boule rouge » $=VV$ : $P=1-\dfrac9{25}=\dfrac{16}{25}$. Vérification : $P(RR)+P(RV)+P(VR)=\dfrac{4+6+6}{25}=\dfrac{16}{25}$ ✓.</li></ol></div>
+</section>

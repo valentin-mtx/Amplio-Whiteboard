@@ -1,0 +1,31 @@
+<h1>Fonctions affines</h1>
+<p class="intro">Une fonction affine transforme $x$ en $ax+b$ : sa courbe est une droite. C’est l’outil de base pour modéliser une évolution régulière (tarif avec abonnement, vitesse constante…).</p>
+
+<h2>1. Définition et vocabulaire</h2>
+<div class="def"><p><b>Définition.</b> Une fonction $f$ définie sur $\mathbb{R}$ est <b>affine</b> s’il existe deux réels $a$ et $b$ tels que, pour tout réel $x$ : $f(x)=ax+b$.</p>
+<ul><li>$a$ est le <b>coefficient directeur</b> ;</li><li>$b$ est l’<b>ordonnée à l’origine</b> : $f(0)=b$.</li></ul></div>
+<div class="remarque"><p><b>Cas particuliers.</b> Si $b=0$, $f(x)=ax$ : $f$ est <b>linéaire</b> (situation de proportionnalité). Si $a=0$, $f$ est <b>constante</b>.</p></div>
+
+<h2>2. Coefficient directeur</h2>
+<div class="prop"><p><b>Propriété.</b> Pour deux réels distincts $x_1$ et $x_2$ :</p>
+$$a=\frac{f(x_2)-f(x_1)}{x_2-x_1}$$</div>
+<div class="methode"><p><b>Méthode.</b> Pour trouver $f$ connaissant deux points $A(x_A;y_A)$ et $B(x_B;y_B)$ : calculer $a=\dfrac{y_B-y_A}{x_B-x_A}$, puis $b=y_A-a\,x_A$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $A(1;3)$ et $B(4;9)$ : $a=\dfrac{9-3}{4-1}=2$ et $b=3-2\times1=1$, donc $f(x)=2x+1$.</p></div>
+
+<h2>3. Sens de variation et signe</h2>
+<table><tr><th>$a&gt;0$</th><th>$a&lt;0$</th><th>$a=0$</th></tr><tr><td>$f$ croissante</td><td>$f$ décroissante</td><td>$f$ constante</td></tr></table>
+<figure><svg viewBox="0 0 220 120" width="220"><line x1="10" y1="100" x2="210" y2="100" stroke="#111"/><line x1="40" y1="115" x2="40" y2="5" stroke="#111"/><line x1="20" y1="110" x2="200" y2="20" stroke="#c8102e" stroke-width="2"/><text x="150" y="30" fill="#c8102e" font-size="11">y = ax + b</text></svg><figcaption>Une droite de coefficient directeur positif.</figcaption></figure>
+
+<div class="retenir"><p><b>À retenir.</b> $f(x)=ax+b$ ; $a=\dfrac{\Delta y}{\Delta x}$ ; $f$ s’annule en $x=-\dfrac{b}{a}$ (si $a\neq0$) et change de signe en ce point.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Lire les coefficients</h3><p>Pour chaque fonction, donner $a$ et $b$ : $f(x)=3x-5$, $g(x)=\dfrac{x}{2}+4$, $h(x)=7$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Retrouver une fonction</h3><p>Déterminer la fonction affine $f$ telle que $f(2)=1$ et $f(6)=-7$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Tarifs</h3><p>Un club propose un abonnement de 20 € puis 4 € par séance. Exprimer le coût $C(n)$ pour $n$ séances. À partir de combien de séances dépasse-t-on 100 € ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$f$ : $a=3$, $b=-5$. $g$ : $a=\dfrac12$, $b=4$. $h$ : $a=0$, $b=7$ (fonction constante).</p></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$a=\dfrac{-7-1}{6-2}=-2$, puis $b=1-(-2)\times2=5$. Donc $f(x)=-2x+5$. Vérification : $f(6)=-12+5=-7$.</p></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>$C(n)=4n+20$. On résout $4n+20&gt;100$, soit $n&gt;20$ : à partir de <b>21 séances</b>.</p></div>
+</section>

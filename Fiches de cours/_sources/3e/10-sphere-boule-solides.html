@@ -1,0 +1,58 @@
+<h1>Sphère, boule, volumes et sections de solides</h1>
+<p class="intro">Savoir calculer le volume et l’aire des solides usuels, et savoir ce que donne une coupe plane, sert en architecture, en emballage, en géographie (repérage sur le globe).</p>
+
+<h2>1. Formules à connaître</h2>
+<div class="formule"><table>
+<tr><th>Solide</th><th>Volume</th><th>Aire</th></tr>
+<tr><td>Cylindre (rayon $r$, hauteur $h$)</td><td>$\pi r^2h$</td><td>$2\pi rh+2\pi r^2$</td></tr>
+<tr><td>Pyramide, cône (base d’aire $\mathcal B$, hauteur $h$)</td><td>$\dfrac13\mathcal B\,h$ ; cône : $\dfrac13\pi r^2h$</td><td></td></tr>
+<tr><td>Boule de rayon $R$</td><td>$\dfrac43\pi R^3$</td><td>sphère : $4\pi R^2$</td></tr>
+</table></div>
+<div class="def"><p><b>Définitions.</b> La <b>sphère</b> de centre $O$ et de rayon $R$ est l’ensemble des points de l’espace à la distance $R$ de $O$ (une surface). La <b>boule</b> est l’ensemble des points à une distance $\leqslant R$ de $O$ (le solide plein).</p></div>
+<div class="exemple"><p><b>Exemple.</b> Boule de rayon $3$ cm : $V=\dfrac43\pi\times3^3=36\pi\approx113{,}1\ \text{cm}^3$.</p></div>
+
+<h2>2. Sections par un plan</h2>
+<div class="prop"><p><b>Propriétés.</b></p>
+<ul><li><b>Sphère ou boule</b> coupée par un plan : un <b>cercle</b> (ou un point si le plan est tangent). Si le plan est à la distance $d$ du centre ($d&lt;R$), le rayon $r$ du cercle vérifie $r^2=R^2-d^2$ (théorème de Pythagore).</li>
+<li><b>Cylindre</b> : section parallèle à la base : un cercle ; section parallèle à l’axe : un rectangle.</li>
+<li><b>Cône ou pyramide</b>, section parallèle à la base : une <b>réduction</b> de la base ; le petit solide au sommet est une réduction du grand (voir fiche sur les homothéties).</li></ul></div>
+<figure><svg viewBox="0 0 200 130" width="200"><circle cx="100" cy="65" r="55" fill="none" stroke="#111" stroke-width="1.5"/><line x1="100" y1="65" x2="146" y2="95" stroke="#c8102e" stroke-width="1.5"/><line x1="146" y1="35" x2="146" y2="95" stroke="#111" stroke-dasharray="3 3"/><line x1="100" y1="65" x2="146" y2="35" stroke="#111"/><text x="102" y="62" font-size="11" fill="#111">O</text><text x="108" y="58" font-size="10" fill="#111">R</text><text x="122" y="88" font-size="10" fill="#c8102e">d</text></svg><figcaption>Section d’une sphère de rayon $R$ par un plan à distance $d$ du centre.</figcaption></figure>
+
+<h2>3. Repérage sur la sphère</h2>
+<p>Sur le globe terrestre, un point se repère par sa <b>latitude</b> (angle entre $0^\circ$ à l’équateur et $90^\circ$ aux pôles, Nord ou Sud) et sa <b>longitude</b> (angle de $0^\circ$ à $180^\circ$ Est ou Ouest du méridien de Greenwich). Les <b>parallèles</b> sont les cercles de latitude constante, les <b>méridiens</b> les demi-cercles qui joignent les pôles. Exemple : Paris est environ à $49^\circ$ N et $2^\circ$ E.</p>
+
+<div class="retenir"><p><b>À retenir.</b> $V_{\text{boule}}=\dfrac43\pi R^3$ ; $A_{\text{sphère}}=4\pi R^2$ ; $V_{\text{cylindre}}=\pi r^2h$ ; $V_{\text{cône/pyramide}}=\dfrac13\mathcal B h$. Section d’une sphère par un plan : un cercle de rayon $r=\sqrt{R^2-d^2}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Boule</h3>
+<p>Une boule a un rayon de 6 cm. Calculer l’aire de la sphère et le volume de la boule, en valeur exacte puis au dixième près.</p></div>
+<div class="exercice"><h3>Exercice 2 · Section d’une sphère</h3>
+<p>Une sphère de centre $O$ a pour rayon 13 cm. Un plan situé à 5 cm du centre la coupe. Quelle est la nature de la section ? Calculer son rayon et son aire.</p></div>
+<div class="exercice"><h3>Exercice 3 · La glace</h3>
+<p>Un cornet de glace est un cône de hauteur 10 cm et de rayon de base 3 cm, rempli de glace et surmonté d’une demi-boule de glace de rayon 3 cm.</p>
+<ol><li>Calculer le volume exact de glace, puis en cm³ au dixième près.</li>
+<li>Le cornet est-il capable de contenir 0,2 L de glace ? (1 L $=1\,000\ \text{cm}^3$)</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Boule de rayon $R$ : volume $\dfrac43\pi R^3$ ; sphère : aire $4\pi R^2$.</li>
+<li data-sec="1">Cylindre : aire $2\pi rh+2\pi r^2$ ; volume $\pi r^2h$.</li>
+<li data-sec="1">Cône : volume $\dfrac13\pi r^2h$ (un tiers de celui du cylindre de même base et même hauteur).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>Aire : $4\pi\times6^2=144\pi\approx452{,}4\ \text{cm}^2$. Volume : $\dfrac43\pi\times6^3=\dfrac43\pi\times216=288\pi\approx904{,}8\ \text{cm}^3$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Section d’une sphère par un plan à la distance $d$ du centre : un cercle de rayon $r$ tel que $r^2=R^2-d^2$ (Pythagore).</li>
+<li data-sec="2">Aire d’un disque : $\pi r^2$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>La section d’une sphère par un plan est un <b>cercle</b>. Son rayon vérifie $r^2=R^2-d^2=13^2-5^2=169-25=144$, donc $r=12$ cm (triangle rectangle de côtés 5, 12, 13). Aire du disque : $\pi\times12^2=144\pi\approx452{,}4\ \text{cm}^2$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Volume d’un cône : $\dfrac13\pi r^2h$ ; volume d’une boule : $\dfrac43\pi R^3$, et une demi-boule a la moitié de ce volume.</li>
+<li>Convertir les unités : $1\ \text{L}=1\,000\ \text{cm}^3$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<ol><li>Cône : $\dfrac13\pi\times3^2\times10=30\pi$. Demi-boule : $\dfrac12\times\dfrac43\pi\times3^3=\dfrac12\times36\pi=18\pi$. Total : $48\pi\approx150{,}8\ \text{cm}^3$.</li>
+<li>$0{,}2\ \text{L}=200\ \text{cm}^3$ et $150{,}8&lt;200$ : le cornet et sa boule ne contiennent <b>que</b> $\approx0{,}15$ L, donc <b>non</b>, il ne peut pas contenir 0,2 L de glace.</li></ol></div>
+</section>

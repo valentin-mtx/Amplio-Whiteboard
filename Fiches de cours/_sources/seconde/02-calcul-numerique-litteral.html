@@ -1,0 +1,51 @@
+<h1>Calcul numérique et littéral</h1>
+<p class="intro">Puissances, racines carrées, développement, factorisation et comparaison de nombres : ce sont les gestes de base de tout calcul en mathématiques, à maîtriser sans hésiter.</p>
+
+<h2>1. Puissances</h2>
+<div class="prop"><p><b>Propriété.</b> Pour $a,b$ réels non nuls et $m,n$ entiers relatifs :</p>
+$$a^m\times a^n=a^{m+n},\quad \dfrac{a^m}{a^n}=a^{m-n},\quad (a^m)^n=a^{mn},\quad (ab)^n=a^nb^n,\quad a^{-n}=\dfrac1{a^n},\quad a^0=1.$$</div>
+<p>Écriture scientifique : $x=\pm d\times10^n$ avec $1\leqslant d&lt;10$ et $n$ entier. Par exemple $0{,}00042=4{,}2\times10^{-4}$.</p>
+
+<h2>2. Racines carrées</h2>
+<div class="def"><p><b>Définition.</b> Pour $a\geqslant0$, $\sqrt a$ est l’unique réel positif dont le carré vaut $a$.</p></div>
+<div class="prop"><p><b>Propriété.</b> Pour $a,b\geqslant0$ : $\sqrt{ab}=\sqrt a\sqrt b$ ; pour $b&gt;0$ : $\sqrt{\dfrac ab}=\dfrac{\sqrt a}{\sqrt b}$ ; $(\sqrt a)^2=a$. En général $\sqrt{a+b}\neq\sqrt a+\sqrt b$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\sqrt{50}=\sqrt{25\times2}=5\sqrt2$ et $\dfrac{1}{\sqrt3}=\dfrac{\sqrt3}{3}$ (on supprime la racine du dénominateur).</p></div>
+
+<h2>3. Développer et factoriser</h2>
+<div class="formule"><p><b>Identités remarquables</b> (à connaître dans les deux sens).</p>
+$$(a+b)^2=a^2+2ab+b^2,\quad (a-b)^2=a^2-2ab+b^2,\quad (a-b)(a+b)=a^2-b^2.$$</div>
+<div class="methode"><p><b>Méthode : factoriser.</b> 1) chercher un facteur commun : $6x^2+9x=3x(2x+3)$ ; 2) reconnaître une identité remarquable : $x^2-25=(x-5)(x+5)$ et $4x^2+12x+9=(2x+3)^2$ ; 3) factoriser par un facteur commun « caché » : $(x+1)(2x-3)+(x+1)=(x+1)(2x-2)$.</p></div>
+<div class="remarque"><p><b>Quotients.</b> Pour additionner des fractions, on les réduit au même dénominateur : $\dfrac12+\dfrac{x}{3}=\dfrac{3+2x}{6}$. Une fraction n’a de sens que si son dénominateur est non nul.</p></div>
+
+<h2>4. Comparer deux nombres</h2>
+<div class="prop"><p><b>Propriété.</b> Pour comparer $a$ et $b$ : <b>par différence</b>, on étudie le signe de $a-b$ ($a\geqslant b\iff a-b\geqslant0$) ; <b>par rapport</b>, pour $a,b&gt;0$, on compare $\dfrac ab$ à $1$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $x^2+1-2x=(x-1)^2\geqslant0$, donc $x^2+1\geqslant2x$ pour tout réel $x$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $a^ma^n=a^{m+n}$ ; $(a^m)^n=a^{mn}$ ; $\sqrt{ab}=\sqrt a\sqrt b$ ; $(a\pm b)^2=a^2\pm2ab+b^2$ ; $a^2-b^2=(a-b)(a+b)$ ; comparer = étudier le signe de $a-b$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Simplifier</h3><p>Écrire plus simplement : $A=\dfrac{2^5\times 3^{-2}}{2^3\times3}$ ; $B=\sqrt{75}-\sqrt{12}$ ; $C=(3+\sqrt2)^2$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Factoriser</h3><p>Factoriser : $D=x^2-49$ ; $E=9x^2-12x+4$ ; $F=(2x+1)(x-3)-(2x+1)(4-x)$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Comparer</h3><p>1) Montrer que pour tous réels $a$ et $b$, $a^2+b^2\geqslant2ab$. 2) Comparer $\dfrac{n}{n+1}$ et $\dfrac{n+1}{n+2}$ pour $n$ entier naturel.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Puissances : $a^m\times a^n=a^{m+n}$, $\dfrac{a^m}{a^n}=a^{m-n}$, $a^{-n}=\dfrac1{a^n}$.</li>
+<li data-sec="2">Racines : $\sqrt{ab}=\sqrt a\sqrt b$ pour $a,b\geqslant0$ ; on cherche un carré parfait dans le nombre sous la racine.</li>
+<li data-sec="3">Identité remarquable : $(a+b)^2=a^2+2ab+b^2$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$A=2^{5-3}\times3^{-2-1}=2^2\times3^{-3}=\dfrac{4}{27}$.<br>$B=\sqrt{25\times3}-\sqrt{4\times3}=5\sqrt3-2\sqrt3=3\sqrt3$.<br>$C=9+2\times3\times\sqrt2+2=11+6\sqrt2$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Identité remarquable : $a^2-b^2=(a-b)(a+b)$.</li>
+<li data-sec="3">$(a-b)^2=a^2-2ab+b^2$ : reconnaître le carré d’une somme ou d’une différence.</li>
+<li data-sec="3">Facteur commun : $XA+XB=X(A+B)$ ; ce facteur peut être une expression comme $(2x+1)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$D=x^2-7^2=(x-7)(x+7)$.<br>$E=(3x)^2-2\times3x\times2+2^2=(3x-2)^2$.<br>$F=(2x+1)\big[(x-3)-(4-x)\big]=(2x+1)(2x-7)$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Comparer par différence : on étudie le signe de $a-b$.</li>
+<li data-sec="3">Un carré est positif : $(a-b)^2\geqslant0$ pour tous réels $a$ et $b$.</li>
+<li data-sec="3">Fractions : on réduit au même dénominateur avant de comparer.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) $a^2+b^2-2ab=(a-b)^2\geqslant0$, donc $a^2+b^2\geqslant2ab$ (égalité si $a=b$).<br>2) $\dfrac{n}{n+1}-\dfrac{n+1}{n+2}=\dfrac{n(n+2)-(n+1)^2}{(n+1)(n+2)}=\dfrac{n^2+2n-n^2-2n-1}{(n+1)(n+2)}=\dfrac{-1}{(n+1)(n+2)}&lt;0$. Donc $\dfrac{n}{n+1}&lt;\dfrac{n+1}{n+2}$.</p></div>
+</section>

@@ -1,0 +1,55 @@
+<h1>Modélisation quadratique : parabole et racines</h1>
+<p class="intro">Trajectoire d’un ballon, aire d’un rectangle, bénéfice d’une entreprise : bien des situations se modélisent par une fonction du second degré dont la courbe est une parabole. Cette fiche étudie le cas où l’expression est donnée sous forme factorisée.</p>
+
+<h2>1. Fonctions polynômes du second degré</h2>
+<div class="def"><p><b>Définition.</b> Une fonction <b>polynôme du second degré</b> s’écrit $f(x)=ax^2+bx+c$ avec $a\neq0$. Sa courbe représentative est une <b>parabole</b>. Elle admet un axe de symétrie vertical et un point extrême appelé <b>sommet</b>.</p></div>
+<div class="prop"><p><b>Orientation.</b> Si $a>0$, la parabole est « tournée vers le haut » : $f$ admet un <b>minimum</b> au sommet. Si $a<0$, elle est « tournée vers le bas » : $f$ admet un <b>maximum</b> au sommet.</p></div>
+
+<h2>2. Forme factorisée et racines</h2>
+<div class="def"><p><b>Définition.</b> Une <b>racine</b> d’une fonction $f$ est un réel $x$ tel que $f(x)=0$. Quand $f$ s’écrit $f(x)=a(x-x_1)(x-x_2)$ avec $a\neq0$, c’est la <b>forme factorisée</b>.</p></div>
+<div class="prop"><p><b>Propriété.</b> Les racines de $f(x)=a(x-x_1)(x-x_2)$ sont exactement $x_1$ et $x_2$ (un produit est nul si et seulement si l’un de ses facteurs l’est).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=2(x-1)(x-5)$ : $f(x)=0\iff x=1$ ou $x=5$. Les racines sont $1$ et $5$.</p></div>
+
+<h2>3. Axe de symétrie et sommet</h2>
+<div class="prop"><p><b>Propriété.</b> La parabole de $f(x)=a(x-x_1)(x-x_2)$ est symétrique par rapport à la droite d’équation
+$$x=\frac{x_1+x_2}{2}.$$
+Le sommet $S$ a pour abscisse $x_S=\dfrac{x_1+x_2}{2}$ et pour ordonnée $f(x_S)$.</p></div>
+<figure><svg viewBox="0 0 220 125" width="220"><line x1="10" y1="50" x2="212" y2="50" stroke="#111"/><line x1="110" y1="4" x2="110" y2="120" stroke="#111" stroke-dasharray="4 3"/><path d="M 40 5 Q 110 215 180 5" fill="none" stroke="#c8102e" stroke-width="2"/><circle cx="57" cy="50" r="3" fill="#111"/><circle cx="163" cy="50" r="3" fill="#111"/><circle cx="110" cy="110" r="3" fill="#c8102e"/><text x="48" y="44" font-size="11">x₁</text><text x="159" y="44" font-size="11">x₂</text><text x="116" y="108" font-size="11" fill="#c8102e">S</text></svg><figcaption>Parabole tournée vers le haut : l’axe passe au milieu des racines, le sommet est le minimum.</figcaption></figure>
+<div class="exemple"><p><b>Exemple.</b> Pour $f(x)=2(x-1)(x-5)$ : axe $x=\dfrac{1+5}{2}=3$ ; $f(3)=2\times2\times(-2)=-8$ ; sommet $S(3\,;\,-8)$, minimum de $f$ car $a=2>0$.</p></div>
+
+<h2>4. Signe de $f$ et variations</h2>
+<div class="prop"><p><b>Signe.</b> Pour $f(x)=a(x-x_1)(x-x_2)$ avec $x_1<x_2$ : $f(x)$ a le signe de $a$ <b>à l’extérieur</b> des racines (pour $x<x_1$ ou $x>x_2$) et le signe de $-a$ <b>entre</b> les racines.</p></div>
+<table><tr><th>$x$</th><th>$-\infty$</th><th>$x_1$</th><th>$x_2$</th><th>$+\infty$</th></tr><tr><th>signe de $f$ si $a>0$</th><td>$+$</td><td>$0$</td><td>$0$</td><td>$+$ (et $-$ entre $x_1$ et $x_2$)</td></tr></table>
+<p>Pour $a>0$ : $f$ est décroissante sur $]-\infty\,;\,x_S]$ puis croissante sur $[x_S\,;\,+\infty[$. Pour $a<0$ : l’inverse.</p>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre $f(x)\geqslant0$ ou $f(x)\leqslant0$ : repérer les racines, déterminer le signe de $a$, puis lire le signe à l’extérieur et entre les racines (ou faire un tableau de signes). Pour déterminer $f$ connaissant ses racines et un point : écrire $a(x-x_1)(x-x_2)$ puis trouver $a$ avec le point donné.</p></div>
+<div class="remarque"><p><b>Passage à la forme développée.</b> $a(x-x_1)(x-x_2)=ax^2-a(x_1+x_2)x+a\,x_1x_2$. Ainsi $f(0)=a\,x_1x_2$ donne l’ordonnée à l’origine.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $f(x)=a(x-x_1)(x-x_2)$ : racines $x_1$ et $x_2$ ; axe de symétrie $x=\dfrac{x_1+x_2}{2}$ ; sommet $S\left(\dfrac{x_1+x_2}{2}\,;\,f\!\left(\dfrac{x_1+x_2}{2}\right)\right)$ ; $a>0$ : minimum et signe positif à l’extérieur ; $a<0$ : maximum et signe positif entre les racines.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Étude d’une parabole</h3><p>Soit $g(x)=-(x+2)(x-4)$.</p><ol><li>Donner les racines de $g$.</li><li>Déterminer l’axe de symétrie et le sommet de la parabole. S’agit-il d’un minimum ou d’un maximum ?</li><li>Résoudre $g(x)>0$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Retrouver une expression</h3><p>Une fonction $h$ du second degré a pour racines $-1$ et $3$ et vérifie $h(1)=-8$.</p><ol><li>Déterminer l’expression factorisée de $h$.</li><li>Donner son sommet.</li><li>Résoudre $h(x)\leqslant0$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Rectangle d’aire maximale</h3><p>On dispose de $20$ m de grillage pour clôturer un enclos rectangulaire. On note $x$ (en m) la longueur d’un côté, avec $0<x<10$.</p><ol><li>Exprimer l’autre côté puis l’aire $A(x)$ de l’enclos.</li><li>Écrire $A(x)$ sous la forme $a(x-x_1)(x-x_2)$ et donner ses racines.</li><li>Pour quelle valeur de $x$ l’aire est-elle maximale ? Quelle est cette aire ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Racines : un produit de facteurs est nul si et seulement si l’un de ses facteurs est nul.</li>
+<li data-sec="3">Axe de symétrie : $x=\dfrac{x_1+x_2}{2}$ ; ordonnée du sommet : image de cette abscisse par $f$.</li>
+<li data-sec="1">Signe de $a$ : si $a&gt;0$ la parabole admet un minimum au sommet, si $a&lt;0$ un maximum.</li>
+<li data-sec="4">Signe de $f$ : signe de $a$ à l’extérieur des racines, signe opposé entre les racines ; tableau de signes.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$g(x)=-1\times(x+2)(x-4)=-1\times(x-(-2))(x-4)$. Les racines sont $x_1=-2$ et $x_2=4$.</li><li>Axe : $x=\dfrac{-2+4}{2}=1$. Ordonnée du sommet : $g(1)=-(3)(-3)=9$. Le sommet est $S(1\,;\,9)$ ; comme $a=-1<0$, c’est un <b>maximum</b>.</li><li>Comme $a<0$, $g$ est positive entre les racines : $g(x)>0\iff x\in\left]-2\,;\,4\right[$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Forme factorisée $f(x)=a(x-x_1)(x-x_2)$ : les racines donnent $x_1$ et $x_2$, et le réel $a$ se trouve avec un point donné.</li>
+<li data-sec="3">Sommet : abscisse $\dfrac{x_1+x_2}{2}$, ordonnée $f\!\left(\dfrac{x_1+x_2}{2}\right)$.</li>
+<li data-sec="4">Résoudre $f(x)\leqslant0$ : tableau de signes ; les racines sont incluses car l’inégalité est large.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$h(x)=a(x+1)(x-3)$. Avec $h(1)=-8$ : $a\times2\times(-2)=-4a=-8$, donc $a=2$ et $h(x)=2(x+1)(x-3)$.</li><li>Axe : $x=\dfrac{-1+3}{2}=1$ ; $h(1)=-8$ (donnée). Sommet $S(1\,;\,-8)$, minimum car $a=2>0$.</li><li>$a>0$ : $h$ est négative entre les racines, donc $h(x)\leqslant0\iff x\in[-1\,;\,3]$ (les racines sont incluses).</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Forme factorisée : repérer les racines de $A(x)$, puis identifier $a$ grâce au coefficient de $x^2$.</li>
+<li data-sec="3">Maximum d’une parabole tournée vers le bas : atteint sur l’axe de symétrie $x=\dfrac{x_1+x_2}{2}$.</li>
+<li data-sec="1">Parabole tournée vers le bas ($a&lt;0$) : le sommet est un maximum.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Le périmètre est $2x+2\ell=20$, donc $\ell=10-x$. Aire : $A(x)=x(10-x)$.</li><li>$A(x)=-x(x-10)=-1\times(x-0)(x-10)$ : $a=-1$ et les racines sont $0$ et $10$.</li><li>L’axe de symétrie est $x=\dfrac{0+10}{2}=5$ ; comme $a<0$, c’est un maximum : $A(5)=5\times5=25$. L’aire est maximale pour $x=5$ m, soit un enclos <b>carré</b>, et vaut <b>$25$ m²</b>.</li></ol></div>
+</section>

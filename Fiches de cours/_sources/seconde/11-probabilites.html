@@ -1,0 +1,47 @@
+<h1>Probabilités</h1>
+<p class="intro">Les probabilités mesurent la vraisemblance d’un événement. En Seconde, on étudie les probabilités conditionnelles, les arbres pondérés et l’inversion des conditionnements, puis le lien avec l’échantillonnage.</p>
+
+<h2>1. Vocabulaire et règles de base</h2>
+<p>Une expérience aléatoire a un ensemble d’<b>issues</b> $\Omega$ (l’univers). Un <b>événement</b> est une partie de $\Omega$. $\bar A$ est l’événement contraire de $A$ ; $A\cap B$ : « $A$ et $B$ » ; $A\cup B$ : « $A$ ou $B$ ».</p>
+<div class="prop"><p><b>Propriétés.</b> $0\leqslant P(A)\leqslant1$ ; $P(\Omega)=1$ ; $P(\bar A)=1-P(A)$ ; $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. En situation d’<b>équiprobabilité</b> : $P(A)=\dfrac{\text{nombre d’issues favorables}}{\text{nombre d’issues}}$.</p></div>
+
+<h2>2. Probabilité conditionnelle</h2>
+<div class="def"><p><b>Définition.</b> Si $P(A)\neq0$, la probabilité de $B$ <b>sachant</b> $A$ est $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$.</p></div>
+<div class="prop"><p><b>Propriété.</b> $P(A\cap B)=P(A)\times P_A(B)=P(B)\times P_B(A)$. Et $P_A(B)+P_A(\bar B)=1$.</p></div>
+<div class="prop"><p><b>Formule des probabilités totales</b> (arbre à deux branches) : $P(B)=P(A\cap B)+P(\bar A\cap B)=P(A)P_A(B)+P(\bar A)P_{\bar A}(B)$.</p></div>
+
+<h2>3. Arbres pondérés</h2>
+<div class="methode"><p><b>Méthode.</b> Sur chaque branche, on écrit une probabilité conditionnelle ; la somme des probabilités des branches issues d’un même nœud vaut $1$. Pour la probabilité d’un chemin, on <b>multiplie</b> le long du chemin ; pour un événement qui contient plusieurs chemins, on <b>additionne</b>.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $30\,\%$ des élèves sont internes. $80\,\%$ des internes et $50\,\%$ des externes ont un ordinateur. $P(O)=0{,}3\times0{,}8+0{,}7\times0{,}5=0{,}24+0{,}35=0{,}59$. <b>Inversion</b> : $P_O(I)=\dfrac{P(I\cap O)}{P(O)}=\dfrac{0{,}24}{0{,}59}\approx0{,}41$.</p></div>
+<div class="remarque"><p><b>Indépendance.</b> $A$ et $B$ sont indépendants si $P(A\cap B)=P(A)P(B)$, c’est-à-dire $P_A(B)=P(B)$.</p></div>
+
+<h2>4. Échantillonnage</h2>
+<p>Si l’on répète $n$ fois une expérience indépendante avec une probabilité $p$ de succès, la fréquence observée $f$ fluctue autour de $p$. Pour $n\geqslant25$ et $0{,}2\leqslant p\leqslant0{,}8$, dans environ $95\,\%$ des cas, $f\in\left[p-\dfrac1{\sqrt n}\,;\,p+\dfrac1{\sqrt n}\right]$ (intervalle de fluctuation). Une fréquence observée en dehors de cet intervalle peut faire douter du modèle.</p>
+
+<div class="retenir"><p><b>À retenir.</b> $P(\bar A)=1-P(A)$ ; $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ ; $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ ; $P(A\cap B)=P(A)P_A(B)$ ; probabilités totales ; arbre : produit sur un chemin, somme entre chemins ; $f\in\left[p\pm\dfrac1{\sqrt n}\right]$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Règles de base</h3><p>On tire une carte au hasard dans un jeu de $32$ cartes. Probabilité d’obtenir un cœur ? un roi ? un roi ou un cœur ? ni un roi ni un cœur ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Arbre pondéré</h3><p>Une usine a deux machines : $A$ produit $60\,\%$ des pièces, $B$ le reste. $2\,\%$ des pièces de $A$ et $5\,\%$ de celles de $B$ sont défectueuses. Calculer la probabilité qu’une pièce prise au hasard soit défectueuse.</p></div>
+<div class="exercice"><h3>Exercice 3 · Inversion</h3><p>Avec les données de l’exercice 2, une pièce est défectueuse. Quelle est la probabilité qu’elle provienne de la machine $B$ ? Les événements « venir de $A$ » et « défectueuse » sont-ils indépendants ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Équiprobabilité : $P(A)=\dfrac{\text{issues favorables}}{\text{issues possibles}}$.</li>
+<li data-sec="1">Contraire : $P(\bar A)=1-P(A)$.</li>
+<li data-sec="1">Union : $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ ; l’intersection n’est comptée qu’une fois.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$P(\text{cœur})=\dfrac8{32}=\dfrac14$ ; $P(\text{roi})=\dfrac4{32}=\dfrac18$ ; le roi de cœur est dans les deux : $P(\text{roi}\cup\text{cœur})=\dfrac14+\dfrac18-\dfrac1{32}=\dfrac{8+4-1}{32}=\dfrac{11}{32}$. Contraire : $1-\dfrac{11}{32}=\dfrac{21}{32}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Probabilité conditionnelle : $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ ; donc $P(A\cap B)=P(A)\,P_A(B)$.</li>
+<li data-sec="2">Probabilités totales : $P(B)=P(A)P_A(B)+P(\bar A)P_{\bar A}(B)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$P(A)=0{,}6$, $P(B)=0{,}4$, $P_A(D)=0{,}02$, $P_B(D)=0{,}05$. $P(D)=0{,}6\times0{,}02+0{,}4\times0{,}05=0{,}012+0{,}02=0{,}032$, soit $3{,}2\,\%$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Arbre pondéré : on multiplie le long d’un chemin, puis on additionne les chemins qui mènent à l’événement.</li>
+<li data-sec="2">Inversion : $P_B(A)=\dfrac{P(A\cap B)}{P(B)}$ ; le dénominateur se calcule par les probabilités totales.</li>
+<li data-sec="3">Indépendance : $P(A\cap B)=P(A)\,P(B)$ ; sinon, les événements ne sont pas indépendants.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>$P_D(B)=\dfrac{P(B\cap D)}{P(D)}=\dfrac{0{,}02}{0{,}032}=0{,}625$. Indépendance : $P(A\cap D)=0{,}012$ et $P(A)P(D)=0{,}6\times0{,}032=0{,}0192\neq0{,}012$ : les événements ne sont pas indépendants (la machine $B$ est plus défectueuse).</p></div>
+</section>

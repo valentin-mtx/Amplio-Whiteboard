@@ -1,0 +1,55 @@
+<h1>Compléments sur la dérivation et convexité</h1>
+<p class="intro">On apprend à dériver des fonctions composées, puis on utilise la dérivée seconde pour décrire la « courbure » d’une courbe : ce chapitre sert à étudier précisément le graphe d’une fonction.</p>
+
+<h2>1. Dérivée d’une composée</h2>
+<div class="thm"><p><b>Composition.</b> Si $u$ est dérivable en $x$ et $f$ dérivable en $u(x)$, alors $(f\circ u)'(x)=u'(x)\times f'(u(x))$.</p></div>
+<div class="formule"><p>Formules usuelles ($u$ dérivable ; hypothèses de non-annulation/positivité là où nécessaire) :</p>
+<ul><li>$(u^n)'=n\,u'\,u^{n-1}$ ($n\in\mathbb{Z}$, $u\neq0$ si $n&lt;0$) ;</li><li>$(e^u)'=u'e^u$ ;</li><li>$(\sqrt u)'=\dfrac{u'}{2\sqrt u}$ (pour $u&gt;0$) ;</li><li>$(f(ax+b))'=a\,f'(ax+b)$.</li></ul></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=(3x-1)^4$ : $f'(x)=4\times3\times(3x-1)^3=12(3x-1)^3$. Et $g(x)=e^{-2x}$ : $g'(x)=-2e^{-2x}$.</p></div>
+<div class="remarque"><p><b>Rappel.</b> $(uv)'=u'v+uv'$ et $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$. Le signe de $f'$ donne les variations de $f$ ; un extremum local en $a$ a lieu quand $f'$ s’annule <i>en changeant de signe</i>.</p></div>
+
+<h2>2. Dérivée seconde</h2>
+<div class="def"><p><b>Définition.</b> Si $f'$ est elle-même dérivable, on appelle <b>dérivée seconde</b> de $f$ la fonction $f''=(f')'$. On dit que $f$ est <b>deux fois dérivable</b>.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x^3-3x$ : $f'(x)=3x^2-3$ et $f''(x)=6x$.</p></div>
+<p>Interprétation : $f''$ mesure la variation de la pente de la tangente (de la « vitesse » de $f'$).</p>
+
+<h2>3. Convexité</h2>
+<div class="def"><p><b>Définitions.</b> Soit $f$ dérivable sur un intervalle $I$.</p><ul><li>$f$ est <b>convexe</b> sur $I$ si sa courbe est située <b>au-dessus</b> de chacune de ses tangentes.</li><li>$f$ est <b>concave</b> sur $I$ si sa courbe est située <b>au-dessous</b> de chacune de ses tangentes.</li></ul>
+<p>De façon équivalente, $f$ est convexe si tout segment joignant deux points de la courbe est au-dessus de la courbe.</p></div>
+<div class="thm"><p><b>Caractérisations.</b> Soit $f$ deux fois dérivable sur $I$. Les propositions suivantes sont équivalentes :</p><ul><li>$f$ est convexe sur $I$ ;</li><li>$f'$ est croissante sur $I$ ;</li><li>$f''\geqslant0$ sur $I$.</li></ul><p>De même, $f$ est concave $\iff$ $f'$ décroissante $\iff$ $f''\leqslant0$.</p></div>
+<div class="def"><p><b>Point d’inflexion.</b> Un point $A$ de la courbe est un <b>point d’inflexion</b> si la courbe y traverse sa tangente ; c’est le cas en un réel $a$ où $f''$ s’annule <b>en changeant de signe</b> (la convexité change).</p></div>
+<figure><svg viewBox="0 0 240 120" width="240"><line x1="10" y1="105" x2="230" y2="105" stroke="#111"/><path d="M20 20 Q80 120 130 60 T220 10" fill="none" stroke="#c8102e" stroke-width="2"/><line x1="40" y1="45" x2="135" y2="88" stroke="#1d4ed8" stroke-width="1"/><text x="25" y="15" font-size="10" fill="#111">concave</text><text x="165" y="100" font-size="10" fill="#111">convexe</text></svg><figcaption>Au-dessous de ses tangentes (concave) puis au-dessus (convexe) : le changement a lieu au point d’inflexion.</figcaption></figure>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x^3-3x$ : $f''(x)=6x$ est négative sur $]-\infty\,;0]$ (concave), positive sur $[0\,;+\infty[$ (convexe) ; $f''$ change de signe en $0$ : le point $O(0\,;0)$ est un point d’inflexion.</p></div>
+<div class="prop"><p><b>Inégalité de convexité.</b> Si $f$ est convexe sur $I$, pour tous $a$ et $x$ de $I$ : $f(x)\geqslant f'(a)(x-a)+f(a)$. Exemple classique : $e^x\geqslant 1+x$ pour tout réel $x$ (tangente en $0$ de la fonction convexe $\exp$).</p></div>
+<div class="methode"><p><b>Méthode.</b> Étudier la convexité de $f$ : calculer $f'$ puis $f''$ ; étudier le signe de $f''$ ; conclure sur les intervalles de convexité/concavité et les points d’inflexion (changement de signe de $f''$).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $(u^n)'=nu'u^{n-1}$ ; $(e^u)'=u'e^u$ ; $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$. Convexe $\iff f''\geqslant0\iff$ courbe au-dessus de ses tangentes. Concave $\iff f''\leqslant0$. Point d’inflexion : $f''$ s’annule en changeant de signe.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Dérivées</h3><p>Calculer les dérivées de : $f(x)=(2x+1)^5$ ; $g(x)=e^{x^2-3x}$ ; $h(x)=\sqrt{x^2+1}$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Convexité d’un polynôme</h3><p>Soit $f(x)=x^3-3x^2+2$ sur $\mathbb{R}$.</p><ol><li>Calculer $f'$ et $f''$.</li><li>Étudier la convexité de $f$ et déterminer son point d’inflexion.</li><li>Donner l’équation de la tangente en ce point.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Étude d’une fonction</h3><p>Soit $f(x)=(x+1)e^{-x}$ sur $\mathbb{R}$.</p><ol><li>Déterminer les limites de $f$ en $-\infty$ et $+\infty$.</li><li>Montrer que $f'(x)=-xe^{-x}$ et dresser le tableau de variations.</li><li>Calculer $f''$ et étudier la convexité de $f$. La courbe a-t-elle un point d’inflexion ?</li><li>En utilisant la tangente au point d’abscisse $1$, montrer que pour tout $x\geqslant1$, $(x+1)e^{-x}\geqslant\dfrac{3-x}{e}$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Composée : $(f\circ u)'=u'\times f'(u)$ ; par exemple $(u^n)'=n\,u'\,u^{n-1}$.</li>
+<li data-sec="1">$(e^u)'=u'e^u$ ; $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$ pour $u&gt;0$ (vérifier la condition sur $u$).</li>
+<li data-sec="1">Fonction affine dans la composée : $(f(ax+b))'=a\,f'(ax+b)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$f'(x)=5\times2\times(2x+1)^4=10(2x+1)^4$.</p><p>$g'(x)=(2x-3)e^{x^2-3x}$.</p><p>$h'(x)=\dfrac{2x}{2\sqrt{x^2+1}}=\dfrac{x}{\sqrt{x^2+1}}$ (définie sur $\mathbb{R}$ car $x^2+1&gt;0$).</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Dérivée seconde : $f''=(f')'$, on dérive $f'$ une seconde fois.</li>
+<li data-sec="3">Convexité : $f''\geqslant0$ sur un intervalle donne une fonction convexe ; $f''\leqslant0$ donne une fonction concave.</li>
+<li data-sec="3">Point d’inflexion : $f''$ s’annule en changeant de signe.</li>
+<li>Tangente au point d’abscisse $a$ : $y=f'(a)(x-a)+f(a)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $f'(x)=3x^2-6x$ et $f''(x)=6x-6=6(x-1)$.</p><p>2. $f''(x)\leqslant0$ sur $]-\infty\,;1]$ : $f$ est concave ; $f''(x)\geqslant0$ sur $[1\,;+\infty[$ : $f$ est convexe. $f''$ s’annule en changeant de signe en $1$ : le point $A(1\,;f(1))=(1\,;0)$ est un point d’inflexion, car $f(1)=1-3+2=0$.</p><p>3. $f'(1)=3-6=-3$. Tangente : $y=f'(1)(x-1)+f(1)=-3(x-1)$, soit $y=-3x+3$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Dérivée d’un produit : $(uv)'=u'v+uv'$.</li>
+<li data-fiche="03-limites-de-fonctions-et-continuite" data-sec="2">Limites en $\pm\infty$ d’un produit contenant une exponentielle : croissances comparées.</li>
+<li data-sec="3">Sur un intervalle où $f''\geqslant0$, la courbe est au-dessus de ses tangentes : on peut utiliser la tangente au point d’abscisse $a$.</li>
+<li data-sec="3">Point d’inflexion : $f''$ change de signe.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. En $+\infty$ : $f(x)=xe^{-x}+e^{-x}$ ; $xe^{-x}\to0$ (croissances comparées) et $e^{-x}\to0$, donc $f(x)\to0$. En $-\infty$ : $x+1\to-\infty$ et $e^{-x}\to+\infty$, donc $f(x)\to-\infty$.</p><p>2. $f'(x)=e^{-x}-(x+1)e^{-x}=-xe^{-x}$. Comme $e^{-x}&gt;0$, $f'$ est du signe de $-x$ : $f$ est croissante sur $]-\infty\,;0]$, décroissante sur $[0\,;+\infty[$, avec $f(0)=1$ (maximum).</p><table><tr><th>$x$</th><th>$-\infty$</th><th>$0$</th><th>$+\infty$</th></tr><tr><td>$f'(x)$</td><td></td><td>$+$ $0$ $-$</td><td></td></tr><tr><td>$f(x)$</td><td>$-\infty$ $\nearrow$</td><td>$1$</td><td>$\searrow$ $0$</td></tr></table><p>3. $f''(x)=-e^{-x}+xe^{-x}=(x-1)e^{-x}$, du signe de $x-1$. $f$ est concave sur $]-\infty\,;1]$, convexe sur $[1\,;+\infty[$. $f''$ change de signe en $1$ : point d’inflexion d’abscisse $1$, ordonnée $f(1)=\dfrac2e$.</p><p>4. Tangente en $1$ : $f'(1)=-e^{-1}$ et $f(1)=2e^{-1}$, donc $y=-\dfrac{1}{e}(x-1)+\dfrac2e=\dfrac{3-x}{e}$. $f$ est convexe sur $[1\,;+\infty[$ : sa courbe est au-dessus de cette tangente, donc $(x+1)e^{-x}\geqslant\dfrac{3-x}e$ pour tout $x\geqslant1$.</p></div>
+</section>

@@ -1,0 +1,49 @@
+<h1>Généralités sur les fonctions</h1>
+<p class="intro">Une fonction associe à chaque nombre d’un ensemble un unique résultat. Elle permet de décrire un phénomène et d’en lire les variations, les maximums et les symétries.</p>
+
+<h2>1. Définitions</h2>
+<div class="def"><p><b>Définition.</b> Une <b>fonction</b> $f$ définie sur un ensemble $D\subset\mathbb{R}$ associe à tout $x\in D$ un unique réel noté $f(x)$, appelé <b>image</b> de $x$. Si $f(x)=y$, $x$ est un <b>antécédent</b> de $y$ (il peut y en avoir plusieurs, ou aucun). $D$ est l’<b>ensemble de définition</b>.</p></div>
+<div class="def"><p><b>Courbe représentative.</b> $\mathcal C_f$ est l’ensemble des points $M(x\,;\,f(x))$ avec $x\in D$. Un point $A(x_A\,;\,y_A)$ appartient à $\mathcal C_f$ si et seulement si $y_A=f(x_A)$.</p></div>
+<div class="methode"><p><b>Méthode : ensemble de définition.</b> Il faut exclure les valeurs où l’on divise par $0$ et celles où l’on prend la racine d’un négatif. Pour $\dfrac{1}{x-2}$ : $D=\mathbb{R}\setminus\{2\}$. Pour $\sqrt{3x-1}$ : $3x-1\geqslant0$, $D=\left[\dfrac13\,;\,+\infty\right[$.</p></div>
+
+<h2>2. Variations</h2>
+<div class="def"><p><b>Définition.</b> Soit $f$ définie sur un intervalle $I$. $f$ est <b>croissante</b> sur $I$ si, pour tous $a&lt;b$ dans $I$, $f(a)\leqslant f(b)$ ; <b>décroissante</b> si $f(a)\geqslant f(b)$. Elle est <b>strictement</b> croissante (décroissante) si les inégalités sont strictes. Une fonction croissante conserve l’ordre, une fonction décroissante le renverse.</p></div>
+<p>On résume les variations dans un <b>tableau de variations</b> :</p>
+<table><tr><th>$x$</th><td>$-2$</td><td></td><td>$1$</td><td></td><td>$4$</td></tr>
+<tr><th>$f(x)$</th><td>$3$</td><td>$\searrow$</td><td>$-1$</td><td>$\nearrow$</td><td>$5$</td></tr></table>
+<div class="def"><p><b>Extremums.</b> $f$ admet un <b>maximum</b> $M$ en $x_0$ sur $I$ si $f(x)\leqslant M=f(x_0)$ pour tout $x\in I$ ; un <b>minimum</b> $m$ en $x_0$ si $f(x)\geqslant m=f(x_0)$ pour tout $x\in I$. Dans le tableau ci-dessus, le minimum est $-1$ (en $1$) et le maximum $5$ (en $4$).</p></div>
+
+<h2>3. Parité</h2>
+<div class="def"><p><b>Définition.</b> Soit $D$ un ensemble symétrique par rapport à $0$ (si $x\in D$ alors $-x\in D$). $f$ est <b>paire</b> si $f(-x)=f(x)$ pour tout $x\in D$ : $\mathcal C_f$ est symétrique par rapport à l’axe des ordonnées. $f$ est <b>impaire</b> si $f(-x)=-f(x)$ : $\mathcal C_f$ est symétrique par rapport à l’origine.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x^2-3$ : $f(-x)=(-x)^2-3=f(x)$, paire. $g(x)=x^3+x$ : $g(-x)=-x^3-x=-g(x)$, impaire. $h(x)=x+1$ n’est ni paire ni impaire.</p></div>
+
+<h2>4. Lecture graphique</h2>
+<ul><li>Image de $a$ : on lit l’ordonnée du point d’abscisse $a$.</li><li>Antécédents de $k$ : abscisses des points de $\mathcal C_f$ sur la droite $y=k$.</li><li>$f(x)\geqslant k$ : $x$ tels que $\mathcal C_f$ est au-dessus de la droite $y=k$.</li></ul>
+
+<div class="retenir"><p><b>À retenir.</b> Image / antécédent ; $D$ exclut les $0$ en dénominateur et les radicandes négatifs ; croissante : $a&lt;b\Rightarrow f(a)\leqslant f(b)$ ; paire : $f(-x)=f(x)$ ; impaire : $f(-x)=-f(x)$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Images et antécédents</h3><p>Soit $f(x)=x^2-2x-3$. 1) Calculer $f(0)$, $f(-1)$ et $f(2)$. 2) Le point $A(4\,;\,5)$ est-il sur $\mathcal C_f$ ? 3) Trouver les antécédents de $-3$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Ensemble de définition et parité</h3><p>1) Déterminer l’ensemble de définition de $g(x)=\dfrac{x+1}{x^2-9}$ et de $h(x)=\sqrt{4-2x}$. 2) Étudier la parité de $p(x)=\dfrac{x}{x^2+1}$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Tableau de variations</h3><p>Une fonction $f$ est définie sur $[-3\,;\,5]$, croissante sur $[-3\,;\,0]$, décroissante sur $[0\,;\,2]$, croissante sur $[2\,;\,5]$, avec $f(-3)=-1$, $f(0)=4$, $f(2)=1$, $f(5)=6$. 1) Dresser son tableau de variations. 2) Donner son maximum et son minimum sur $[-3\,;\,5]$. 3) Comparer $f(3)$ et $f(4)$, puis $f(-2)$ et $f(-1)$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Image : $f(a)$ s’obtient en remplaçant $x$ par $a$ ; antécédent de $k$ : nombre $x$ tel que $f(x)=k$.</li>
+<li data-sec="1">Un point $A(x_A\,;\,y_A)$ appartient à $\mathcal C_f$ si et seulement si $y_A=f(x_A)$.</li>
+<li data-fiche="03-equations-inequations" data-sec="3">Antécédents : résoudre $f(x)=k$, c’est chercher les abscisses des points de $\mathcal C_f$ d’ordonnée $k$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1) $f(0)=-3$ ; $f(-1)=1+2-3=0$ ; $f(2)=4-4-3=-3$.<br>2) $f(4)=16-8-3=5$, donc $A(4\,;\,5)\in\mathcal C_f$.<br>3) $x^2-2x-3=-3\iff x^2-2x=0\iff x(x-2)=0$. Les antécédents de $-3$ sont $0$ et $2$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Ensemble de définition : exclure les valeurs qui annulent un dénominateur et celles qui rendent négatif le nombre sous une racine.</li>
+<li data-sec="3">Parité : $f$ est paire si $f(-x)=f(x)$, impaire si $f(-x)=-f(x)$ ; l’ensemble $D$ doit être symétrique par rapport à $0$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1) $g$ : il faut $x^2-9\neq0$, soit $x\neq3$ et $x\neq-3$ ; $D_g=\mathbb{R}\setminus\{-3\,;\,3\}$. $h$ : $4-2x\geqslant0\iff x\leqslant2$ ; $D_h=\,]-\infty\,;\,2]$.<br>2) $x^2+1&gt;0$ donc $D_p=\mathbb{R}$, symétrique par rapport à $0$. $p(-x)=\dfrac{-x}{(-x)^2+1}=-\dfrac{x}{x^2+1}=-p(x)$ : $p$ est impaire.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Croissante : $a&lt;b\Rightarrow f(a)\leqslant f(b)$ ; décroissante : $a&lt;b\Rightarrow f(a)\geqslant f(b)$.</li>
+<li data-sec="2">Lire un tableau de variations : $\nearrow$ indique une croissance, $\searrow$ une décroissance.</li>
+<li data-sec="2">Extremums : maximum $M=f(x_0)$ si $f(x)\leqslant M$ pour tout $x$ de l’intervalle ; minimum de même avec $\geqslant$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) Tableau de variations :</p><table><tr><th>$x$</th><td>$-3$</td><td></td><td>$0$</td><td></td><td>$2$</td><td></td><td>$5$</td></tr><tr><th>$f(x)$</th><td>$-1$</td><td>$\nearrow$</td><td>$4$</td><td>$\searrow$</td><td>$1$</td><td>$\nearrow$</td><td>$6$</td></tr></table><p>2) Le maximum est $6$ (atteint en $5$) et le minimum est $-1$ (atteint en $-3$).<br>3) $3&lt;4$ dans $[2\,;\,5]$ où $f$ est croissante : $f(3)\leqslant f(4)$ (strictement si la croissance est stricte). $-2&lt;-1$ dans $[-3\,;\,0]$ où $f$ est croissante : $f(-2)\leqslant f(-1)$.</p></div>
+</section>

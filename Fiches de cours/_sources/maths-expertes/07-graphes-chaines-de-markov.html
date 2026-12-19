@@ -1,0 +1,61 @@
+<h1>Graphes et chaînes de Markov</h1>
+<p class="intro">Les graphes modélisent des réseaux (routes, relations, états) et les matrices comptent les trajets possibles. Les chaînes de Markov décrivent des évolutions aléatoires dont on étudie le comportement à long terme.</p>
+
+<h2>1. Graphes</h2>
+<div class="def"><p><b>Définition.</b> Un <b>graphe</b> est formé de <b>sommets</b> et d’<b>arêtes</b> qui les relient. Il est <b>orienté</b> si les arêtes (appelées <b>arcs</b>) ont un sens. Il est <b>simple</b> s’il n’a ni boucle ni arête multiple. L’<b>ordre</b> d’un graphe est son nombre de sommets. Le <b>degré</b> d’un sommet est le nombre d’arêtes qui lui sont reliées.</p>
+<p>Une <b>chaîne</b> (ou chemin pour un graphe orienté) de longueur $k$ est une suite de $k$ arêtes consécutives. Un graphe non orienté est <b>connexe</b> si deux sommets quelconques sont reliés par une chaîne.</p></div>
+<div class="prop"><p><b>Propriété (lemme des poignées de mains).</b> Dans un graphe non orienté, la somme des degrés des sommets est égale à deux fois le nombre d’arêtes.</p></div>
+
+<h2>2. Matrice d’adjacence</h2>
+<div class="def"><p><b>Définition.</b> Les sommets étant numérotés, la <b>matrice d’adjacence</b> $M$ d’un graphe d’ordre $n$ est la matrice carrée de coefficient $m_{ij}$ égal au nombre d’arêtes (ou d’arcs) allant du sommet $i$ au sommet $j$. Pour un graphe non orienté, $M$ est symétrique.</p></div>
+<div class="thm"><p><b>Théorème.</b> Le coefficient $(i,j)$ de $M^k$ est le nombre de chaînes (ou chemins) de longueur $k$ allant du sommet $i$ au sommet $j$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Graphe orienté d’arcs $A\to B$, $A\to C$, $B\to C$, $C\to A$. Dans l’ordre $A,B,C$ : $M=\begin{pmatrix}0&amp;1&amp;1\\0&amp;0&amp;1\\1&amp;0&amp;0\end{pmatrix}$ et $M^2=\begin{pmatrix}1&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;1\end{pmatrix}$. Il y a une chaîne de longueur $2$ de $A$ à $C$ : $A\to B\to C$.</p></div>
+
+<h2>3. Chaînes de Markov</h2>
+<div class="def"><p><b>Définition.</b> Une <b>chaîne de Markov</b> à $n$ états est une suite de variables aléatoires $(X_k)$ à valeurs dans $\{1,\dots,n\}$ telle que la probabilité de passer à l’état $j$ ne dépend que de l’état actuel $i$ : $P_{X_k=i}(X_{k+1}=j)=p_{ij}$. La <b>matrice de transition</b> $P=(p_{ij})$ est <b>stochastique</b> : coefficients dans $[0\,;1]$ et somme de chaque <b>ligne</b> égale à $1$.</p></div>
+<div class="def"><p><b>État.</b> L’<b>état probabiliste</b> à l’étape $k$ est la matrice ligne $\pi_k=(P(X_k=1)\ \cdots\ P(X_k=n))$, de somme $1$.</p></div>
+<div class="thm"><p><b>Théorème.</b> $\pi_{k+1}=\pi_kP$ et donc $\pi_k=\pi_0P^k$. Le coefficient $(i,j)$ de $P^k$ est la probabilité de passer de l’état $i$ à l’état $j$ en $k$ étapes.</p></div>
+
+<h2>4. État stable</h2>
+<div class="def"><p><b>Définition.</b> Un état $\pi$ est <b>stable</b> (ou invariant) si $\pi P=\pi$, avec $\pi$ de somme $1$.</p></div>
+<div class="thm"><p><b>Théorème (admis).</b> Si tous les coefficients de $P$ (ou d’une de ses puissances) sont strictement positifs, la chaîne admet un unique état stable $\pi$ et, quel que soit $\pi_0$, la suite $(\pi_k)$ converge vers $\pi$. De plus $P^k$ converge vers la matrice dont toutes les lignes sont égales à $\pi$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour trouver l’état stable à deux états $\pi=(a\ \ b)$ : résoudre $\pi P=\pi$ avec $a+b=1$. Dans le cas général, on résout le système $\pi P=\pi$ et $\sum\pi_i=1$. Pour une matrice $2\times2$ on peut aussi utiliser $u_{k+1}=\alpha u_k+\beta$ pour $u_k=P(X_k=1)$ : si $|\alpha|&lt;1$, $u_k\to\dfrac{\beta}{1-\alpha}$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $m_{ij}$ = nombre d’arcs de $i$ vers $j$ ; $(M^k)_{ij}$ = nombre de chemins de longueur $k$ ; $\sum\deg=2\times$ nombre d’arêtes ; $P$ stochastique : lignes de somme $1$ ; $\pi_{k+1}=\pi_kP$, $\pi_k=\pi_0P^k$ ; état stable : $\pi P=\pi$ et $\sum\pi_i=1$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Matrice d’adjacence</h3><p>Un graphe orienté a pour sommets $A,B,C$ et pour arcs $A\to B$, $A\to C$, $B\to C$, $C\to A$.</p><p>1. Écrire sa matrice d’adjacence $M$.</p><p>2. Calculer $M^2$ et $M^3$.</p><p>3. Combien y a-t-il de chemins de longueur $3$ de $A$ à $B$ ? Les écrire.</p></div>
+<div class="exercice"><h3>Exercice 2 · Évolution et état stable</h3><p>Une chaîne de Markov à deux états $1$ et $2$ a pour matrice de transition $P=\begin{pmatrix}0{,}9&amp;0{,}1\\0{,}5&amp;0{,}5\end{pmatrix}$. On part de l’état $1$ : $\pi_0=(1\ \ 0)$.</p><p>1. Calculer $\pi_1$ et $\pi_2$.</p><p>2. Déterminer l’état stable.</p></div>
+<div class="exercice"><h3>Exercice 3 · Deux boutiques</h3><p>Chaque mois, $20\,\%$ des clients de la boutique $A$ passent à la boutique $B$, et $30\,\%$ des clients de $B$ passent à $A$. Au départ, les clients se répartissent à parts égales. Soit $u_n$ la proportion de clients de $A$ au mois $n$.</p><p>1. Écrire la matrice de transition et calculer la répartition après deux mois.</p><p>2. Montrer que $u_{n+1}=0{,}5u_n+0{,}3$ et en déduire $u_n$ en fonction de $n$.</p><p>3. Déterminer la répartition à long terme.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">$m_{ij}$ est le nombre d’arcs allant de $i$ vers $j$ ; ordonner les sommets dans le même ordre pour toute la matrice.</li>
+<li data-sec="2">$(M^k)_{ij}$ compte les chemins de longueur $k$ de $i$ vers $j$.</li>
+<li data-fiche="06-matrices" data-sec="2">Calcul de $M^2$ et $M^3$ : produit de matrices, ligne par colonne.</li>
+<li data-sec="1">Chemin de longueur $k$ : suite de $k$ arcs consécutifs, de l’origine à l’arrivée.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1. Dans l’ordre $A,B,C$ : $M=\begin{pmatrix}0&amp;1&amp;1\\0&amp;0&amp;1\\1&amp;0&amp;0\end{pmatrix}$.</p>
+<p>2. $M^2=M\times M=\begin{pmatrix}1&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;1\end{pmatrix}$ (par exemple, première ligne : ligne $B$ + ligne $C$ de $M$ $=(0,0,1)+(1,0,0)$). Puis $M^3=M^2\times M=\begin{pmatrix}1&amp;1&amp;1\\0&amp;1&amp;1\\1&amp;0&amp;1\end{pmatrix}$.</p>
+<p>3. Le coefficient $(A,B)$ de $M^3$ vaut $1$ : un seul chemin de longueur $3$ de $A$ à $B$, à savoir $A\to C\to A\to B$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Matrice ligne $\pi_k$ : $\pi_{k+1}=\pi_kP$ et $\pi_k=\pi_0P^k$.</li>
+<li data-sec="4">État stable : $\pi P=\pi$ avec $\sum\pi_i=1$.</li>
+<li data-sec="3">Matrice de transition stochastique : coefficients dans $[0\,;1]$, somme de chaque ligne égale à $1$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1. $\pi_1=\pi_0P=(0{,}9\ \ 0{,}1)$. $\pi_2=\pi_1P=(0{,}9\times0{,}9+0{,}1\times0{,}5\ \ \ 0{,}9\times0{,}1+0{,}1\times0{,}5)=(0{,}86\ \ 0{,}14)$.</p>
+<p>2. Tous les coefficients de $P$ sont strictement positifs : il y a un unique état stable $(a\ \ b)$ avec $a+b=1$ et $0{,}9a+0{,}5b=a$, soit $0{,}1a=0{,}5b$, d’où $a=5b$. Alors $6b=1$ : $b=\dfrac16$ et $a=\dfrac56$. L’état stable est $\left(\dfrac56\ \ \dfrac16\right)$ (contrôle : $\dfrac56\times0{,}1+\dfrac16\times0{,}5=\dfrac16$).</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Matrice de transition : la ligne de chaque état donne la répartition de ses clients au mois suivant ; $\pi_{k+1}=\pi_kP$.</li>
+<li data-sec="3">Proportion au mois suivant : $u_{n+1}=p_{AA}\,u_n+p_{BA}\,(1-u_n)$, où $p_{AA}$ et $p_{BA}$ sont des coefficients de la matrice.</li>
+<li data-sec="4">Suite $u_{k+1}=\alpha u_k+\beta$ : un point fixe $\ell=\alpha\ell+\beta$ ; $u_k-\ell$ est alors géométrique de raison $\alpha$.</li>
+<li data-sec="4">Limite : si $|\alpha|&lt;1$, $u_k\to\dfrac{\beta}{1-\alpha}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. Dans l’ordre $A,B$ : $P=\begin{pmatrix}0{,}8&amp;0{,}2\\0{,}3&amp;0{,}7\end{pmatrix}$. Avec $\pi_0=(0{,}5\ \ 0{,}5)$ : $\pi_1=(0{,}4+0{,}15\ \ \ 0{,}1+0{,}35)=(0{,}55\ \ 0{,}45)$ puis $\pi_2=(0{,}44+0{,}135\ \ \ 0{,}11+0{,}315)=(0{,}575\ \ 0{,}425)$.</p>
+<p>2. $u_{n+1}=0{,}8u_n+0{,}3(1-u_n)=0{,}5u_n+0{,}3$. Le point fixe est $\ell$ tel que $\ell=0{,}5\ell+0{,}3$, soit $\ell=0{,}6$. La suite $v_n=u_n-0{,}6$ vérifie $v_{n+1}=0{,}5v_n$ : géométrique de raison $0{,}5$, $v_0=-0{,}1$. Donc $u_n=0{,}6-0{,}1\times0{,}5^n$. (Contrôle : $u_2=0{,}6-0{,}025=0{,}575$.)</p>
+<p>3. Comme $0&lt;0{,}5&lt;1$, $0{,}5^n\to0$ donc $u_n\to0{,}6$. À long terme, $60\,\%$ des clients sont à la boutique $A$ et $40\,\%$ à la boutique $B$. C’est l’état stable $(0{,}6\ \ 0{,}4)$ : on vérifie $0{,}6\times0{,}8+0{,}4\times0{,}3=0{,}6$.</p></div>
+</section>

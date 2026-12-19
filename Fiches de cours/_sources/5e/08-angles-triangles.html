@@ -1,0 +1,50 @@
+<h1>Angles et triangles</h1>
+<p class="intro">Les angles formés par des droites parallèles et une sécante, puis ceux d’un triangle, permettent de calculer des mesures sans les mesurer et de démontrer que des droites sont parallèles.</p>
+
+<h2>1. Angles et droites parallèles</h2>
+<div class="def"><p><b>Définitions.</b> Deux droites coupées par une sécante forment des angles :</p>
+<ul><li><b>alternes-internes</b> : de part et d’autre de la sécante, entre les deux droites ;</li><li><b>correspondants</b> : du même côté de la sécante, l’un entre les droites et l’autre à l’extérieur, en position « correspondante ».</li></ul></div>
+<figure><svg viewBox="0 0 240 130" width="240"><line x1="10" y1="40" x2="230" y2="40" stroke="#111"/><line x1="10" y1="95" x2="230" y2="95" stroke="#111"/><line x1="70" y1="125" x2="170" y2="10" stroke="#c8102e" stroke-width="1.5"/><text x="175" y="35" font-size="11">1</text><text x="118" y="112" font-size="11">2</text><text x="12" y="35" font-size="10">(d)</text><text x="12" y="90" font-size="10">(d')</text></svg><figcaption>Deux parallèles (d) et (d') coupées par une sécante.</figcaption></figure>
+<div class="prop"><p><b>Propriété (droites parallèles).</b> Si deux droites sont parallèles, alors les angles alternes-internes sont égaux et les angles correspondants sont égaux.</p></div>
+<div class="prop"><p><b>Réciproque.</b> Si deux droites forment avec une sécante des angles alternes-internes égaux (ou correspondants égaux), alors elles sont parallèles.</p></div>
+<div class="remarque"><p><b>Rappel.</b> Deux angles opposés par le sommet sont égaux ; deux angles adjacents sur une droite sont supplémentaires (somme $180^\circ$).</p></div>
+
+<h2>2. Somme des angles d’un triangle</h2>
+<div class="thm"><p><b>Théorème.</b> Dans un triangle, la somme des mesures des trois angles est égale à $180^\circ$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $ABC$ avec $\widehat A=50^\circ$ et $\widehat B=75^\circ$ : $\widehat C=180-50-75=55^\circ$. Pour un triangle équilatéral, chaque angle vaut $60^\circ$ ; isocèle en $A$ : $\widehat B=\widehat C$ ; rectangle : les deux angles aigus ont pour somme $90^\circ$.</p></div>
+
+<h2>3. Droites remarquables et aire</h2>
+<div class="def"><p><b>Définitions.</b></p>
+<ul><li>La <b>médiatrice</b> d’un segment est la droite perpendiculaire au segment en son milieu ; c’est l’ensemble des points équidistants des extrémités.</li><li>Une <b>hauteur</b> d’un triangle est la droite passant par un sommet et perpendiculaire au côté opposé.</li><li>Une <b>médiane</b> est la droite joignant un sommet au milieu du côté opposé.</li></ul></div>
+<div class="prop"><p><b>Propriété.</b> Les trois médiatrices d’un triangle se coupent en un point, centre du cercle circonscrit. Les trois hauteurs sont concourantes ; les trois médianes aussi.</p></div>
+<div class="formule"><p><b>Aire d’un triangle.</b></p>
+$$\mathcal{A}=\frac{\text{base}\times\text{hauteur}}{2}$$</div>
+<div class="methode"><p><b>Constructions.</b> Un triangle connaissant ses trois côtés : compas. Connaissant un côté et deux angles, ou deux côtés et l’angle entre eux : règle, rapporteur.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Parallèles $\Leftrightarrow$ alternes-internes égaux $\Leftrightarrow$ correspondants égaux. Triangle : $180^\circ$. Aire $=\dfrac{b\times h}{2}$. Médiatrice : $\perp$ au milieu ; hauteur : $\perp$ passant par un sommet ; médiane : joint un sommet au milieu.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Angles d’un triangle</h3><p>Dans $ABC$, $\widehat A=64^\circ$ et $\widehat B=48^\circ$. Calculer $\widehat C$. Un triangle isocèle $DEF$ de sommet principal $D$ a $\widehat D=40^\circ$ : calculer $\widehat E$ et $\widehat F$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Parallèles ?</h3><p>Deux droites $(d)$ et $(d')$ sont coupées par une sécante. Deux angles alternes-internes mesurent $62^\circ$ et $58^\circ$. Les droites sont-elles parallèles ? Si les angles correspondants valaient $75^\circ$ et $75^\circ$ ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Aire et hauteur</h3><p>Le triangle $ABC$ a une base $BC=12$ cm et une hauteur issue de $A$ de $7$ cm. Calculer son aire. Sachant que $AB=9$ cm, calculer la hauteur issue de $C$ relative au côté $AB$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Somme des angles d’un triangle : $180^\circ$ ; le troisième angle vaut $180^\circ$ moins les deux autres.</li>
+<li data-sec="2">Triangle isocèle : les deux angles à la base sont égaux.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$\widehat C=180-64-48=68^\circ$. Pour $DEF$ : $\widehat E+\widehat F=180-40=140^\circ$ et $\widehat E=\widehat F$ (triangle isocèle en $D$), donc $\widehat E=\widehat F=70^\circ$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Propriété : si deux droites sont parallèles, les angles alternes-internes et les angles correspondants sont égaux.</li>
+<li data-sec="1">Réciproque : si des angles alternes-internes ou correspondants sont égaux, les droites sont parallèles.</li>
+<li data-sec="1">Angles opposés par le sommet égaux ; angles adjacents sur une droite : somme $180^\circ$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$62^\circ\neq58^\circ$ : les angles alternes-internes ne sont pas égaux, donc $(d)$ et $(d')$ ne sont <b>pas</b> parallèles (sinon ils seraient égaux). Avec des correspondants égaux ($75^\circ$ et $75^\circ$), la réciproque donne : $(d)\parallel(d')$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Aire d’un triangle : $\mathcal{A}=\dfrac{\text{base}\times\text{hauteur}}{2}$.</li>
+<li data-sec="3">Hauteur relative à un côté : droite passant par le sommet opposé et perpendiculaire à ce côté.</li>
+<li data-sec="3">L’aire ne change pas quand on choisit un autre côté comme base, à condition de prendre la hauteur associée.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>$\mathcal A=\dfrac{12\times7}{2}=42\ \text{cm}^2$. L’aire est la même avec un autre côté : $\dfrac{9\times h}{2}=42$, donc $h=\dfrac{84}{9}=\dfrac{28}{3}\approx9{,}3$ cm.</p></div>
+</section>

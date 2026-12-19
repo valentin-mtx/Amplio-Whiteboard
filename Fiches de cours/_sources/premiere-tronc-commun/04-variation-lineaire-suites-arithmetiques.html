@@ -1,0 +1,52 @@
+<h1>Variation linéaire : suites arithmétiques et fonctions affines</h1>
+<p class="intro">Un abonnement mensuel, une épargne qui augmente de la même somme chaque semaine : quand une grandeur varie d’une quantité constante, on parle de variation linéaire. On la modélise par une suite arithmétique (valeurs entières) ou une fonction affine (valeurs réelles).</p>
+
+<h2>1. Suites arithmétiques</h2>
+<div class="def"><p><b>Définition.</b> Une <b>suite</b> associe à chaque entier $n$ un réel noté $u(n)$ (ou $u_n$). Elle est <b>arithmétique</b> de raison $r$ si l’on passe d’un terme au suivant en ajoutant toujours le même nombre $r$ :
+$$u(n+1)=u(n)+r\quad\text{pour tout entier } n.$$</p></div>
+<div class="prop"><p><b>Propriété (terme général).</b> Si $u$ est arithmétique de raison $r$ et de premier terme $u(0)$ :
+$$u(n)=u(0)+n\,r.$$
+Plus généralement $u(n)=u(p)+(n-p)\,r$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $u(0)=5$ et $r=3$ : $u(1)=8$, $u(2)=11$, et $u(n)=5+3n$. Donc $u(10)=35$.</p></div>
+<div class="methode"><p><b>Méthode : reconnaître une suite arithmétique.</b> Calculer $u(n+1)-u(n)$ : si le résultat est le même nombre pour tout $n$, la suite est arithmétique. Sur des valeurs, il suffit de vérifier que les écarts successifs sont constants.</p></div>
+<div class="prop"><p><b>Sens de variation.</b> Si $r>0$, la suite est croissante ; si $r<0$, elle est décroissante ; si $r=0$, elle est constante.</p></div>
+
+<h2>2. Fonctions affines</h2>
+<div class="def"><p><b>Définition.</b> Une fonction $f$ est <b>affine</b> s’il existe deux réels $a$ et $b$ tels que $f(x)=ax+b$. Le réel $a$ est le <b>coefficient directeur</b>, $b$ l’<b>ordonnée à l’origine</b> ($f(0)=b$). Si $b=0$, $f$ est linéaire (proportionnalité).</p></div>
+<div class="prop"><p><b>Propriétés.</b> La courbe de $f$ est une droite. Pour deux réels distincts $x_1$ et $x_2$ : $a=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$. Si $a>0$, $f$ est croissante ; si $a<0$, décroissante ; si $a=0$, constante. Pour $a\neq0$, $f$ s’annule en $x=-\dfrac{b}{a}$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour trouver $f$ connaissant $f(x_1)$ et $f(x_2)$ : calculer $a=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$, puis $b=f(x_1)-a\,x_1$.</p></div>
+
+<h2>3. Lien entre les deux notions</h2>
+<div class="prop"><p><b>Propriété.</b> Une suite arithmétique de raison $r$ et de premier terme $u(0)$ vérifie $u(n)=f(n)$ où $f(x)=rx+u(0)$ : ses points sont <b>alignés</b> sur une droite de coefficient directeur $r$.</p></div>
+<figure><svg viewBox="0 0 220 130" width="220"><line x1="10" y1="115" x2="215" y2="115" stroke="#111"/><line x1="25" y1="125" x2="25" y2="5" stroke="#111"/><line x1="25" y1="95" x2="200" y2="20" stroke="#c8102e" stroke-width="1" stroke-dasharray="4 3"/><circle cx="25" cy="95" r="3" fill="#c8102e"/><circle cx="65" cy="78" r="3" fill="#c8102e"/><circle cx="105" cy="60" r="3" fill="#c8102e"/><circle cx="145" cy="43" r="3" fill="#c8102e"/><circle cx="185" cy="26" r="3" fill="#c8102e"/><text x="195" y="128" font-size="10">n</text></svg><figcaption>Les points d’une suite arithmétique de raison positive sont alignés.</figcaption></figure>
+<div class="remarque"><p><b>Différence.</b> Pour une fonction, $x$ prend toutes les valeurs réelles (droite continue) ; pour une suite, seuls les entiers $n$ comptent (points isolés).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Suite arithmétique : $u(n+1)=u(n)+r$ et $u(n)=u(0)+nr$. Fonction affine : $f(x)=ax+b$, $a=\dfrac{\Delta y}{\Delta x}$. La raison $r$ joue le rôle du coefficient directeur $a$ ; croissance si positif, décroissance si négatif.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Automatismes</h3><ol><li>Une suite arithmétique a pour premier terme $u(0)=5$ et pour raison $3$. Calculer $u(1)$ et $u(10)$, puis exprimer $u(n)$.</li><li>Soit $f(x)=-2x+7$. Calculer $f(3)$, déterminer l’antécédent de $13$ et donner le sens de variation de $f$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Retrouver une suite</h3><p>Une suite arithmétique $u$ vérifie $u(3)=11$ et $u(7)=23$.</p><ol><li>Déterminer la raison $r$ et le terme $u(0)$.</li><li>Exprimer $u(n)$ en fonction de $n$ et calculer $u(20)$.</li><li>Le nombre $100$ est-il un terme de la suite ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Deux formules d’abonnement</h3><p>Une salle de sport propose : <b>formule A</b>, $30$ € de frais d’inscription puis $15$ € par mois ; <b>formule B</b>, $25$ € par mois sans inscription. On note $A(n)$ et $B(n)$ le coût total au bout de $n$ mois.</p><ol><li>Exprimer $A(n)$ et $B(n)$. Quelle est la nature de ces suites ?</li><li>Comparer les coûts pour $n=3$ et $n=4$.</li><li>Déterminer à partir de combien de mois la formule A est strictement moins chère.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Terme général : $u(n)=u(0)+n\,r$ ; plus généralement $u(n)=u(p)+(n-p)\,r$.</li>
+<li data-sec="1">Une suite arithmétique ajoute toujours la même raison : $u(n+1)=u(n)+r$.</li>
+<li data-sec="2">Fonction affine $f(x)=ax+b$ : l’image se calcule en remplaçant $x$ ; un antécédent se trouve en résolvant $ax+b=c$.</li>
+<li data-sec="2">Sens de variation : donné par le signe de $a$ (croissante si $a&gt;0$, décroissante si $a&lt;0$).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$u(1)=5+3=8$. $u(n)=5+3n$, donc $u(10)=5+30=35$.</li><li>$f(3)=-2\times3+7=1$. L’antécédent de $13$ vérifie $-2x+7=13$, soit $-2x=6$ et $x=-3$. Comme $a=-2<0$, $f$ est <b>décroissante</b>.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Deux termes connus : $u(n)=u(p)+(n-p)\,r$ permet de trouver la raison $r$.</li>
+<li data-sec="1">Premier terme : $u(0)=u(p)-p\,r$.</li>
+<li data-sec="1">Un terme égal à une valeur donnée : résoudre $u(n)=c$ ; le rang $n$ doit être un entier.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$u(7)=u(3)+4r$, donc $23=11+4r$ et $r=3$. Puis $u(3)=u(0)+3r$ donne $u(0)=11-9=2$.</li><li>$u(n)=2+3n$ ; $u(20)=2+60=62$. Vérification : $u(7)=2+21=23$.</li><li>On résout $2+3n=100$ : $n=\dfrac{98}{3}\approx32{,}7$, qui n’est pas un entier. Donc $100$ <b>n’est pas un terme</b> de la suite.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Suite arithmétique : premier terme plus $n$ fois la raison, $u(n)=u(0)+n\,r$.</li>
+<li data-sec="2">Comparer deux expressions affines : résoudre une inéquation en isolant $n$ ; diviser par un nombre positif conserve le sens de l’inégalité.</li>
+<li data-sec="2">Coefficient directeur $a$ d’une fonction affine : variation de $f$ pour une augmentation de $1$ de $x$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>$A(n)=30+15n$ : suite arithmétique de raison $15$ et de premier terme $30$. $B(n)=25n$ : suite arithmétique de raison $25$ et de premier terme $0$.</li><li>$n=3$ : $A(3)=75$ et $B(3)=75$ : égalité. $n=4$ : $A(4)=90$ et $B(4)=100$ : la formule A est moins chère.</li><li>$A(n)<B(n)\iff30+15n<25n\iff30<10n\iff n>3$. La formule A est strictement moins chère <b>dès le 4<sup>e</sup> mois</b>.</li></ol></div>
+</section>

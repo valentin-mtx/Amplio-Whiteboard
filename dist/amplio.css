@@ -1,0 +1,2717 @@
+[hidden] {
+  display: none !important;
+}
+:root {
+  --ink: #191817;
+  --muted: #706d6a;
+  --line: #e6e5e3;
+  --green: #b74800;
+  --action: #ff7c2d;
+  --pale: #fff0e3;
+  --shadow: 0 4px 13px #3221100b, 0 1px 3px #3120120c;
+  --bar: 58px;
+  --paper: #fff;
+  --points: #dfddda;
+  --grid: #e8e6e3;
+  --soft: #f6f5f4;
+  --hover: #f1efed;
+  --hot: #c6303d;
+  --darkbtn: #202020;
+  --contrast: white;
+}
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --ink: #fafafa;
+  --muted: #b7b7b7;
+  --line: #373737;
+  --green: #ff934a;
+  --paper: #141414;
+  --points: #353535;
+  --grid: #313131;
+  --surface: #1d1d1d;
+  --soft: #282828;
+  --pale: #432c1d;
+  --hover: #303030;
+  --shadow: 0 5px 16px #0003;
+  --hot: #ff7979;
+  --darkbtn: #333;
+  --contrast: #fff;
+}
+#head {
+  isolation: isolate;
+}
+#head:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--remaining, 0%);
+  background: color-mix(in srgb, var(--clockHue) 20%, transparent);
+  border-bottom: 3px solid var(--clockHue);
+  transition: width 0.25s linear;
+  pointer-events: none;
+  z-index: -1;
+}
+.brand {
+  font-size: 1.55rem;
+  letter-spacing: -1.6px;
+  gap: 0;
+  color: var(--ink);
+  line-height: 1;
+}
+.brand strong {
+  color: #ff711c;
+}
+.timer {
+  color: var(--muted);
+}
+.timer:before {
+  background: var(--action);
+  width: 7px;
+  height: 7px;
+}
+.seg button {
+  min-height: 32px;
+}
+.seg button.active {
+  color: var(--green);
+}
+.seg {
+  padding: 3px;
+}
+.end {
+  background: var(--darkbtn);
+  color: var(--contrast);
+  min-height: 34px;
+  height: 36px;
+  font-size: 0.86rem;
+}
+.end:hover {
+  background: #464646;
+}
+.primary,
+.purple,
+.purple:hover,
+.savepng {
+  background: var(--action);
+  color: #251000;
+}
+.primary:hover {
+  filter: brightness(0.95);
+}
+:focus-visible {
+  outline-color: var(--action);
+}
+#tip,
+#toast {
+  color: white;
+  background: #242424;
+  border: 1px solid #444;
+}
+dialog::backdrop {
+  background: #1714114d;
+}
+input:not([type='checkbox'], [type='range']),
+textarea,
+select {
+  border-color: var(--line);
+}
+#room.lines {
+  background-image: linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 100% 30px;
+}
+[data-theme='night'] #base image {
+  filter: invert(1) hue-rotate(180deg);
+}
+.tools button {
+  touch-action: none;
+}
+.tools button.active {
+  box-shadow: inset 0 0 0 1px #ff842875;
+}
+.tools .fx {
+  font-size: 24px;
+  color: var(--green);
+}
+.fx span {
+  font-size: 17px;
+}
+:is([data-a='tool-circle'], [data-a='tool-rect']) svg {
+  color: #8e71ff;
+}
+#eraserCircle {
+  border: 1.7px solid var(--ink);
+  background: color-mix(in srgb, var(--action) 17%, transparent);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+#laser {
+  background: var(--beam, #fa423c);
+  box-shadow:
+    0 0 0 7px color-mix(in srgb, var(--beam, #fa423c) 22%, transparent),
+    0 0 15px var(--beam, #fa423c);
+}
+#fly {
+  position: fixed;
+  display: grid;
+  gap: 7px;
+  z-index: 20;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow:
+    0 10px 32px #21170d20,
+    0 1px 5px #21170d08;
+  width: 245px;
+  max-height: 88dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#fly > b {
+  font-size: 0.94rem;
+  padding: 3px;
+}
+#fly > button {
+  justify-content: flex-start;
+  font-weight: 400;
+}
+#fly label {
+  margin: 6px 3px;
+  font-size: 0.84rem;
+}
+#fly small {
+  padding-left: 3px;
+  font-size: 0.8rem;
+}
+#fly output {
+  float: right;
+  color: var(--green);
+}
+#quickSmooth {
+  width: 100%;
+  margin: 12px 0 0;
+}
+.weights,
+.tints {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.weights button,
+.tints button {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  flex-direction: column;
+  font-size: 0.78rem;
+  padding: 6px 3px;
+  gap: 5px;
+  min-height: 43px;
+}
+.weights button:hover,
+.tints button:hover {
+  border-color: var(--action);
+}
+.weights .chosen,
+.tints .chosen {
+  background: var(--pale);
+  border-color: var(--action);
+}
+.weights i {
+  width: 22px;
+  border-radius: 20px;
+  background: var(--ink);
+}
+.themes {
+  grid-template-columns: 1fr 1fr;
+}
+.tints {
+  grid-template-columns: repeat(5, 1fr);
+}
+.tints i {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+}
+.clockGrip i {
+  background: conic-gradient(var(--clockHue) var(--time), var(--line) 0);
+}
+#exercise {
+  border-color: color-mix(in srgb, var(--clockHue) 55%, var(--line));
+}
+#profileBar,
+.profile {
+  display: flex;
+  align-items: center;
+}
+#profileBar {
+  padding: 0 0 11px;
+  gap: 4px;
+}
+#profileBar .i {
+  flex: none;
+}
+.profile {
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  justify-content: start;
+  gap: 11px;
+  text-align: left;
+  font-size: 1rem;
+}
+.profile span,
+.profile small,
+.pageLink span,
+.docRow span,
+.levelRow span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.profile strong {
+  background: var(--pale);
+  font-size: 1.05rem;
+  color: var(--green);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.profile small,
+.pageLink small,
+.docRow small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+.profile svg {
+  color: var(--muted);
+}
+#tabs {
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0 10px;
+  gap: 2px;
+}
+#tabs button {
+  color: var(--muted);
+}
+#tabs .active {
+  border-color: var(--action);
+  color: var(--green);
+}
+#rail {
+  --pad: 18px;
+  padding: var(--pad);
+  padding-top: 14px;
+}
+#info {
+  margin-top: 13px;
+  gap: 16px;
+}
+.pageNav .spread {
+  margin: 0 0 5px 4px;
+  font-size: 0.95rem;
+}
+.pageNav .spread button {
+  min-height: 29px;
+  width: 29px;
+  background: var(--soft);
+}
+.pageList {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  max-height: clamp(172px, 28vh, 295px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.pageLink {
+  border-radius: 10px;
+  padding: 7px 10px;
+  justify-content: start;
+  gap: 13px;
+  min-width: 0;
+  border: 1px solid transparent;
+  text-align: left;
+  font-size: 0.89rem;
+}
+.pageLink svg:last-child {
+  margin-left: auto;
+}
+.pageLink.chosen {
+  border-color: color-mix(in srgb, var(--action) 52%, transparent);
+}
+.thumb {
+  width: 65px;
+  aspect-ratio: 100/65;
+  flex: none;
+  position: relative;
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #8883;
+}
+.thumb svg,
+.thumb canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.card {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 14px 16px;
+}
+.card h3 {
+  color: var(--ink);
+}
+.card h3 svg {
+  color: var(--action);
+  fill: var(--action);
+}
+.card p {
+  font-size: 0.94rem;
+  margin: 10px 0 14px;
+}
+.note,
+.chatmsg.mine {
+  background: var(--pale);
+}
+.progressCard .track > div {
+  background: var(--action);
+}
+.catalog {
+  display: grid;
+  gap: 5px;
+}
+.levelRow,
+.docRow {
+  justify-content: start;
+  text-align: left;
+  padding: 9px;
+  min-width: 0;
+}
+.levelRow span,
+.docRow span {
+  margin-right: auto;
+}
+.levelRow svg:first-child,
+.docRow svg:first-child {
+  color: var(--green);
+}
+.docRow,
+.addDoc {
+  margin-left: 11px;
+  width: calc(100% - 11px);
+  justify-content: start;
+}
+.addDoc {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.privateNotes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  max-height: 25vh;
+  overflow: auto;
+}
+dialog:has(#previewPage) {
+  width: min(720px, 94vw);
+  max-width: 94vw;
+}
+#modal h2 {
+  overflow-wrap: anywhere;
+}
+#modal .stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+#previewPage {
+  background: var(--soft);
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+#previewPage canvas {
+  display: block;
+  max-height: 42dvh;
+  max-width: 100%;
+  box-shadow: var(--shadow);
+}
+.pdfNav {
+  justify-content: center;
+}
+.pdfNav span {
+  font-variant-numeric: tabular-nums;
+}
+#mathPreview {
+  overflow: auto;
+  font-size: 1.2rem;
+}
+#modelState:empty,
+#alternatives:empty {
+  display: none;
+}
+#alternatives {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#alternatives button {
+  max-width: 100%;
+  overflow: auto;
+}
+@media (max-height: 820px) {
+  #rail {
+    --pad: 14px;
+    padding-top: 10px;
+  }
+  #info {
+    gap: 12px;
+    margin-top: 8px;
+  }
+  #profileBar {
+    padding-bottom: 5px;
+  }
+  .pageLink {
+    padding: 6px 8px;
+  }
+  .thumb {
+    width: 54px;
+  }
+  .pageList {
+    max-height: 175px;
+  }
+  .card {
+    padding: 10px 14px;
+  }
+  .card p {
+    margin: 7px 0 11px;
+  }
+  .progressCard {
+    padding: 11px 14px;
+  }
+}
+@media (max-width: 1180px) {
+  #rail {
+    --pad: 14px;
+  }
+}
+@media (max-width: 935px) {
+  :root {
+    --bar: 54px;
+  }
+  .brand {
+    font-size: 1.32rem;
+  }
+  #head {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  .seg button {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 690px) {
+  #head {
+    gap: 2px;
+    padding: 0 6px;
+  }
+  #head .i {
+    width: 30px;
+  }
+  #head button[data-a='lang'] svg {
+    display: none;
+  }
+  .brand {
+    font-size: 1.17rem;
+    letter-spacing: -1px;
+  }
+  .tools .i {
+    max-width: 10vw;
+  }
+  .tools .i svg {
+    width: 21px;
+  }
+}
+@media (max-width: 390px) {
+  #head .i {
+    width: 27px;
+  }
+  .title {
+    padding: 0;
+  }
+  #head [data-a='export'] {
+    display: none;
+  }
+  #head button[data-a='lang'] {
+    padding: 0 5px;
+  }
+  .seg button {
+    font-size: 0.78rem;
+  }
+}
+@media (max-height: 510px) {
+  :root {
+    --bar: 46px;
+  }
+}
+@media print {
+  body {
+    --ink: black;
+  }
+  #fly {
+    display: none !important;
+  }
+}
+.roadmap {
+  color: var(--green);
+}
+.pageList,
+.catalog {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Onglet Programme */
+.progSys {
+  margin: 0;
+  width: 100%;
+}
+.progSys button {
+  flex: 1;
+  padding: 0 6px;
+}
+.progGroup {
+  margin: 12px 4px 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.catalog .progGroup:first-child {
+  margin-top: 2px;
+}
+#info [data-a^='prog:open'] {
+  white-space: normal;
+}
+#info [data-a^='prog:open'] span {
+  white-space: normal;
+}
+#info [data-a^='prog:open'] small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.progBody {
+  margin: 2px 0 4px 11px;
+  padding: 6px 6px 8px 12px;
+  border-left: 2px solid var(--pale);
+  display: grid;
+  gap: 11px;
+}
+.progBody h4 {
+  margin: 0 0 4px;
+  font-size: 0.85rem;
+  color: var(--green);
+}
+.progBody ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 0.84rem;
+  line-height: 1.42;
+}
+.progBody li + li {
+  margin-top: 3px;
+}
+.progBody > small {
+  font-size: 0.8rem;
+}
+dialog:has(.progBody) {
+  width: min(680px, 94vw);
+  max-width: 94vw;
+}
+dialog .progBody {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+dialog .progBody ul {
+  font-size: 0.92rem;
+}
+#tabs button {
+  min-width: 0;
+}
+@media (max-width: 1700px) {
+  #tabs:has(> :nth-child(4)) svg {
+    display: none;
+  }
+}
+
+/* Bandeau : chaque bloc sur une pastille teintée, comme Prof · Élève, pour laisser voir la barre du minuteur. */
+#head {
+  --chip: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+body #head .seg,
+#head > .brand,
+#head > .title,
+#head > .timer,
+#head > button.i,
+#head > [data-a='lang'],
+#head > .progBtn {
+  background: var(--chip);
+  border-radius: 12px;
+  min-height: 38px;
+}
+#head > .brand {
+  padding: 0 13px;
+}
+#head > .title {
+  padding: 0 12px;
+}
+#head > .timer {
+  padding: 0 12px;
+}
+#head > button.i {
+  width: 38px;
+}
+#head > [data-a='lang'] {
+  padding: 0 11px;
+}
+#head > .progBtn {
+  padding: 0 14px;
+  gap: 7px;
+  color: var(--ink);
+}
+#head > .progBtn svg {
+  color: var(--green);
+}
+#head > .progBtn.active {
+  background: var(--surface);
+  color: var(--green);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--green) 45%, transparent),
+    0 1px 4px #172e4324;
+}
+#head > :is(.title, button.i, [data-a='lang'], .progBtn):not(.active):hover {
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+#head:before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--clockHue) 5%, transparent),
+    color-mix(in srgb, var(--clockHue) 32%, transparent)
+  );
+}
+#tabs[hidden] {
+  display: none;
+}
+[data-theme='night'] .thumb {
+  background: var(--paper);
+}
+[data-theme='night'] .thumb image {
+  filter: invert(1) hue-rotate(180deg);
+}
+.tools .i svg {
+  width: 28px;
+  height: 28px;
+}
+@media (max-height: 660px) {
+  .tools .i svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-width: 690px) {
+  .tools .i svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (max-height: 490px) and (min-width: 691px) {
+  .tools .i svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 1180px) {
+  #head > .progBtn {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 1030px) {
+  #head > .progBtn span {
+    display: none;
+  }
+  #head > .progBtn {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 935px) {
+  #head > .brand,
+  #head > .title {
+    padding: 0 8px;
+  }
+  #head > .timer {
+    display: none;
+  }
+}
+@media (max-width: 690px) {
+  #head > .brand {
+    background: none;
+    padding: 0 2px;
+  }
+  #head > button.i {
+    width: 32px;
+  }
+  #head > .progBtn {
+    padding: 0 7px;
+  }
+}
+
+/* Interface non sélectionnable (chrono, volets, barres) ; les champs de saisie restent sélectionnables. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+:is(input, textarea, [contenteditable], .progBody, #mathPreview) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.texActions {
+  gap: 8px;
+}
+.texActions button {
+  flex: 1;
+}
+
+/* Programme : grande fenêtre au-dessus du tableau. */
+dialog:has(.progShell) {
+  width: min(1120px, 94vw);
+  max-width: 94vw;
+  height: min(860px, 88vh);
+  padding: 0;
+  overflow: hidden;
+}
+.progShell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.progTop {
+  gap: 14px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.progTop h2 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 1.2rem;
+}
+.progTop .progSys {
+  width: auto;
+  margin: 0;
+}
+.progTop .progSys button {
+  flex: none;
+  padding: 0 16px;
+}
+.progGrid {
+  display: grid;
+  grid-template-columns: minmax(220px, 290px) 1fr;
+  min-height: 0;
+  flex: 1;
+}
+.progNav {
+  overflow: auto;
+  padding: 8px 12px 16px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+}
+.progLevel {
+  justify-content: space-between;
+  text-align: left;
+  white-space: normal;
+  padding: 8px 10px;
+  border-radius: 10px;
+  min-height: 0;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+.progLevel small {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-align: right;
+}
+.progLevel.chosen {
+  background: var(--pale);
+  color: var(--green);
+}
+.progMain {
+  overflow: auto;
+  padding: 20px 28px 28px;
+  scrollbar-width: thin;
+}
+.progMain h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.progSub {
+  margin: 4px 0 16px;
+  color: var(--muted);
+}
+.progMain .progBody {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 16px;
+}
+.progMain .progBody h4 {
+  font-size: 0.98rem;
+}
+.progMain .progBody ul {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.progSource {
+  display: block;
+  margin-top: 20px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .progGrid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .progNav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-height: 30vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .progGroup {
+    width: 100%;
+  }
+  .progLevel {
+    flex: none;
+  }
+  .progTop {
+    flex-wrap: wrap;
+  }
+}
+/* Volet de droite : flèche pour le replier, bord gauche à glisser pour le redimensionner. */
+#railEdge {
+  position: relative;
+  width: 0;
+  flex: none;
+  z-index: 3;
+}
+#railEdge:before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px 0 -5px;
+  cursor: col-resize;
+}
+#railEdge.dragging:before,
+#railEdge:hover:before {
+  background: color-mix(in srgb, var(--action) 35%, transparent);
+  inset: 0 -1px 0 -2px;
+}
+#railToggle {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 58px;
+  padding: 0;
+  min-height: 0;
+  border-radius: 9px 0 0 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-right: 0;
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+}
+#railToggle:hover {
+  color: var(--action);
+}
+body.railHidden #rail {
+  display: none;
+}
+body.dragging,
+body:has(#railEdge.dragging) {
+  cursor: col-resize;
+}
+body:has(#railEdge.dragging) #rail {
+  pointer-events: none;
+}
+body.focus #railEdge {
+  display: none;
+}
+@media (max-width: 935px) {
+  #railEdge {
+    display: none;
+  }
+  body.railHidden #rail.open {
+    display: flex;
+  }
+}
+
+/* Grapher (GeoGebra-style window) and the interactive graph of the LaTeX dialog */
+:root {
+  --geo: #e8590c;
+  --geoPale: #efeeec;
+}
+:root[data-theme='night'] {
+  --geo: #ff8a3d;
+  --geoPale: #2b2b2b;
+}
+dialog:has(.geoShell) {
+  width: min(1280px, 96vw);
+  max-width: 96vw;
+  height: min(860px, 92vh);
+  padding: 0;
+  overflow: hidden;
+}
+.geoShell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.geoTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+.geoTools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-right: auto;
+}
+.geoTools i {
+  width: 1px;
+  height: 28px;
+  background: var(--line);
+  margin: 0 6px;
+}
+.geoTool {
+  width: 46px;
+  height: 46px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.geoTool:hover {
+  background: var(--hover);
+}
+.geoTool.on {
+  color: var(--geo);
+}
+.geoTool.small {
+  width: 32px;
+  height: 32px;
+}
+.geoActs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.geoCapture {
+  gap: 7px;
+  padding: 0 14px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.geoMain {
+  display: grid;
+  grid-template-columns: minmax(250px, 320px) 1fr;
+  flex: 1;
+  min-height: 0;
+}
+.geoAlg {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  min-height: 0;
+  background: var(--paper);
+}
+.geoHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.geoList {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.geoRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 6px 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.geoRow:focus-within {
+  background: var(--geoPale);
+}
+.geoDot {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  margin-top: 8px;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+  border: 2.5px solid var(--c);
+  background: var(--c);
+}
+.geoRow.off .geoDot {
+  background: transparent;
+}
+.geoRow.off .geoDef {
+  color: var(--muted);
+}
+.geoText {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+.geoDef {
+  width: 100%;
+  border: 1px solid transparent !important;
+  background: transparent;
+  padding: 5px 6px;
+  border-radius: 5px;
+  font:
+    500 0.95rem/1.3 DM,
+    sans-serif;
+  color: var(--ink);
+}
+.geoDef:focus {
+  border-color: var(--geo) !important;
+  background: var(--paper);
+  outline: none;
+}
+.geoVal {
+  padding: 0 7px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.geoVal:empty {
+  display: none;
+}
+.geoDel {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  flex: none;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.55;
+  border: 0;
+}
+.geoRow:hover .geoDel,
+.geoDel:focus-visible {
+  opacity: 1;
+}
+.geoEmpty {
+  padding: 14px;
+  font-size: 0.88rem;
+}
+.geoInput {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+.geoInput input {
+  width: 100%;
+  font-size: 0.95rem;
+  border: 1.5px solid var(--geo) !important;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.geoInput small {
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+#geoErr {
+  color: var(--hot);
+}
+#geoErr:empty {
+  display: none;
+}
+.geoView {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.geoView canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+#geoHint {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--muted);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+dialog:has(#texGraph:not([hidden])) {
+  width: min(660px, 94vw);
+  max-width: 94vw;
+}
+.geoMini {
+  display: grid;
+  gap: 6px;
+}
+.geoMini[hidden] {
+  display: none;
+}
+.geoMini canvas {
+  width: 100%;
+  aspect-ratio: 3/2;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--line);
+  display: block;
+  touch-action: none;
+}
+.geoMiniBar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.geoMiniBar .geoTool {
+  width: 36px;
+  height: 36px;
+}
+.geoMiniBar small {
+  margin: 0 auto;
+  font-size: 0.78rem;
+}
+@media (max-width: 760px) {
+  .geoMain {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(150px, 34%) 1fr;
+  }
+  .geoAlg {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .geoCapture {
+    padding: 0 10px;
+  }
+  .geoTool {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ——— Décembre 2026 : stylet, laser, cours en direct, contraste du thème clair ——— */
+/* Light theme: stronger lines, borders and ruled paper; the dark theme keeps its own values. */
+:root:not([data-theme='night']) {
+  --line: #d6d3cf;
+  --muted: #5e5b58;
+  --points: #bfbab4;
+  --grid: #c9d3de;
+  --chip: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+:root:not([data-theme='night'])
+  :is(
+    .subtle,
+    .weights button,
+    .tints button,
+    .seg,
+    .pageLink,
+    .card,
+    select,
+    input:not([type='checkbox'], [type='range']),
+    textarea
+  ) {
+  border-color: #c9c5c0;
+}
+:root:not([data-theme='night']) .float {
+  border-color: #d2cec9;
+  box-shadow:
+    0 3px 12px #3221101a,
+    0 1px 3px #31201214;
+}
+:root:not([data-theme='night']) #head {
+  border-bottom-color: #d6d3cf;
+}
+:root:not([data-theme='night']) #head > :is(.title, button.i, [data-a='lang'], .progBtn, .timer, .brand),
+:root:not([data-theme='night']) #head .seg {
+  box-shadow: inset 0 0 0 1px #00000014;
+}
+:root:not([data-theme='night']) .tools .i:not(.active):hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+/* Selected tool: neutral, no orange background. */
+.tools .i.active,
+.tools button.active {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+/* Round eraser: white inside, so the strokes under it stay readable. */
+#eraserCircle {
+  background: #ffffffb8;
+  border: 1.7px solid var(--ink);
+  box-shadow:
+    0 0 0 1px var(--paper),
+    0 1px 5px #0000002a;
+}
+/* Laser: a bright core with a soft halo; the trail is drawn on #flash. */
+#flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#laser {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #fff 0 28%, var(--beam, #fa423c) 46%);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--beam, #fa423c) 22%, transparent),
+    0 0 16px 3px color-mix(in srgb, var(--beam, #fa423c) 75%, transparent);
+  transform: translate(-50%, -50%);
+}
+/* Live lesson: grey dot and button when not live, green dot and red “End” button when live. */
+.timer:before {
+  background: #9a9692;
+  width: 8px;
+  height: 8px;
+}
+.timer.live:before {
+  background: #16a34a;
+  box-shadow: 0 0 0 0 #16a34a80;
+  animation: livePulse 2s ease-out infinite;
+}
+.timer:not(.live) {
+  color: var(--muted);
+  font-style: italic;
+}
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 #16a34a70;
+  }
+  70% {
+    box-shadow: 0 0 0 7px #16a34a00;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #16a34a00;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timer.live:before {
+    animation: none;
+  }
+}
+.end {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink);
+}
+.end:hover {
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.end.live {
+  background: #d93636;
+  color: #fff;
+}
+.end.live:hover {
+  background: #c02a2a;
+}
+/* Dialogs: the title and the close button stay visible while scrolling. */
+dialog > .spread:first-child {
+  position: sticky;
+  top: -23px;
+  z-index: 3;
+  background: var(--surface);
+  margin: -23px -23px 8px;
+  padding: 16px 23px 10px;
+  border-bottom: 1px solid transparent;
+}
+dialog > .spread:first-child h2 {
+  margin: 0;
+}
+/* Tablet buttons */
+.padBinds {
+  display: grid;
+  gap: 4px;
+}
+.bindRow {
+  display: grid;
+  grid-template-columns: 34px 118px 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 9px;
+  transition: background 0.25s;
+}
+.bindRow.stylus {
+  grid-template-columns: auto auto 1fr;
+}
+.bindRow.stylus small {
+  color: var(--muted);
+}
+.bindRow select {
+  min-width: 0;
+  width: 100%;
+}
+.bindKey {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+.bindKey kbd {
+  font:
+    600 0.82rem DM,
+    sans-serif;
+  min-width: 30px;
+  text-align: center;
+}
+.bindKey small {
+  font-size: 0.74rem;
+}
+.bindRow.chosen {
+  background: var(--pale);
+}
+.bindRow.chosen .bindKey {
+  border-color: var(--action);
+}
+.bindRow.flash {
+  background: color-mix(in srgb, #16a34a 22%, transparent);
+}
+/* Exercises of the Programme window */
+.progSearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  max-width: 430px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.progSearch:focus-within {
+  border-color: var(--action);
+}
+.progSearch input {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent;
+  padding: 9px 0;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.progTop h2 {
+  margin-right: 0;
+}
+.exoList {
+  margin: 0 0 22px;
+  display: grid;
+  gap: 8px;
+}
+.exoList h4 {
+  margin: 0;
+}
+.exoSheet {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  background: var(--surface);
+}
+.exoSheet > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exoSheet > summary small {
+  margin-left: auto;
+}
+.exoSheet[open] {
+  padding-bottom: 10px;
+}
+.exo {
+  border: 1px solid var(--line);
+  border-left: 4px solid #1565c0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  background: var(--paper);
+  display: grid;
+  gap: 7px;
+}
+.exoHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.exoHead b {
+  color: #1565c0;
+}
+.exoHead small {
+  margin-left: auto;
+  font-size: 0.76rem;
+}
+[data-theme='night'] .exo {
+  border-left-color: #64a7ff;
+}
+[data-theme='night'] .exoHead b {
+  color: #8cbcff;
+}
+.exoLv {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.exoText,
+.exoSol > div {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-x: auto;
+}
+.exoSol {
+  border-top: 1px dashed var(--line);
+  padding-top: 7px;
+}
+.exoSol > b {
+  color: #c62828;
+  font-size: 0.85rem;
+}
+.exoActs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.exoActs button {
+  min-height: 34px;
+  font-size: 0.84rem;
+  padding: 0 11px;
+}
+.exoCount {
+  margin: 6px 0 4px;
+  font-size: 0.88rem;
+}
+.exoCount a {
+  color: var(--green);
+  cursor: pointer;
+}
+.exoGroup {
+  scroll-margin-top: 8px;
+  margin-top: 14px;
+}
+.exoGroup h4 {
+  margin: 0 0 2px;
+  font-size: 1.02rem;
+  position: sticky;
+  top: -1px;
+  background: var(--surface);
+  padding: 6px 0;
+  z-index: 1;
+}
+.exoEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 40px 10px;
+  color: var(--muted);
+  text-align: center;
+}
+/* Grapher: sliders, colours, help */
+.geoInput {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+.geoHelp summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.geoHelp small {
+  display: block;
+  margin-top: 4px;
+}
+.geoSlide {
+  display: grid;
+  grid-template-columns: auto 44px 1fr 44px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+}
+.geoLim {
+  width: 100%;
+  padding: 3px 4px !important;
+  font-size: 0.76rem;
+  text-align: center;
+  border-radius: 5px;
+}
+.geoRange {
+  width: 100%;
+  accent-color: var(--geo);
+}
+.geoPlay svg {
+  color: var(--geo);
+}
+.geoPal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+}
+.geoSw {
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.geoSw.chosen {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.geoEye {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 0.78rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-left: auto;
+}
+.geoSwatches {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+  padding: 0 6px;
+}
+#texInteg {
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 6px 9px;
+}
+/* Options of the formula window: the chosen one is outlined, each shows a small curve. */
+#alternatives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#alternatives button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.5px solid var(--line);
+}
+#alternatives button.chosen {
+  border-color: var(--action);
+  background: var(--pale);
+}
+.texSpark {
+  width: 112px;
+  height: 46px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--line);
+  flex: none;
+}
+/* Select tool: bar above the selection (inks, size, delete); split button while a merged graph is held. */
+#selBar {
+  display: flex;
+  align-items: center;
+  z-index: 4;
+}
+#selBar .dot {
+  width: 30px;
+}
+#selBar .dot b {
+  width: 18px;
+  height: 18px;
+}
+#selBar .i span {
+  font-weight: 700;
+  line-height: 1;
+}
+#selBar .small {
+  font-size: 12px;
+}
+#selBar .big {
+  font-size: 19px;
+}
+#splitBtn {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  font-weight: 700;
+  color: var(--ink);
+  z-index: 4;
+}
+#splitBtn:hover {
+  background: color-mix(in srgb, var(--ink) 7%, var(--surface));
+}
+
+/* ——— Décembre 2026 (2) : lignes du thème clair, carte épinglée, outils d’un exercice, cours ——— */
+/* Light theme: ruled lines dark and thick enough to survive Zoom's compression. */
+:root:not([data-theme='night']) #room.lines {
+  background-image: linear-gradient(to bottom, #93a5b980 1.5px, transparent 1.5px);
+}
+:root:not([data-theme='night']) #room.grid {
+  background-image:
+    linear-gradient(to right, #aab8c780 1px, transparent 1px),
+    linear-gradient(to bottom, #aab8c780 1px, transparent 1px);
+}
+/* Pencil drawn by the page during a pen stroke (Windows hides the system cursor while the pen touches). */
+#penCursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+  background: no-repeat center/32px 32px;
+  will-change: transform;
+}
+/* Bar of a note held by a long press. */
+#noteBar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  z-index: 4;
+}
+#noteBar > button:not(.i) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-weight: 700;
+}
+#noteBar [data-a^='note:hint'] svg {
+  color: #c08a00;
+}
+/* Pinned notes: fixed on screen above the board. */
+#pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.pinNote {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 6px 22px #0000002e,
+    0 1px 4px #0000001f;
+}
+#room.laserOn .pinNote {
+  pointer-events: none;
+}
+[data-theme='night'] .pinNote {
+  background: #191919;
+}
+#room #flash,
+#room #laser {
+  z-index: 3;
+}
+.pinNote canvas {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  cursor: grab;
+  touch-action: none;
+}
+.pinBar {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 2px;
+  background: color-mix(in srgb, var(--surface, #fff) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 2px;
+}
+.pinBar .i {
+  width: 28px;
+  height: 28px;
+  min-height: 0;
+}
+.pinBtn svg {
+  filter: drop-shadow(0 1px 1px #0003);
+}
+.pinBar [data-a^='note:hint'] svg {
+  color: #c08a00;
+}
+.pinGrip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(
+    135deg,
+    transparent 52%,
+    color-mix(in srgb, var(--ink) 45%, transparent) 52% 60%,
+    transparent 60% 70%,
+    color-mix(in srgb, var(--ink) 45%, transparent) 70% 78%,
+    transparent 78%
+  );
+}
+/* Tools of an exercise in the Programme window, with links to the course. */
+.exoHint {
+  background: #fff4cc;
+  border-left: 3px solid #d29b00;
+  border-radius: 0 8px 8px 0;
+  padding: 7px 10px;
+  color: #6b4c00;
+}
+[data-theme='night'] .exoHint {
+  background: #3a300f;
+  color: #ffd15c;
+  border-left-color: #c99a1c;
+}
+.exoHint > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+.exoHint ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.courseLink {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  color: #9a6a00;
+  font: inherit;
+  font-weight: 400;
+  font-size: 0.82rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+[data-theme='night'] .courseLink {
+  color: #ffbf3d;
+}
+/* Course window opened from a tool. */
+dialog.courseModal {
+  width: min(860px, 94vw);
+  max-width: 94vw;
+  max-height: 88vh;
+}
+.courseNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 2px 0 6px;
+}
+.courseNav button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+.courseNav button.chosen {
+  border-color: #c8102e;
+  color: #c8102e;
+  font-weight: 700;
+}
+[data-theme='night'] .courseNav button.chosen {
+  border-color: #ff8a80;
+  color: #ff8a80;
+}
+.courseView {
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+.coursePart {
+  padding: 4px 12px 8px;
+  border-radius: 10px;
+  margin: 4px 0 10px;
+  scroll-margin-top: 12px;
+}
+.coursePart.target {
+  background: color-mix(in srgb, #ffd84d 16%, transparent);
+  box-shadow: inset 3px 0 #d29b00;
+}
+.coursePart h3 {
+  color: #c8102e;
+  margin: 6px 0;
+}
+[data-theme='night'] .coursePart h3 {
+  color: #ff8a80;
+}
+.courseView :is(.def, .prop, .thm, .formule) {
+  border-left: 3px solid #c8102e;
+  background: color-mix(in srgb, #c8102e 7%, transparent);
+  padding: 6px 12px;
+  margin: 8px 0;
+  border-radius: 0 8px 8px 0;
+}
+.courseView :is(.methode, .exemple, .remarque) {
+  border-left: 3px solid #9aa1ab;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  padding: 6px 12px;
+  margin: 8px 0;
+  border-radius: 0 8px 8px 0;
+}
+.courseView .retenir {
+  border: 1.5px solid #c8102e;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin: 10px 0;
+}
+.courseView :is(.def, .prop, .thm, .formule, .methode, .exemple, .remarque, .retenir) > p:first-child {
+  margin-top: 0;
+}
+.courseView :is(.def, .prop, .thm, .formule, .methode, .exemple, .remarque, .retenir) > :last-child {
+  margin-bottom: 0;
+}
+.courseView table {
+  border-collapse: collapse;
+  margin: 8px 0;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
+}
+.courseView :is(td, th) {
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  text-align: center;
+}
+.courseView figure {
+  margin: 8px 0;
+  text-align: center;
+}
+.courseView figure svg {
+  max-width: 100%;
+  height: auto;
+}
+[data-theme='night'] .courseView figure svg {
+  filter: invert(1) hue-rotate(180deg);
+}
+.courseView figcaption {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.courseView .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.courseView pre {
+  white-space: pre-wrap;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* ——— Décembre 2026 (3) : bandeau, texte au tableau, formes, outils épinglés ——— */
+/* Header: logo and lesson title on the left, everything else on the right; the clock has a fixed width so
+   nothing moves when it ticks. Start is green, End stays red. */
+.headGap {
+  flex: 1 1 0;
+  min-width: 4px;
+}
+#head > .title {
+  max-width: min(34vw, 420px);
+  overflow: hidden;
+}
+#head > .title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#head > .timer {
+  min-width: 8.4em;
+  justify-content: center;
+}
+.end:not(.live) {
+  background: #16a34a;
+  color: #fff;
+}
+.end:not(.live):hover {
+  background: #12843c;
+}
+
+/* Tools of an exercise: their own small card fixed on screen, beside the note */
+.tipNote {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 12px;
+  background: #fff7d6;
+  color: #5c4100;
+  border: 1.5px solid #d29b00;
+  box-shadow: 0 6px 22px #0000002e;
+  padding: 0 12px 12px;
+  font-size: 13.5px;
+  line-height: 1.3;
+}
+[data-theme='night'] .tipNote {
+  background: #2e2710;
+  color: #ffe08a;
+  border-color: #c99a1c;
+}
+#room.laserOn .tipNote {
+  pointer-events: none;
+}
+.tipHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 0 5px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tipHead svg {
+  color: #c08a00;
+  flex: none;
+}
+.tipHead b {
+  flex: 1;
+  font-size: 15px;
+}
+.tipHead .i {
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  color: inherit;
+}
+.tipNote ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.tipNote li {
+  margin: 4px 0;
+}
+.tipNote li b {
+  font-weight: 700;
+}
+.tipLink {
+  display: block;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8a6200;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+[data-theme='night'] .tipLink {
+  color: #ffbf3d;
+}
+.tipLink:before {
+  content: '→ ';
+}
+.tipNote sup,
+.tipNote sub {
+  font-size: 0.7em;
+}
+.tipLink {
+  white-space: normal;
+  min-height: 0;
+  height: auto;
+  width: auto;
+  line-height: 1.3;
+  font-size: 12.5px;
+  box-shadow: none;
+  border-radius: 0;
+}
+.tipLink:hover {
+  background: none;
+  color: #5c4100;
+}
+
+/* Text typed on the board: the box sits on the text, its bar follows below */
+#room #textEdit {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: 0;
+  box-sizing: content-box;
+  border-radius: 2px;
+  resize: none;
+  overflow: hidden;
+  white-space: pre;
+  outline: 1.5px dashed color-mix(in srgb, var(--ink) 38%, transparent);
+  outline-offset: 5px;
+  border-radius: 2px;
+  caret-color: var(--ink);
+  min-width: 12px;
+}
+#textBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  z-index: 5;
+}
+#textBar .i {
+  width: 32px;
+}
+#textBar .dot {
+  width: 28px;
+}
+#textBar .dot b {
+  width: 17px;
+  height: 17px;
+}
+#textBar .tB {
+  font-weight: 800;
+  font-size: 16px;
+}
+#textBar .tI {
+  font-style: italic;
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+#textBar .face span {
+  font-size: 15px;
+}
+#textBar .small {
+  font-size: 12px;
+  font-weight: 700;
+}
+#textBar .big {
+  font-size: 19px;
+  font-weight: 700;
+}
+#textBar .sym {
+  width: 26px;
+}
+#textBar .sym span {
+  font-size: 15px;
+}
+#room #textEdit:focus-visible {
+  outline: 1.5px dashed color-mix(in srgb, var(--ink) 38%, transparent);
+  outline-offset: 5px;
+}
+
+/* Grapher: orange like the app, larger tool symbols, options of a held object, models */
+.geoModelsBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+.geoModelsBtn:hover {
+  background: var(--hover);
+}
+.geoShell {
+  position: relative;
+}
+.geoModels {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 290px;
+  max-width: min(420px, 92vw);
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px #0000003a;
+}
+.geoModels b {
+  padding: 4px 8px 6px;
+  font-size: 0.9rem;
+}
+.geoModels button {
+  text-align: left;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.geoModels button:hover {
+  background: var(--hover);
+}
+.geoModels small {
+  padding: 6px 8px 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.geoMenu {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 26px #00000033;
+  font-size: 0.85rem;
+}
+.geoMHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.geoMRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.geoMRow small {
+  min-width: 64px;
+  color: var(--muted);
+}
+.geoMBtn {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.geoMBtn:hover {
+  background: var(--hover);
+}
+.geoMenu .geoSw {
+  width: 24px;
+  height: 24px;
+}
+.geoNote {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 4;
+  max-width: min(360px, 46%);
+  padding: 8px 12px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1.5px solid var(--geo);
+  box-shadow: 0 4px 16px #00000024;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+.geoNote > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.geoNote b {
+  color: var(--geo);
+}
+.geoNote p {
+  margin: 4px 0 0;
+}
+
+/* Selected buttons, everywhere: the neutral grey of the tool bar, never an orange or brown tint */
+.chosen:not(.geoSw),
+.float .active,
+.mobile.active,
+.weights .chosen,
+.tints .chosen,
+.progLevel.chosen,
+.bindRow.chosen,
+#alternatives button.chosen,
+#noteBar .chosen,
+.pinBar .chosen,
+#textBar .chosen,
+#selBar .chosen,
+.geoTool.chosen,
+.geoMBtn.chosen,
+.geoModelsBtn[aria-expanded='true'],
+.pageLink.chosen {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+.weights .chosen,
+.tints .chosen,
+#alternatives button.chosen,
+.geoTool.chosen,
+.geoMBtn.chosen,
+.geoModelsBtn[aria-expanded='true'],
+.pageLink.chosen {
+  border-color: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+/* Eraser menu: its picture, whole strokes or not, size slider */
+.rubHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 3px 2px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.rubHead svg {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+#fly .rubCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rubCheck input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  border: 2px solid var(--muted);
+  border-radius: 5px;
+  background: var(--surface);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.rubCheck input:checked {
+  background: var(--action);
+  border-color: var(--action);
+}
+.rubCheck input:checked::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+#rubSize {
+  width: 100%;
+  margin: 10px 0 2px;
+  accent-color: var(--ink);
+}
+
+/* Grapher: Algebra and Calculator tabs */
+.geoTabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+}
+.geoTabs button {
+  flex: 1;
+  height: 34px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.geoTabs button:hover {
+  background: var(--hover);
+}
+.geoTabs button.chosen {
+  color: var(--ink);
+}
+.geoPane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.geoPane[hidden] {
+  display: none;
+}
+.calcHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.calcHead b {
+  margin-right: auto;
+}
+.calcMode {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.calcLog {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 0;
+}
+.calcLog .muted {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+.calcRow {
+  display: grid;
+  gap: 1px;
+  padding: 6px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.calcRow:hover {
+  background: var(--hover);
+}
+.calcE {
+  font-size: 0.86rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+.calcV {
+  text-align: right;
+  font-size: 1.02rem;
+  word-break: break-all;
+}
+.calcIn {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+}
+.calcIn input {
+  width: 100%;
+  font-size: 1rem;
+  border: 1.5px solid var(--line) !important;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.calcIn input:focus {
+  border-color: var(--ink) !important;
+  outline: none;
+}
+#calcErr {
+  color: var(--hot);
+  font-size: 0.76rem;
+}
+#calcErr:empty {
+  display: none;
+}
+.calcKeys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 0 10px 10px;
+}
+.calcKeys button {
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.calcKeys button:hover {
+  background: var(--hover);
+}
+.calcKeys .eq {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  font-weight: 800;
+}
+.geoModels .geoLevel {
+  padding: 8px 8px 2px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.geoModels {
+  max-height: min(72vh, 620px);
+  overflow: auto;
+}
+
+/* ——— Décembre 2026 (5) : question dans le grapheur, export, carte épinglée annotée ——— */
+.geoAsk {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, 88%);
+  padding: 16px 18px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 40px #00000047;
+}
+.geoAsk p {
+  margin: 0 0 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.geoAsk div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.geoAsk button {
+  min-height: 36px;
+  padding: 0 14px;
+}
+/* Export window: light or dark paper, page lines; PNG preview */
+.exportLooks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.exportLook {
+  position: relative;
+  min-width: 0;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.exportLook input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.exportLook i {
+  width: 44px;
+  height: 30px;
+  border-radius: 6px;
+  display: grid;
+  place-content: center;
+  flex: none;
+  font-style: normal;
+  border: 1px solid var(--line);
+  background: #fff repeating-linear-gradient(to bottom, transparent 0 7px, #93a5b980 7px 8px);
+  color: #111;
+}
+.exportLook i.night {
+  background: #141414 repeating-linear-gradient(to bottom, transparent 0 7px, #3a3a3a 7px 8px);
+  color: #fff;
+}
+.exportLook i b {
+  font-size: 0.8rem;
+}
+.exportLook:has(input:checked) {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.exportLook:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.modal .rubCheck,
+#modal .rubCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pngPreview {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.pngActs {
+  display: flex;
+  gap: 8px;
+}
+.pngActs > * {
+  flex: 1;
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+  #print {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #print section {
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 9mm 12mm 10mm;
+    display: flex !important;
+    flex-direction: column;
+    gap: 4mm;
+    overflow: hidden;
+    background: #fff;
+    color: #4a4a4a;
+  }
+  #print.night section {
+    background: #141414;
+    color: #bdbdbd;
+  }
+  #print section .spread {
+    display: flex;
+    justify-content: space-between;
+    font:
+      600 10pt DM,
+      Arial,
+      sans-serif;
+  }
+  #print svg {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+    width: 100%;
+  }
+}
+/* Pinned exercise: with the writing tools the pen writes on the card; its bar, handle and grip still answer */
+#room.inkOn .pinNote {
+  pointer-events: none;
+}
+#room.inkOn .pinNote .pinBar,
+#room.inkOn .pinNote .pinGrip {
+  pointer-events: auto;
+}
+.pinMove {
+  display: grid;
+  place-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  cursor: grab;
+  touch-action: none;
+  color: var(--muted);
+}
+.pinMove:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+#eraserCircle {
+  z-index: 4;
+}
+
+/* Formula model missing: the import button sits under the explanation. */
+#modelState button {
+  display: flex;
+  margin-top: 8px;
+}

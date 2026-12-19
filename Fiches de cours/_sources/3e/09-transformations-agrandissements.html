@@ -1,0 +1,61 @@
+<h1>Transformations, homothéties et agrandissements</h1>
+<p class="intro">Une transformation déplace ou déforme une figure selon une règle précise. Savoir ce qui est conservé (longueurs, angles, aires) permet de raisonner vite, par exemple sur une maquette ou sur une réduction d’un solide.</p>
+
+<h2>1. Transformations connues</h2>
+<ul><li><b>Symétrie axiale</b> (par rapport à une droite), <b>symétrie centrale</b> (par rapport à un point), <b>translation</b> (déplacement dans une direction, un sens, une longueur donnés) et <b>rotation</b> (d’un angle donné autour d’un centre, dans un sens donné).</li></ul>
+<div class="prop"><p><b>Propriété.</b> Ces quatre transformations conservent les <b>longueurs</b>, les <b>angles</b>, les <b>aires</b> et le <b>parallélisme</b> : la figure image est superposable à la figure de départ (au retournement près).</p></div>
+<div class="remarque"><p><b>Remarque.</b> Rotation de centre $O$ et d’angle $90^\circ$ dans le sens inverse des aiguilles d’une montre : $M'$ est tel que $OM'=OM$ et $\widehat{MOM'}=90^\circ$. Dans le programme de 2028, la translation sera décrite avec les <b>vecteurs</b> (somme, relation de Chasles).</p></div>
+
+<h2>2. Homothétie</h2>
+<div class="def"><p><b>Définition.</b> L’<b>homothétie de centre $O$ et de rapport $k$</b> ($k\neq0$) transforme tout point $M$ en un point $M'$ aligné avec $O$ et $M$ tel que $OM'=|k|\times OM$ ; $M'$ est du même côté que $M$ par rapport à $O$ si $k&gt;0$, du côté opposé si $k&lt;0$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Une homothétie de rapport $k$ conserve les <b>angles</b> et le <b>parallélisme</b>. Les longueurs sont multipliées par $|k|$. Si $|k|&gt;1$ c’est un <b>agrandissement</b>, si $|k|&lt;1$ une <b>réduction</b> ; pour $k=-1$ on retrouve la symétrie centrale.</p></div>
+
+<h2>3. Agrandissements et réductions</h2>
+<div class="formule"><p>Pour un agrandissement ou une réduction de rapport $k$ ($k&gt;0$) :</p>
+$$\text{longueurs}\times k\qquad \text{aires}\times k^2\qquad \text{volumes}\times k^3$$</div>
+<div class="exemple"><p><b>Exemple.</b> Un triangle d’aire $5\ \text{cm}^2$ agrandi avec $k=3$ a pour aire $5\times3^2=45\ \text{cm}^2$. Un solide de volume $54\ \text{cm}^3$ réduit avec $k=\dfrac13$ a pour volume $54\times\dfrac1{27}=2\ \text{cm}^3$.</p></div>
+<div class="remarque"><p><b>Échelle.</b> Une carte à l’échelle $\dfrac1{50\,000}$ est une réduction de rapport $k=\dfrac1{50\,000}$ : $1$ cm sur la carte représente $50\,000$ cm $=500$ m.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Symétries, translation, rotation : longueurs, angles, aires conservés. Homothétie de rapport $k$ : longueurs $\times|k|$, angles conservés. Agrandissement/réduction de rapport $k$ : aires $\times k^2$, volumes $\times k^3$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Homothétie et rotation</h3>
+<ol><li>Une homothétie de centre $O$ et de rapport 3 envoie $A$ sur $A'$ avec $OA=2$ cm. Calculer $OA'$. Même question pour le rapport $-2$ : calculer $OA''$ et préciser où se trouve $A''$.</li>
+<li>Le triangle $ABC$ a pour aire $5\ \text{cm}^2$. Quelle est l’aire de son image par l’homothétie de rapport 3 ?</li>
+<li>Une rotation envoie $ABC$ sur $A'B'C'$ avec $AB=5$ cm et $\widehat{ABC}=40^\circ$. Donner $A'B'$ et $\widehat{A'B'C'}$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Plan d’appartement</h3>
+<p>Le salon d’un appartement est un rectangle de 6 m sur 4,5 m. Son plan est dessiné à l’échelle $\dfrac1{50}$.</p>
+<ol><li>Quelles sont les dimensions du salon sur le plan ?</li>
+<li>Calculer l’aire réelle puis l’aire sur le plan. Comparer avec $k^2$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Pyramide coupée</h3>
+<p>Une pyramide $SABCD$ de hauteur 12 cm a un volume de 300 cm³. On la coupe par un plan parallèle à la base, à 4 cm du sommet $S$.</p>
+<ol><li>Quelle est la nature de la petite pyramide obtenue par rapport à la grande ? Quel est le rapport $k$ ?</li>
+<li>Calculer le volume de la petite pyramide, puis celui du solide restant.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Homothétie de centre $O$ et de rapport $k$ : $OM'=|k|\times OM$, et $M'$ est du même côté de $O$ que $M$ si $k&gt;0$, du côté opposé si $k&lt;0$.</li>
+<li data-sec="1">Une rotation conserve les longueurs et les angles.</li>
+<li data-sec="3">Aires d’une figure agrandie ou réduite de rapport $k$ : aire $\times k^2$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<ol><li>$k=3$ : $OA'=3\times2=6$ cm, $A'$ sur la demi-droite $[OA)$. $k=-2$ : $OA''=2\times2=4$ cm, $A''$ de l’autre côté de $O$ par rapport à $A$ (alignés, $O$ entre $A$ et $A''$).</li>
+<li>Aire $\times k^2=5\times3^2=45\ \text{cm}^2$.</li>
+<li>La rotation conserve longueurs et angles : $A'B'=5$ cm et $\widehat{A'B'C'}=40^\circ$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Longueurs après agrandissement ou réduction de rapport $k$ : longueur $\times k$.</li>
+<li data-sec="3">Échelle : une réduction de rapport $k$ multiplie les longueurs par $k$ et les aires par $k^2$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<ol><li>$600\div50=12$ cm et $450\div50=9$ cm : le salon mesure <b>12 cm sur 9 cm</b> sur le plan.</li>
+<li>Aire réelle : $6\times4{,}5=27\ \text{m}^2=270\,000\ \text{cm}^2$. Aire sur le plan : $12\times9=108\ \text{cm}^2$. Vérification : $270\,000\times\left(\dfrac1{50}\right)^2=\dfrac{270\,000}{2\,500}=108$ ✓. L’aire est multipliée par $k^2$, et non par $k$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Volumes après agrandissement ou réduction de rapport $k$ : volume $\times k^3$.</li>
+<li data-sec="2">Rapport d’une réduction : c’est le quotient d’une longueur de l’image par la longueur correspondante de l’original.</li>
+<li>Le volume restant est la différence entre le grand volume et le petit volume.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<ol><li>La petite pyramide est une <b>réduction</b> de la grande. $k=\dfrac{4}{12}=\dfrac13$ (la hauteur passe de 12 à 4).</li>
+<li>Volume : $300\times\left(\dfrac13\right)^3=\dfrac{300}{27}=\dfrac{100}{9}\approx11{,}1\ \text{cm}^3$. Volume du solide restant (tronc) : $300-\dfrac{100}{9}=\dfrac{2\,600}{9}\approx288{,}9\ \text{cm}^3$.</li></ol></div>
+</section>

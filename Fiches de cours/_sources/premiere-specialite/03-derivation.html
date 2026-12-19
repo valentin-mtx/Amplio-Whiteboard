@@ -1,0 +1,72 @@
+<h1>Dérivation : nombre dérivé et fonctions dérivées</h1>
+<p class="intro">La dérivée mesure la vitesse de variation d’une fonction en un point : c’est la pente de la courbe à cet endroit. Elle permet d’approcher une fonction par une droite et, au chapitre suivant, d’étudier ses variations.</p>
+
+<h2>1. Nombre dérivé et tangente</h2>
+<div class="def"><p><b>Taux de variation.</b> Le taux de variation de $f$ entre $a$ et $a+h$ ($h\neq0$) est $\dfrac{f(a+h)-f(a)}{h}$ : c’est le coefficient directeur de la sécante passant par les points d’abscisses $a$ et $a+h$.</p></div>
+<div class="def"><p><b>Nombre dérivé.</b> Si, quand $h$ devient très proche de $0$, ce taux se rapproche d’un réel, ce réel est le <b>nombre dérivé</b> de $f$ en $a$, noté $f'(a)$. On dit que $f$ est <b>dérivable</b> en $a$.</p></div>
+<div class="def"><p><b>Tangente.</b> La <b>tangente</b> à la courbe de $f$ au point d’abscisse $a$ est la droite de coefficient directeur $f'(a)$ passant par $A(a\,;\,f(a))$ :
+$$y=f'(a)(x-a)+f(a).$$</p></div>
+<div class="exemple"><p><b>Exemple.</b> Pour $f(x)=x^2$ en $a=3$ : $\dfrac{(3+h)^2-9}{h}=\dfrac{6h+h^2}{h}=6+h$, qui se rapproche de $6$. Donc $f'(3)=6$ et la tangente est $y=6(x-3)+9=6x-9$.</p></div>
+
+<h2>2. Fonctions dérivées usuelles</h2>
+<p>Si $f$ est dérivable en tout point d’un intervalle $I$, la fonction $f'$ qui à $x$ associe $f'(x)$ est sa <b>fonction dérivée</b>.</p>
+<table><tr><th>$f(x)$</th><th>$f'(x)$</th><th>Domaine</th></tr>
+<tr><td>$k$ (constante)</td><td>$0$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$x$</td><td>$1$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$x^2$</td><td>$2x$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$x^n$ ($n$ entier $\geqslant1$)</td><td>$n\,x^{n-1}$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$\dfrac1x$</td><td>$-\dfrac{1}{x^2}$</td><td>$]-\infty\,;\,0[$ et $]0\,;\,+\infty[$</td></tr>
+<tr><td>$\sqrt{x}$</td><td>$\dfrac{1}{2\sqrt{x}}$</td><td>$]0\,;\,+\infty[$ (non dérivable en $0$)</td></tr></table>
+
+<h2>3. Opérations sur les dérivées</h2>
+<div class="formule"><p><b>Formulaire</b> ($u$ et $v$ dérivables, $k$ réel) :</p>
+$$(u+v)'=u'+v'\qquad(ku)'=ku'\qquad(uv)'=u'v+uv'\qquad\left(\frac1v\right)'=-\frac{v'}{v^2}\qquad\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\ (v\neq0)$$
+$$\text{et si }h(x)=g(ax+b)\text{ :}\quad h'(x)=a\,g'(ax+b).$$</div>
+<div class="exemple"><p><b>Exemples.</b> $f(x)=x^2\sqrt{x}$ : $f'(x)=2x\sqrt x+x^2\times\dfrac{1}{2\sqrt x}$. $g(x)=\dfrac{x+1}{x-2}$ : $g'(x)=\dfrac{1\times(x-2)-(x+1)\times1}{(x-2)^2}=\dfrac{-3}{(x-2)^2}$. $h(x)=(3x+1)^2$ : $h'(x)=3\times2(3x+1)=6(3x+1)$. $k(x)=\sqrt{5x-4}$ : $k'(x)=\dfrac{5}{2\sqrt{5x-4}}$.</p></div>
+
+<h2>4. Approximation affine</h2>
+<div class="prop"><p><b>Propriété.</b> Si $f$ est dérivable en $a$, pour $h$ proche de $0$ :
+$$f(a+h)\approx f(a)+f'(a)\,h.$$
+C’est l’approximation par la tangente, d’autant meilleure que $h$ est petit.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Avec $f(x)=\sqrt x$, $a=4$, $f(4)=2$, $f'(4)=\dfrac14$ : $\sqrt{4{,}08}\approx2+\dfrac14\times0{,}08=2{,}02$.</p></div>
+<figure><svg viewBox="0 0 220 130" width="220"><line x1="10" y1="115" x2="215" y2="115" stroke="#111"/><line x1="25" y1="125" x2="25" y2="5" stroke="#111"/><path d="M25 110 Q120 100 190 15" fill="none" stroke="#111" stroke-width="2"/><line x1="60" y1="115" x2="200" y2="30" stroke="#c8102e" stroke-width="1.5"/><circle cx="130" cy="72" r="3" fill="#c8102e"/><text x="134" y="68" font-size="11" fill="#c8102e">A</text><text x="150" y="105" font-size="11" fill="#c8102e">tangente</text></svg><figcaption>La tangente en $A$ de pente $f'(a)$ approche la courbe près du point $A$.</figcaption></figure>
+
+<div class="retenir"><p><b>À retenir.</b> Tangente : $y=f'(a)(x-a)+f(a)$. $(x^2)'=2x$, $\left(\dfrac1x\right)'=-\dfrac1{x^2}$, $(\sqrt x)'=\dfrac1{2\sqrt x}$. $(uv)'=u'v+uv'$. $[g(ax+b)]'=a\,g'(ax+b)$. $f(a+h)\approx f(a)+f'(a)h$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculer des dérivées</h3><p>Dériver : a) $f(x)=3x^2-5x+2$ ; b) $g(x)=\dfrac1x+\sqrt x$ ; c) $h(x)=(2x+1)^2$ ; d) $k(x)=\sqrt{3x-2}$ (sur $\left]\dfrac23\,;\,+\infty\right[$) ; e) $m(x)=\dfrac{2x+1}{x+3}$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Tangente</h3><p>Soit $f(x)=x^2-3x+1$. 1) Calculer $f'(x)$. 2) Déterminer l’équation de la tangente $T$ à la courbe au point d’abscisse $2$. 3) En quel point la tangente est-elle horizontale ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Approximation affine</h3><p>1) À l’aide de l’approximation affine de $f(x)=\sqrt x$ en $a=4$, estimer $\sqrt{4{,}08}$ et vérifier l’ordre de grandeur en élevant au carré. 2) Montrer que, pour $h$ proche de $0$, $\dfrac{1}{1+h}\approx1-h$, puis estimer $\dfrac{1}{1{,}02}$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Dérivées usuelles : $(x^n)'=n\,x^{n-1}$, $\left(\dfrac1x\right)'=-\dfrac{1}{x^2}$, $(\sqrt x)'=\dfrac{1}{2\sqrt x}$.</li>
+<li data-sec="3">Somme et produit par un réel : $(u+v)'=u'+v'$ et $(ku)'=ku'$.</li>
+<li data-sec="3">Produit et quotient : $(uv)'=u'v+uv'$ ; $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$.</li>
+<li data-sec="3">Fonction de la forme $g(ax+b)$ : $[g(ax+b)]'=a\,g'(ax+b)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>a) $f'(x)=6x-5$.</p>
+<p>b) $g'(x)=-\dfrac1{x^2}+\dfrac1{2\sqrt x}$ sur $]0\,;\,+\infty[$.</p>
+<p>c) $h(x)=g(2x+1)$ avec $g(x)=x^2$ : $h'(x)=2\times2(2x+1)=4(2x+1)=8x+4$. (Contrôle : $h(x)=4x^2+4x+1$.)</p>
+<p>d) $k(x)=\sqrt{3x-2}$ : $k'(x)=\dfrac{3}{2\sqrt{3x-2}}$.</p>
+<p>e) $m'(x)=\dfrac{2(x+3)-(2x+1)\times1}{(x+3)^2}=\dfrac{5}{(x+3)^2}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Tangente en $a$ : $y=f'(a)(x-a)+f(a)$.</li>
+<li data-sec="2">Dérivée de $x^2$ : $2x$ (tableau des dérivées usuelles).</li>
+<li data-sec="3">Dérivée d’une somme : $(u+v)'=u'+v'$.</li>
+<li data-sec="1">Tangente horizontale : coefficient directeur nul, donc $f'(x)=0$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) $f'(x)=2x-3$.</p>
+<p>2) $f(2)=4-6+1=-1$ et $f'(2)=1$. La tangente a pour équation $y=1\times(x-2)+(-1)$, soit $y=x-3$.</p>
+<p>3) La tangente est horizontale quand $f'(x)=0$, soit $x=\dfrac32$. Le point est $\left(\dfrac32\,;\,f\!\left(\dfrac32\right)\right)=\left(\dfrac32\,;\,-\dfrac54\right)$ : $f\left(\dfrac32\right)=\dfrac94-\dfrac92+1=-\dfrac54$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Approximation affine : $f(a+h)\approx f(a)+f'(a)\,h$ pour $h$ proche de $0$.</li>
+<li data-sec="2">Dérivées usuelles : $(\sqrt x)'=\dfrac{1}{2\sqrt x}$ et $\left(\dfrac1x\right)'=-\dfrac{1}{x^2}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) $f(4)=2$, $f'(4)=\dfrac{1}{2\sqrt4}=\dfrac14$. Avec $h=0{,}08$ : $\sqrt{4{,}08}\approx2+\dfrac14\times0{,}08=2{,}02$. Contrôle : $2{,}02^2=4{,}0804$, très proche de $4{,}08$.</p>
+<p>2) Pour $f(x)=\dfrac1x$ en $a=1$ : $f(1)=1$ et $f'(1)=-1$, donc $f(1+h)\approx1-h$. Avec $h=0{,}02$ : $\dfrac{1}{1{,}02}\approx0{,}98$ (valeur exacte $\approx0{,}9804$).</p></div>
+</section>

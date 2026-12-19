@@ -1,0 +1,66 @@
+<h1>Divisibilité, division euclidienne et congruences</h1>
+<p class="intro">L’arithmétique étudie les nombres entiers. Les congruences permettent de calculer « modulo $n$ », c’est-à-dire en ne gardant que les restes : c’est la clé pour trouver un dernier chiffre, un critère de divisibilité ou démontrer qu’une équation n’a pas de solution.</p>
+
+<h2>1. Divisibilité</h2>
+<div class="def"><p><b>Définition.</b> Soient $a$ et $b$ deux entiers relatifs, $a\neq0$. On dit que $a$ <b>divise</b> $b$ (noté $a\mid b$) s’il existe un entier $k$ tel que $b=ka$. On dit aussi que $b$ est un <b>multiple</b> de $a$ et que $a$ est un <b>diviseur</b> de $b$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour des entiers $a,b,c$ :</p>
+<ul><li>$a\mid a$ ; $\ 1\mid a$ ; $\ a\mid0$ ;</li><li>si $a\mid b$ et $b\mid c$ alors $a\mid c$ (transitivité) ;</li><li>si $a\mid b$ et $a\mid c$ alors $a\mid(ub+vc)$ pour tous entiers $u,v$ (combinaison linéaire) ;</li><li>si $a\mid b$ et $b\neq0$ alors $|a|\leqslant|b|$.</li></ul></div>
+
+<h2>2. Division euclidienne</h2>
+<div class="thm"><p><b>Théorème.</b> Soient $a\in\mathbb{Z}$ et $b\in\mathbb{N}^*$. Il existe un unique couple d’entiers $(q,r)$ tel que</p>
+$$a=bq+r\qquad\text{avec}\qquad0\leqslant r&lt;b.$$
+<p>$q$ est le <b>quotient</b> et $r$ le <b>reste</b>. On a $b\mid a\iff r=0$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $-47=6\times(-8)+1$ : le quotient est $-8$ et le reste est $1$ (le reste est toujours positif).</p></div>
+
+<h2>3. Congruences</h2>
+<div class="def"><p><b>Définition.</b> Soit $n\geqslant2$. Deux entiers $a$ et $b$ sont <b>congrus modulo $n$</b>, noté $a\equiv b\ [n]$, si $n$ divise $a-b$. De façon équivalente, $a$ et $b$ ont le même reste dans la division par $n$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Si $a\equiv b\ [n]$ et $c\equiv d\ [n]$ :</p>
+<ul><li>$a+c\equiv b+d\ [n]$ ; $\ a-c\equiv b-d\ [n]$ ;</li><li>$ac\equiv bd\ [n]$ ;</li><li>$a^k\equiv b^k\ [n]$ pour tout entier $k\geqslant0$.</li></ul>
+<p>La relation est réflexive, symétrique et transitive. On peut donc remplacer un nombre par un autre de même reste dans tout calcul de somme, produit ou puissance.</p></div>
+<div class="remarque"><p><b>Attention.</b> On ne « simplifie » pas toujours : $2\times3\equiv2\times0\ [6]$ mais $3\not\equiv0\ [6]$. On peut simplifier par $c$ seulement si $c$ est premier avec $n$ (voir fiche suivante).</p></div>
+
+<h2>4. Méthodes</h2>
+<div class="methode"><p><b>Reste d’une puissance.</b> Calculer les puissances successives modulo $n$ jusqu’à retomber sur $1$ (ou sur une valeur déjà vue) : la suite est alors <b>périodique</b>. On écrit l’exposant sous la forme $kp+r$ ($p$ la période).</p></div>
+<div class="exemple"><p><b>Exemple.</b> Dernier chiffre de $3^{2025}$ : modulo $10$, $3^1\equiv3$, $3^2\equiv9$, $3^3\equiv7$, $3^4\equiv1$. Comme $2025=4\times506+1$, $3^{2025}=(3^4)^{506}\times3\equiv3\ [10]$. Le dernier chiffre est $3$.</p></div>
+<div class="methode"><p><b>Disjonction des cas.</b> Pour démontrer une propriété « pour tout entier $n$ », on distingue les restes possibles de $n$ modulo $m$ et on dresse un tableau.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Un carré est congru à $0$ ou $1$ modulo $4$ : si $n\equiv0,1,2,3\ [4]$, alors $n^2\equiv0,1,0,1\ [4]$.</p></div>
+<div class="methode"><p><b>Équation $ax\equiv b\ [n]$.</b> Chercher un entier $u$ avec $au\equiv1\ [n]$ (inverse de $a$ modulo $n$, existe si $a$ et $n$ sont premiers entre eux), multiplier par $u$ : $x\equiv ub\ [n]$.</p></div>
+
+<h2>5. Critères de divisibilité</h2>
+<div class="prop"><p><b>Propriétés.</b> Comme $10\equiv1\ [9]$ et $[3]$, et $10\equiv0\ [2]$ et $[5]$ :</p>
+<ul><li>$n$ est divisible par $9$ (resp. $3$) si et seulement si la somme de ses chiffres l’est ;</li><li>divisible par $2$ (resp. $5$) si et seulement si son chiffre des unités l’est ;</li><li>divisible par $4$ si et seulement si le nombre formé par ses deux derniers chiffres l’est ;</li><li>divisible par $11$ si et seulement si la somme alternée de ses chiffres l’est ($10\equiv-1\ [11]$).</li></ul></div>
+
+<div class="retenir"><p><b>À retenir.</b> $a\mid b\iff b=ka$ ; $a=bq+r$, $0\leqslant r&lt;b$ ; $a\equiv b\ [n]\iff n\mid(a-b)\iff$ même reste ; congruences compatibles avec $+$, $-$, $\times$ et puissances ; pour un reste de puissance, chercher la période ; $x^2\equiv0$ ou $1\ [4]$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Restes et congruences</h3><p>1. Déterminer le quotient et le reste de la division euclidienne de $-47$ par $6$, puis de $2024$ par $7$.</p><p>2. Résoudre dans $\mathbb{Z}$ : $3x\equiv4\ [7]$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Puissances</h3><p>1. Déterminer le dernier chiffre de $7^{2026}$.</p><p>2. Montrer que, pour tout entier naturel $n$, $7$ divise $2^{3n}-1$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Une équation sans solution</h3><p>1. Déterminer les restes possibles de $x^2$ dans la division par $4$.</p><p>2. En déduire que l’équation $x^2+y^2=2023$ n’a aucune solution dans $\mathbb{Z}^2$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Division euclidienne : $a=bq+r$ avec $0\leqslant r&lt;b$ (le reste est toujours positif).</li>
+<li data-sec="3">Congruence : $a\equiv b\ [n]$ signifie $n\mid(a-b)$, donc $a$ et $b$ ont le même reste modulo $n$.</li>
+<li data-sec="4">Équation $ax\equiv b\ [n]$ : si $a$ et $n$ sont premiers entre eux, chercher un entier $u$ tel que $au\equiv1\ [n]$, puis multiplier par $u$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1. $-47=6\times(-8)+1$ avec $0\leqslant1&lt;6$ : quotient $-8$, reste $1$. Pour $2024$ : $7\times289=2023$, donc $2024=7\times289+1$ : quotient $289$, reste $1$.</p>
+<p>2. Modulo $7$ : $3\times5=15=14+1\equiv1$, donc $5$ est un inverse de $3$. On multiplie par $5$ : $x\equiv5\times4=20\equiv6\ [7]$. Réciproquement, $x\equiv6$ donne $3x\equiv18\equiv4\ [7]$. Les solutions sont $x=6+7k$, $k\in\mathbb{Z}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">Reste d’une puissance : calculer les puissances successives modulo $n$ jusqu’à la période, puis écrire l’exposant sous la forme $kp+r$.</li>
+<li data-sec="3">Compatibilité avec les puissances : si $a\equiv b\ [n]$, alors $a^k\equiv b^k\ [n]$.</li>
+<li data-sec="3">Pour $7\mid 2^{3n}-1$, raisonner modulo $7$ et remarquer que $2^{3n}=8^n$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1. Modulo $10$ : $7^1\equiv7$, $7^2\equiv9$, $7^3\equiv3$, $7^4\equiv1$. Période $4$. $2026=4\times506+2$, donc $7^{2026}\equiv(7^4)^{506}\times7^2\equiv9\ [10]$. Dernier chiffre : $9$.</p>
+<p>2. $2^{3n}=8^n$ et $8\equiv1\ [7]$, donc $8^n\equiv1^n=1\ [7]$, c’est-à-dire $7\mid8^n-1=2^{3n}-1$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Disjonction des cas : examiner tous les restes possibles de $x$ modulo $4$, puis en déduire ceux de $x^2$.</li>
+<li data-sec="3">Une somme se calcule sur les restes : $x^2+y^2$ modulo $4$ ne dépend que des restes de $x^2$ et de $y^2$.</li>
+<li data-sec="2">Reste de la division euclidienne d’un entier par $4$ : il suffit de calculer le reste de $2023$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. Modulo $4$ : si $x\equiv0,1,2,3$ alors $x^2\equiv0,1,4,9$, soit $0,1,0,1$. Un carré a pour reste $0$ ou $1$.</p>
+<p>2. La somme $x^2+y^2$ a donc pour reste $0+0$, $0+1$, $1+0$ ou $1+1$ : $0$, $1$ ou $2$ modulo $4$. Or $2023=4\times505+3\equiv3\ [4]$. Aucun couple d’entiers ne convient.</p></div>
+</section>

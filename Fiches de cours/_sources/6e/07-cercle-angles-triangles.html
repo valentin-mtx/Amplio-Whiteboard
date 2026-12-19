@@ -1,0 +1,56 @@
+<h1>Cercle, médiatrice, angles et triangles</h1>
+<p class="intro">Ces notions servent à construire des figures précises et à raisonner : tracer un cercle, trouver le milieu d’un segment, partager un angle en deux, calculer l’angle manquant d’un triangle.</p>
+
+<h2>1. Cercle et disque</h2>
+<div class="def"><p><b>Définition.</b> Le <b>cercle</b> de centre $O$ et de rayon $r$ est l’ensemble des points situés à la distance $r$ de $O$. Le <b>disque</b> est la surface à l’intérieur du cercle (le cercle compris).</p></div>
+<ul><li>Un <b>rayon</b> relie le centre à un point du cercle.</li><li>Une <b>corde</b> relie deux points du cercle.</li><li>Un <b>diamètre</b> est une corde qui passe par le centre ; il mesure $d=2\times r$.</li><li>Un <b>arc de cercle</b> est une portion de cercle.</li></ul>
+<figure><svg viewBox="0 0 160 130" width="160"><circle cx="80" cy="65" r="50" fill="none" stroke="#111" stroke-width="1.5"/><line x1="30" y1="65" x2="130" y2="65" stroke="#c8102e" stroke-width="2"/><line x1="80" y1="65" x2="115" y2="30" stroke="#111"/><circle cx="80" cy="65" r="2.5" fill="#111"/><text x="74" y="82" font-size="12">O</text><text x="42" y="58" font-size="11" fill="#c8102e">diamètre</text><text x="100" y="52" font-size="11">rayon</text></svg><figcaption>Un cercle, un rayon et un diamètre.</figcaption></figure>
+
+<h2>2. Médiatrice d’un segment</h2>
+<div class="def"><p><b>Définition.</b> La <b>médiatrice</b> d’un segment est la droite perpendiculaire à ce segment qui passe par son milieu.</p></div>
+<div class="prop"><p><b>Propriété.</b> Un point est sur la médiatrice de $[AB]$ si et seulement s’il est à la même distance de $A$ et de $B$ : $MA=MB$.</p></div>
+<div class="methode"><p><b>Construction au compas.</b> On prend un écartement supérieur à la moitié de $AB$ ; on trace deux arcs de même rayon centrés en $A$ puis en $B$ ; ils se coupent en deux points ; la droite qui passe par ces deux points est la médiatrice.</p></div>
+
+<h2>3. Cercle circonscrit à un triangle</h2>
+<div class="prop"><p><b>Propriété.</b> Les trois médiatrices d’un triangle se coupent en un même point $O$. Ce point est à la même distance des trois sommets : $OA=OB=OC$. Le cercle de centre $O$ qui passe par $A$, $B$ et $C$ est le <b>cercle circonscrit</b> au triangle.</p></div>
+
+<h2>4. Angles</h2>
+<p>Un <b>angle</b> est formé par deux demi-droites de même origine (le <b>sommet</b>). On le note $\widehat{ABC}$ (le sommet est au milieu) et on le mesure en <b>degrés</b> avec un rapporteur.</p>
+<table><tr><th>Angle</th><th>Mesure</th></tr><tr><td>aigu</td><td>entre $0^\circ$ et $90^\circ$</td></tr><tr><td>droit</td><td>$90^\circ$</td></tr><tr><td>obtus</td><td>entre $90^\circ$ et $180^\circ$</td></tr><tr><td>plat</td><td>$180^\circ$</td></tr></table>
+<div class="def"><p><b>Bissectrice.</b> La <b>bissectrice</b> d’un angle est la demi-droite qui part du sommet et partage l’angle en deux angles de même mesure. Si $\widehat{xOy}=84^\circ$, sa bissectrice forme deux angles de $42^\circ$.</p></div>
+
+<h2>5. Triangles</h2>
+<div class="thm"><p><b>Propriété.</b> La somme des angles d’un triangle est égale à $180^\circ$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Si $\widehat{A}=52^\circ$ et $\widehat{B}=67^\circ$, alors $\widehat{C}=180-52-67=61^\circ$.</p></div>
+<ul><li>Triangle <b>isocèle</b> : deux côtés égaux ; les deux angles à la base sont égaux.</li>
+<li>Triangle <b>équilatéral</b> : trois côtés égaux ; chaque angle mesure $60^\circ$.</li>
+<li>Triangle <b>rectangle</b> : un angle droit ; les deux autres angles sont aigus et leur somme vaut $90^\circ$.</li></ul>
+
+<div class="retenir"><p><b>À retenir.</b> $d=2r$ ; la médiatrice d’un segment est perpendiculaire en son milieu et ses points sont équidistants des extrémités ; les médiatrices d’un triangle se coupent au centre du cercle circonscrit ; la bissectrice partage un angle en deux angles égaux ; la somme des angles d’un triangle vaut $180^\circ$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Angles d’un triangle</h3><p>1) Dans $ABC$, $\widehat{A}=52^\circ$ et $\widehat{B}=67^\circ$. Calculer $\widehat{C}$.<br>2) Un triangle rectangle a un angle de $35^\circ$. Calculer le troisième angle.<br>3) Un triangle est équilatéral. Quelle est la mesure de chaque angle ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Cercle, médiatrice, bissectrice</h3><p>1) Un cercle a un rayon de $4{,}5$ cm. Quel est son diamètre ?<br>2) $M$ est sur la médiatrice de $[AB]$ et $AM=5{,}2$ cm. Que vaut $BM$ ? Justifier.<br>3) L’angle $\widehat{xOy}$ mesure $84^\circ$ et $[Oz)$ est sa bissectrice. Calculer $\widehat{xOz}$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Triangle isocèle et cercle circonscrit</h3><p>1) $ABC$ est isocèle en $A$ avec $\widehat{A}=100^\circ$. Calculer $\widehat{B}$ et $\widehat{C}$.<br>2) On a construit un triangle $ABC$. Expliquer comment construire son cercle circonscrit, puis dire pourquoi ce cercle passe par les trois sommets.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="5">La somme des angles d’un triangle vaut $180^\circ$ : le troisième angle s’obtient par soustraction.</li>
+<li data-sec="5">Triangle rectangle : ses deux angles aigus ont pour somme $90^\circ$.</li>
+<li data-sec="5">Triangle équilatéral : trois côtés égaux, donc trois angles égaux.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1) $\widehat{C}=180-(52+67)=180-119=61^\circ$.<br>2) Le triangle a un angle droit : $180-90-35=55^\circ$. Les angles sont $90^\circ$, $35^\circ$ et $55^\circ$.<br>3) $180\div3=60^\circ$ pour chaque angle.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Diamètre : $d=2\times r$.</li>
+<li data-sec="2">Médiatrice de $[AB]$ : tout point de la médiatrice est à égale distance de $A$ et de $B$ ($MA=MB$).</li>
+<li data-sec="4">Bissectrice : elle partage un angle en deux angles de même mesure.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1) $d=2\times4{,}5=9$ cm.<br>2) $M$ appartient à la médiatrice de $[AB]$, donc $M$ est équidistant de $A$ et de $B$ : $BM=AM=5{,}2$ cm.<br>3) La bissectrice partage l’angle en deux angles égaux : $\widehat{xOz}=84\div2=42^\circ$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="5">Triangle isocèle : les deux angles à la base sont égaux ; la somme des angles vaut $180^\circ$.</li>
+<li data-sec="3">Cercle circonscrit : son centre est le point de concours des médiatrices ; il est à égale distance des trois sommets.</li>
+<li data-sec="2">Médiatrice : droite perpendiculaire au segment, passant par son milieu.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) Les angles à la base d’un triangle isocèle sont égaux : $\widehat{B}=\widehat{C}$. Leur somme est $180-100=80^\circ$, donc $\widehat{B}=\widehat{C}=40^\circ$.<br>2) On trace les médiatrices de $[AB]$ et de $[BC]$ ; elles se coupent en $O$. Le cercle circonscrit est le cercle de centre $O$ qui passe par $A$. Comme $O$ est sur la médiatrice de $[AB]$, $OA=OB$ ; comme il est sur celle de $[BC]$, $OB=OC$. Donc $OA=OB=OC$ : le cercle passe aussi par $B$ et $C$.</p></div>
+</section>

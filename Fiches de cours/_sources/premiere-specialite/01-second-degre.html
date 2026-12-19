@@ -1,0 +1,75 @@
+<h1>Second degré</h1>
+<p class="intro">Une fonction polynôme du second degré modélise une trajectoire, une aire, un bénéfice… Savoir la mettre sous forme canonique, trouver ses racines et son signe permet de résoudre équations, inéquations et problèmes d’optimisation.</p>
+
+<h2>1. Fonction polynôme du second degré</h2>
+<div class="def"><p><b>Définition.</b> Une fonction $f$ définie sur $\mathbb{R}$ est une <b>fonction polynôme du second degré</b> s’il existe trois réels $a$, $b$, $c$ avec $a\neq0$ tels que, pour tout réel $x$ : $f(x)=ax^2+bx+c$ (forme <b>développée</b>).</p></div>
+<p>Sa courbe représentative est une <b>parabole</b>. Elle est tournée vers le haut si $a&gt;0$ et vers le bas si $a&lt;0$. Elle admet un axe de symétrie vertical et un <b>sommet</b> situé sur cet axe.</p>
+
+<h2>2. Forme canonique</h2>
+<div class="thm"><p><b>Théorème.</b> Pour tout réel $x$ : $f(x)=a(x-\alpha)^2+\beta$ avec
+$$\alpha=-\frac{b}{2a}\qquad\text{et}\qquad \beta=f(\alpha).$$</p></div>
+<p><i>Idée de la preuve.</i> On factorise $a$ : $ax^2+bx+c=a\left(x^2+\dfrac{b}{a}x+\dfrac{c}{a}\right)=a\left[\left(x+\dfrac{b}{2a}\right)^2-\dfrac{b^2-4ac}{4a^2}\right]$.</p>
+<div class="prop"><p><b>Conséquences.</b> La parabole a pour sommet $S(\alpha\,;\,\beta)$ et pour axe de symétrie la droite d’équation $x=\alpha$.</p>
+<ul><li>Si $a&gt;0$ : $f$ est décroissante sur $]-\infty\,;\,\alpha]$, croissante sur $[\alpha\,;\,+\infty[$, et admet un <b>minimum</b> $\beta$ en $\alpha$.</li><li>Si $a&lt;0$ : $f$ est croissante puis décroissante, et admet un <b>maximum</b> $\beta$ en $\alpha$.</li></ul></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x^2-6x+5$ : $\alpha=\dfrac{6}{2}=3$, $\beta=f(3)=9-18+5=-4$, donc $f(x)=(x-3)^2-4$. Le sommet est $S(3\,;\,-4)$.</p></div>
+
+<h2>3. Discriminant et racines</h2>
+<div class="def"><p><b>Définition.</b> Le <b>discriminant</b> de $ax^2+bx+c$ est $\Delta=b^2-4ac$. On a $\beta=-\dfrac{\Delta}{4a}$ et $f(x)=a\left[\left(x-\alpha\right)^2-\dfrac{\Delta}{4a^2}\right]$.</p></div>
+<div class="thm"><p><b>Théorème.</b> L’équation $ax^2+bx+c=0$ (une <b>racine</b> de $f$ est une solution de cette équation) :</p>
+<table><tr><th>Signe de $\Delta$</th><th>Nombre de solutions réelles</th><th>Solutions</th></tr>
+<tr><td>$\Delta&gt;0$</td><td>deux</td><td>$x_1=\dfrac{-b-\sqrt{\Delta}}{2a}$ et $x_2=\dfrac{-b+\sqrt{\Delta}}{2a}$</td></tr>
+<tr><td>$\Delta=0$</td><td>une (racine double)</td><td>$x_0=-\dfrac{b}{2a}$</td></tr>
+<tr><td>$\Delta&lt;0$</td><td>aucune</td><td>$\emptyset$</td></tr></table></div>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre $ax^2+bx+c=0$ : (1) calculer $\Delta$ ; (2) conclure selon son signe ; (3) vérifier une solution en la remplaçant. Si $c=0$ ou $b=0$, on peut aussi factoriser directement ($x(ax+b)=0$, ou $x^2=-c/a$).</p></div>
+
+<h2>4. Factorisation et signe</h2>
+<div class="prop"><p><b>Propriété.</b> Si $\Delta&gt;0$ : $f(x)=a(x-x_1)(x-x_2)$. Si $\Delta=0$ : $f(x)=a(x-x_0)^2$. Si $\Delta&lt;0$ : $f$ ne se factorise pas dans $\mathbb{R}$.</p></div>
+<div class="prop"><p><b>Signe de $f(x)=ax^2+bx+c$.</b></p>
+<table><tr><th></th><th>$\Delta&gt;0$ ($x_1&lt;x_2$)</th><th>$\Delta=0$</th><th>$\Delta&lt;0$</th></tr>
+<tr><td>$a&gt;0$</td><td>$+$ à l’extérieur des racines, $-$ entre elles</td><td>$\geqslant0$, nul en $x_0$</td><td>toujours $&gt;0$</td></tr>
+<tr><td>$a&lt;0$</td><td>$-$ à l’extérieur des racines, $+$ entre elles</td><td>$\leqslant0$, nul en $x_0$</td><td>toujours $&lt;0$</td></tr></table>
+<p>Règle : <i>« $f$ est du signe de $a$ à l’extérieur des racines, du signe de $-a$ entre les racines »</i>.</p></div>
+<figure><svg viewBox="0 0 240 130" width="240"><line x1="10" y1="90" x2="230" y2="90" stroke="#111"/><line x1="120" y1="125" x2="120" y2="5" stroke="#111"/><path d="M40 15 Q120 165 200 15" fill="none" stroke="#c8102e" stroke-width="2"/><circle cx="62" cy="90" r="3" fill="#111"/><circle cx="178" cy="90" r="3" fill="#111"/><text x="52" y="105" font-size="11">x1</text><text x="172" y="105" font-size="11">x2</text><text x="126" y="112" font-size="11">sommet</text></svg><figcaption>Parabole avec $a&gt;0$ et $\Delta&gt;0$ : positive à l’extérieur de $[x_1\,;\,x_2]$.</figcaption></figure>
+<div class="methode"><p><b>Méthode (inéquation).</b> Calculer les racines, repérer le signe de $a$, puis lire l’ensemble solution d’après le tableau de signe (ou la parabole). Attention aux crochets : $\leqslant$ ou $\geqslant$ incluent les racines.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $x^2-3x-4&gt;0$ : $\Delta=9+16=25$, racines $-1$ et $4$, $a=1&gt;0$ donc $S=]-\infty\,;\,-1[\,\cup\,]4\,;\,+\infty[$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $f(x)=ax^2+bx+c=a(x-\alpha)^2+\beta$ avec $\alpha=-\dfrac{b}{2a}$, $\beta=f(\alpha)$. $\Delta=b^2-4ac$ ; racines $\dfrac{-b\pm\sqrt{\Delta}}{2a}$ si $\Delta\geqslant0$. Signe de $a$ à l’extérieur des racines. Sommet $S(\alpha\,;\,\beta)$, axe $x=\alpha$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Résoudre des équations</h3><p>Résoudre dans $\mathbb{R}$ : a) $x^2-5x+6=0$ ; b) $x^2+2x+5=0$ ; c) $4x^2-12x+9=0$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Forme canonique et signe</h3><p>Soit $f(x)=2x^2-8x+5$. 1) Écrire $f(x)$ sous forme canonique et donner le sommet de la parabole. 2) Dresser le tableau de variations de $f$. 3) Étudier le signe de $f(x)$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Un enclos</h3><p>Un jardinier dispose de 20 m de grillage pour construire un enclos rectangulaire. Soit $x$ la largeur (en m). 1) Exprimer l’aire $A(x)$ en fonction de $x$. 2) Pour quelles valeurs de $x$ l’aire est-elle au moins égale à 21 m² ? 3) Quelle est l’aire maximale ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="3">Discriminant : $\Delta=b^2-4ac$. Son signe donne le nombre de solutions réelles.</li>
+<li data-sec="3">Racines : $\dfrac{-b\pm\sqrt{\Delta}}{2a}$ si $\Delta\geqslant0$ ; racine double $-\dfrac{b}{2a}$ si $\Delta=0$.</li>
+<li data-sec="4">Factorisation : $a(x-x_1)(x-x_2)$ si $\Delta>0$, $a(x-x_0)^2$ si $\Delta=0$.</li>
+<li>Une identité remarquable $(u-v)^2=u^2-2uv+v^2$ peut donner directement une racine double.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>a) $\Delta=(-5)^2-4\times1\times6=25-24=1&gt;0$ : deux solutions $x_1=\dfrac{5-1}{2}=2$ et $x_2=\dfrac{5+1}{2}=3$. $S=\{2\,;\,3\}$.</p>
+<p>b) $\Delta=2^2-4\times1\times5=4-20=-16&lt;0$ : pas de solution réelle. $S=\emptyset$.</p>
+<p>c) $\Delta=(-12)^2-4\times4\times9=144-144=0$ : une solution double $x_0=\dfrac{12}{8}=\dfrac32$. $S=\left\{\dfrac32\right\}$. (On pouvait aussi remarquer $4x^2-12x+9=(2x-3)^2$.)</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Forme canonique : $f(x)=a(x-\alpha)^2+\beta$ avec $\alpha=-\dfrac{b}{2a}$ et $\beta=f(\alpha)$.</li>
+<li data-sec="2">Sommet $S(\alpha\,;\,\beta)$ ; si $a>0$, $f$ décroît puis croît, avec un minimum $\beta$ en $\alpha$.</li>
+<li data-sec="3">Racines : $\dfrac{-b\pm\sqrt{\Delta}}{2a}$ lorsque $\Delta\geqslant0$.</li>
+<li data-sec="4">Signe : celui de $a$ à l’extérieur des racines, celui de $-a$ entre les racines.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) $\alpha=-\dfrac{-8}{2\times2}=2$ et $\beta=f(2)=8-16+5=-3$. Donc $f(x)=2(x-2)^2-3$ et le sommet est $S(2\,;\,-3)$. Vérification : $2(x^2-4x+4)-3=2x^2-8x+5$.</p>
+<p>2) Comme $a=2&gt;0$ : $f$ est décroissante sur $]-\infty\,;\,2]$, croissante sur $[2\,;\,+\infty[$, avec un minimum $-3$ en $x=2$.</p>
+<p>3) $\Delta=64-40=24&gt;0$, $\sqrt{24}=2\sqrt6$ : racines $x_1=\dfrac{8-2\sqrt6}{4}=2-\dfrac{\sqrt6}{2}$ et $x_2=2+\dfrac{\sqrt6}{2}$ (environ $0{,}78$ et $3{,}22$). Comme $a&gt;0$ : $f(x)&gt;0$ à l’extérieur des racines, $f(x)&lt;0$ entre elles, $f=0$ en $x_1$ et $x_2$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li>Aire d’un rectangle : longueur $\times$ largeur ; la longueur s’exprime avec le périmètre.</li>
+<li data-sec="1">Fonction polynôme du second degré $A(x)=ax^2+bx+c$ ; le signe de $a$ indique le sens de la parabole.</li>
+<li data-sec="4">Inéquation $A(x)\geqslant k$ : se ramener à $ax^2+bx+c\geqslant0$, puis étudier le signe.</li>
+<li data-sec="2">Maximum : si $a<0$, il vaut $\beta$ et il est atteint en $\alpha=-\dfrac{b}{2a}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) Le demi-périmètre vaut 10 m : si la largeur est $x$, la longueur est $10-x$ (avec $0&lt;x&lt;10$). Donc $A(x)=x(10-x)=-x^2+10x$.</p>
+<p>2) $A(x)\geqslant21\iff -x^2+10x-21\geqslant0$. $\Delta=100-84=16$, racines $\dfrac{-10-4}{-2}=7$ et $\dfrac{-10+4}{-2}=3$. Comme $a=-1&lt;0$, le trinôme est positif entre les racines : $x\in[3\,;\,7]$.</p>
+<p>3) $A$ est un trinôme de coefficient dominant négatif : son maximum est atteint en $\alpha=-\dfrac{10}{-2}=5$ et vaut $A(5)=25$. L’aire maximale est <b>25 m²</b> (un carré de 5 m de côté).</p></div>
+</section>

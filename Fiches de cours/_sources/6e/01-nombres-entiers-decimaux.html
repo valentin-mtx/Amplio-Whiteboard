@@ -1,0 +1,62 @@
+<h1>Nombres entiers et nombres décimaux</h1>
+<p class="intro">Pour lire un prix, une distance ou un record sportif, il faut bien comprendre comment un nombre s’écrit. Ici, on apprend à lire, comparer, ranger, encadrer et arrondir les grands entiers et les nombres décimaux.</p>
+
+<h2>1. Les grands nombres entiers</h2>
+<p>Un nombre entier s’écrit avec des chiffres (0, 1, 2… 9). La <b>position</b> d’un chiffre indique sa valeur : unités, dizaines, centaines, puis on regroupe par tranches de trois chiffres (milliers, millions, milliards).</p>
+<table><tr><th colspan="3">Milliards</th><th colspan="3">Millions</th><th colspan="3">Milliers</th><th colspan="3">Unités</th></tr>
+<tr><td>c</td><td>d</td><td>u</td><td>c</td><td>d</td><td>u</td><td>c</td><td>d</td><td>u</td><td>c</td><td>d</td><td>u</td></tr>
+<tr><td></td><td></td><td>3</td><td>4</td><td>0</td><td>7</td><td>0</td><td>5</td><td>2</td><td>0</td><td>1</td><td>8</td></tr></table>
+<div class="exemple"><p><b>Exemple.</b> Le nombre $3\,407\,052\,018$ se lit « trois milliards quatre cent sept millions cinquante-deux mille dix-huit ». On laisse une petite espace entre chaque tranche de trois chiffres.</p></div>
+<div class="def"><p><b>Définition.</b> Dans $3\,407\,052\,018$, le chiffre des centaines de mille est 0 et le chiffre des dizaines de millions est 0 aussi. Le <b>nombre de</b> milliers est $3\,407\,052$ : c’est tout ce qui est écrit avant les trois derniers chiffres.</p></div>
+<div class="remarque"><p><b>Attention.</b> « Chiffre des » et « nombre de » sont différents. Dans $5\,382$, le chiffre des dizaines est 8, mais le nombre de dizaines est 538.</p></div>
+
+<h2>2. Comparer et ranger des entiers</h2>
+<p>On compare d’abord le <b>nombre de chiffres</b> : le plus long est le plus grand. S’il y en a autant, on compare chiffre par chiffre en partant de la gauche, jusqu’à trouver une différence.</p>
+<div class="exemple"><p><b>Exemple.</b> $48\,215 &gt; 9\,870$ (5 chiffres contre 4). Et $48\,215 &lt; 48\,250$ car, à partir de la gauche, la première différence est 1 contre 5 aux dizaines.</p></div>
+<p>Les signes $&lt;$ (« inférieur à ») et $&gt;$ (« supérieur à ») pointent vers le plus petit. Ranger dans l’ordre <b>croissant</b>, c’est du plus petit au plus grand ; <b>décroissant</b>, du plus grand au plus petit.</p>
+
+<h2>3. Les nombres décimaux</h2>
+<div class="def"><p><b>Définition.</b> Un nombre <b>décimal</b> s’écrit avec une partie entière et une partie décimale séparées par une virgule. Après la virgule : dixièmes, centièmes, millièmes…</p></div>
+<div class="exemple"><p><b>Exemple.</b> $62{,}458$ : partie entière 62, puis 4 dixièmes, 5 centièmes, 8 millièmes. On peut aussi écrire $62{,}458=62+\dfrac{4}{10}+\dfrac{5}{100}+\dfrac{8}{1000}$.</p></div>
+<p>On peut ajouter des zéros à la fin de la partie décimale sans changer le nombre : $3{,}5=3{,}50=3{,}500$. Les fractions décimales $\dfrac{3}{10}$, $\dfrac{27}{100}$… s’écrivent donc $0{,}3$ ; $0{,}27$.</p>
+<div class="remarque"><p><b>Piège classique.</b> $2{,}15$ n’est <b>pas</b> plus grand que $2{,}7$ : $2{,}7=2{,}70$ et $70$ centièmes, c’est plus que $15$ centièmes.</p></div>
+
+<h2>4. Comparer, ranger, encadrer</h2>
+<div class="methode"><p><b>Méthode.</b> Pour comparer deux décimaux : comparer les parties entières ; si elles sont égales, comparer les dixièmes, puis les centièmes… (on peut compléter par des zéros pour avoir autant de chiffres après la virgule).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $4{,}09 &lt; 4{,}1$ car $4{,}09$ et $4{,}10$ : 9 centièmes contre 10 centièmes. Rangement croissant : $0{,}8 &lt; 1{,}05 &lt; 1{,}5 &lt; 12{,}01$.</p></div>
+<p><b>Encadrer</b> un nombre, c’est trouver deux nombres, l’un plus petit et l’autre plus grand, de la même précision. Par exemple, au dixième : $3{,}2 &lt; 3{,}27 &lt; 3{,}3$ ; à l’unité : $3 &lt; 3{,}27 &lt; 4$.</p>
+<p>Sur une droite graduée, un nombre est placé d’autant plus à droite qu’il est grand. Pour placer $3{,}27$, on découpe l’intervalle entre 3 et 4 en 10 parts (dixièmes), puis celui entre 3,2 et 3,3 en 10 parts (centièmes).</p>
+<figure><svg viewBox="0 0 300 60" width="300"><line x1="10" y1="30" x2="290" y2="30" stroke="#111" stroke-width="1.5"/><line x1="20" y1="22" x2="20" y2="38" stroke="#111"/><line x1="280" y1="22" x2="280" y2="38" stroke="#111"/><line x1="150" y1="25" x2="150" y2="35" stroke="#111"/><text x="14" y="52" font-size="12">3</text><text x="274" y="52" font-size="12">4</text><text x="138" y="52" font-size="12">3,5</text><circle cx="88" cy="30" r="4" fill="#c8102e"/><text x="74" y="18" font-size="12" fill="#c8102e">3,27</text></svg><figcaption>Placer 3,27 entre 3 et 4 : un peu avant le tiers du segment.</figcaption></figure>
+
+<h2>5. Arrondir</h2>
+<div class="methode"><p><b>Méthode.</b> Pour arrondir à une position donnée (unité, dixième, centième…) : on regarde le chiffre juste après. S’il vaut 0, 1, 2, 3 ou 4, on garde le chiffre de la position ; s’il vaut 5, 6, 7, 8 ou 9, on l’augmente de 1. On supprime ensuite les chiffres suivants.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $7{,}846$ : à l’unité $\approx 8$ ; au dixième $\approx 7{,}8$ ; au centième $\approx 7{,}85$. Pour l’entier $4\,368$ : à la dizaine $\approx 4\,370$ ; à la centaine $\approx 4\,400$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> La position d’un chiffre donne sa valeur ; on compare du plus grand rang au plus petit ; $3{,}5=3{,}50$ ; pour arrondir, on regarde le chiffre suivant (0 à 4 : on garde, 5 à 9 : on ajoute 1) ; un encadrement donne un nombre plus petit et un nombre plus grand de même précision.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Lire et comparer</h3><p>1) Écrire en chiffres : « quarante-deux millions sept cent mille trois ».<br>2) Dans $5\,082\,469$, donner le chiffre des milliers et le nombre de centaines.<br>3) Comparer avec $&lt;$ ou $&gt;$ : $7{,}4\ \square\ 7{,}39$ et $0{,}6\ \square\ 0{,}60$ (utiliser $=$ si besoin).</p></div>
+<div class="exercice"><h3>Exercice 2 · Ranger et encadrer</h3><p>1) Ranger dans l’ordre croissant : $2{,}09$ ; $2{,}9$ ; $2{,}1$ ; $1{,}99$ ; $2{,}089$.<br>2) Encadrer $15{,}638$ à l’unité, au dixième puis au centième.</p></div>
+<div class="exercice"><h3>Exercice 3 · Arrondis et record</h3><p>Lors d’un 100 m, trois élèves ont couru en $13{,}84$ s, $13{,}48$ s et $13{,}8$ s.<br>1) Qui a gagné ?<br>2) Arrondir chaque temps au dixième de seconde. Que remarque-t-on ?<br>3) Pourquoi le chronomètre doit-il donner le centième pour les départager ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Lecture d’un grand nombre : on lit par tranches de trois chiffres (milliers, millions, milliards).</li>
+<li data-sec="1">Chiffre d’un rang, et « nombre de » : ce qui reste écrit avant les derniers chiffres.</li>
+<li data-sec="4">Comparer deux décimaux : compléter par des zéros, puis comparer les dixièmes, puis les centièmes.</li>
+<li data-sec="3">Ajouter ou retirer des zéros à la fin de la partie décimale ne change pas le nombre : $3{,}5=3{,}50$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1) $42\,700\,003$.<br>2) $5\,082\,469$ : le chiffre des milliers est 2. Le nombre de centaines est $50\,824$ (on enlève les deux derniers chiffres 69).<br>3) $7{,}4=7{,}40$ et $7{,}39$ : $40$ centièmes $&gt;$ $39$ centièmes, donc $7{,}4 &gt; 7{,}39$. Enfin $0{,}6=0{,}60$ : les deux nombres sont égaux.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">Ranger : écrire tous les nombres avec le même nombre de décimales, puis comparer.</li>
+<li data-sec="4">Encadrer à une précision donnée : un nombre plus petit et un nombre plus grand, de même précision.</li>
+<li data-sec="2">Ordre croissant : du plus petit au plus grand ; décroissant : l’inverse.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1) On écrit avec trois décimales : $2{,}090$ ; $2{,}900$ ; $2{,}100$ ; $1{,}990$ ; $2{,}089$. Ordre croissant : $1{,}99 &lt; 2{,}089 &lt; 2{,}09 &lt; 2{,}1 &lt; 2{,}9$.<br>2) À l’unité : $15 &lt; 15{,}638 &lt; 16$. Au dixième : $15{,}6 &lt; 15{,}638 &lt; 15{,}7$. Au centième : $15{,}63 &lt; 15{,}638 &lt; 15{,}64$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="5">Arrondir : on regarde le chiffre suivant la position (0 à 4 : on garde ; 5 à 9 : on ajoute 1).</li>
+<li data-sec="4">Comparer des temps au centième : compléter par des zéros avant de comparer.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) On complète : $13{,}84$ ; $13{,}48$ ; $13{,}80$. Le plus petit temps est $13{,}48$ s : le deuxième élève a gagné.<br>2) Au dixième : $13{,}84\approx13{,}8$ ; $13{,}48\approx13{,}5$ ; $13{,}8$ reste $13{,}8$. Le premier et le troisième ont alors le même arrondi.<br>3) Avec le dixième seulement, on ne peut pas départager $13{,}84$ et $13{,}80$ : le centième est nécessaire. Le troisième (13,80 s) est donc plus rapide que le premier (13,84 s).</p></div>
+</section>

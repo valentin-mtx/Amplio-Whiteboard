@@ -1,0 +1,41 @@
+<h1>Programmation par blocs</h1>
+<p class="intro">Un programme est une suite d’instructions exécutées dans l’ordre. En 5e, on lit, prévoit et modifie des programmes par blocs (type Scratch) et on découvre la boucle « répéter ».</p>
+
+<h2>1. Instructions, variables, entrées et sorties</h2>
+<ul><li>Une <b>instruction</b> est une action : avancer, tourner, dire, calculer…</li><li>Une <b>variable</b> est une « boîte » qui porte un nom et contient une valeur ; l’instruction « mettre $x$ à $5$ » change son contenu.</li><li>Une <b>entrée</b> est ce qu’on donne au programme (« demander… »), une <b>sortie</b> ce qu’il affiche ou renvoie.</li></ul>
+<div class="exemple"><p><b>Exemple.</b> Programme : demander un nombre $n$ ; mettre $r$ à $2\times n+3$ ; dire $r$. Pour $n=4$, la sortie est $11$.</p></div>
+
+<h2>2. Prévoir et modifier</h2>
+<div class="methode"><p><b>Méthode.</b> Pour prévoir la valeur d’une expression ou la sortie d’un programme, on exécute à la main chaque instruction en notant la valeur des variables dans un tableau à chaque étape.</p></div>
+
+<h2>3. Boucle « répéter $n$ fois »</h2>
+<div class="def"><p><b>Définition.</b> La boucle <b>répéter $n$ fois</b> exécute $n$ fois de suite les instructions qu’elle contient.</p></div>
+<div class="exemple"><p><b>Exemple.</b> « Répéter 4 fois : avancer de 50 ; tourner de $90^\circ$ » trace un carré de côté 50. « Répéter 3 fois : avancer de $x$ ; tourner de $120^\circ$ » trace un triangle équilatéral (angle de rotation $=180-60$).</p></div>
+<div class="remarque"><p><b>Angle de rotation.</b> Pour un polygone régulier à $n$ côtés, le robot tourne de $\dfrac{360^\circ}{n}$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Un programme s’exécute instruction après instruction ; une variable garde une valeur modifiable ; « répéter $n$ fois » évite de recopier ; polygone régulier : angle $\dfrac{360^\circ}{n}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Prévoir</h3><p>Programme : mettre $a$ à $6$ ; mettre $b$ à $a+4$ ; mettre $a$ à $b\times2$ ; dire $a-b$. Quelle est la sortie ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Boucle</h3><p>On part de $s=0$. Répéter $5$ fois : ajouter $3$ à $s$. Quelle est la valeur finale de $s$ ? Et si on ajoute $2\times$ le numéro du tour ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Dessiner</h3><p>Écrire un programme (en français) qui trace un hexagone régulier de côté $30$. Quel angle de rotation faut-il ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Prévoir un programme : exécuter chaque instruction dans l’ordre, en notant la valeur des variables dans un tableau.</li>
+<li data-sec="1">Mettre une variable à une valeur remplace son ancien contenu ; une instruction peut utiliser la valeur courante de la variable.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$a=6$ ; $b=6+4=10$ ; $a=10\times2=20$ ; sortie : $20-10=10$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Répéter $n$ fois : les instructions de la boucle sont exécutées $n$ fois de suite.</li>
+<li data-sec="1">Ajouter à une variable : elle prend la nouvelle valeur (par exemple $s$ devient $s+3$).</li>
+<li>Si la valeur ajoutée dépend du tour, utiliser une variable de compteur qui donne le numéro du tour.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$s=3\times5=15$. Avec $2\times$ numéro du tour : $2+4+6+8+10=30$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Polygone régulier à $n$ côtés : le robot tourne de $\dfrac{360^\circ}{n}$ à chaque sommet.</li>
+<li data-sec="3">Tracer une figure : répéter le même bloc (avancer, tourner) autant de fois qu’il y a de côtés.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>Répéter $6$ fois : avancer de $30$ ; tourner de $60^\circ$ (car $\dfrac{360}{6}=60$).</p></div>
+</section>

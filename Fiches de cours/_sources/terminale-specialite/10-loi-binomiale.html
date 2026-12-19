@@ -1,0 +1,56 @@
+<h1>Succession d’épreuves indépendantes et loi binomiale</h1>
+<p class="intro">Lorsqu’on répète une même expérience à deux issues (réussite/échec) de façon indépendante, le nombre de réussites suit la loi binomiale. Elle modélise les tirs, les pièces défectueuses, les sondages, les lancers de pièce…</p>
+
+<h2>1. Épreuves indépendantes</h2>
+<div class="def"><p><b>Épreuve de Bernoulli.</b> Une épreuve de Bernoulli de paramètre $p$ ($0\leqslant p\leqslant1$) est une expérience à deux issues : le <b>succès</b> $S$ de probabilité $p$ et l’<b>échec</b> $\overline S$ de probabilité $1-p$.</p></div>
+<div class="prop"><p><b>Indépendance.</b> Dans une succession d’épreuves indépendantes, la probabilité d’une issue (suite de résultats) est le <b>produit</b> des probabilités de chaque résultat. On le visualise sur un arbre pondéré : on multiplie les probabilités le long d’une branche et on ajoute celles des branches favorables.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Trois lancers indépendants d’un dé : probabilité d’obtenir « 6, non-6, 6 » : $\dfrac16\times\dfrac56\times\dfrac16=\dfrac5{216}$.</p></div>
+
+<h2>2. Schéma de Bernoulli et loi binomiale</h2>
+<div class="def"><p><b>Schéma de Bernoulli.</b> On répète $n$ fois, de façon <b>identique et indépendante</b>, une épreuve de Bernoulli de paramètre $p$. La variable aléatoire $X$ qui compte le nombre de succès suit la <b>loi binomiale</b> de paramètres $n$ et $p$, notée $\mathcal B(n\,;p)$.</p></div>
+<div class="thm"><p><b>Loi de $X$.</b> Pour tout entier $k$ tel que $0\leqslant k\leqslant n$ :</p>
+$$P(X=k)=\binom nk\,p^k\,(1-p)^{n-k}.$$
+<p>Justification : $\dbinom nk$ chemins de l’arbre comportent exactement $k$ succès ; chacun a pour probabilité $p^k(1-p)^{n-k}$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> On lance 5 fois une pièce équilibrée ; $X$ = nombre de « pile » suit $\mathcal B\left(5\,;\dfrac12\right)$. $P(X=2)=\dbinom52\left(\dfrac12\right)^5=\dfrac{10}{32}=0{,}3125$.</p></div>
+<div class="remarque"><p><b>Conditions de validité.</b> Il faut que les épreuves soient indépendantes et que $p$ soit le même à chaque fois (tirage <i>avec</i> remise, ou population très grande). Un tirage sans remise dans une petite urne ne donne pas une loi binomiale.</p></div>
+
+<h2>3. Calculs de probabilités</h2>
+<div class="methode"><p><b>Méthode.</b> Pour calculer $P(X\geqslant1)$ : $1-P(X=0)=1-(1-p)^n$. Pour $P(X\leqslant k)$ : somme des $P(X=i)$ pour $i$ de $0$ à $k$ (ou fonction « binomiale cumulée » de la calculatrice). Pour trouver $n$ tel que $P(X\geqslant1)\geqslant s$ : résoudre $(1-p)^n\leqslant1-s$ avec $\ln$ (attention : $\ln(1-p)&lt;0$ change le sens de l’inégalité).</p></div>
+<div class="exemple"><p><b>Exemple.</b> Avec $X\sim\mathcal B(10\,;0{,}3)$ : $P(X=3)=\dbinom{10}3\times0{,}3^3\times0{,}7^7\approx0{,}267$.</p></div>
+
+<h2>4. Espérance, variance, écart type</h2>
+<div class="thm"><p><b>Théorème.</b> Si $X\sim\mathcal B(n\,;p)$ :</p>
+$$E(X)=np\qquad V(X)=np(1-p)\qquad\sigma(X)=\sqrt{np(1-p)}.$$</div>
+<div class="def"><p><b>Rappels.</b> Pour une variable aléatoire prenant les valeurs $x_i$ avec les probabilités $p_i$ : $E(X)=\sum p_ix_i$, $V(X)=\sum p_i(x_i-E(X))^2=E(X^2)-E(X)^2$ et $\sigma(X)=\sqrt{V(X)}$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $X\sim\mathcal B(100\,;0{,}2)$ : $E(X)=20$, $V(X)=100\times0{,}2\times0{,}8=16$, $\sigma=4$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $X\sim\mathcal B(n\,;p)$ : $P(X=k)=\dbinom nkp^k(1-p)^{n-k}$ ; $E(X)=np$ ; $V(X)=np(1-p)$ ; $P(X\geqslant1)=1-(1-p)^n$. Vérifier : épreuves identiques, indépendantes, deux issues.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Application directe</h3><p>Soit $X$ une variable aléatoire suivant la loi binomiale $\mathcal B(10\,;0{,}3)$.</p><ol><li>Calculer $P(X=3)$ (arrondi à $10^{-3}$).</li><li>Donner $E(X)$ et $V(X)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Tir à l’arc</h3><p>Un archer atteint sa cible avec la probabilité $0{,}6$ à chaque tir, les tirs étant indépendants. Il tire 8 fois et on note $X$ le nombre de tirs réussis.</p><ol><li>Justifier que $X$ suit une loi binomiale dont on précisera les paramètres.</li><li>Calculer la probabilité de réussir les 8 tirs.</li><li>Calculer la probabilité de réussir au moins un tir.</li><li>Calculer $P(X\leqslant2)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Contrôle qualité</h3><p>Dans une usine, 5 % des pièces produites sont défectueuses. On prélève $n$ pièces au hasard, la production étant assez grande pour assimiler le prélèvement à $n$ tirages indépendants. Soit $X$ le nombre de pièces défectueuses.</p><ol><li>Pour $n=20$, donner la loi de $X$ puis calculer la probabilité qu’aucune pièce ne soit défectueuse, puis qu’il y en ait au moins une (arrondi à $10^{-3}$).</li><li>Quel est le plus petit entier $n$ tel que la probabilité d’avoir au moins une pièce défectueuse soit supérieure ou égale à $0{,}99$ ?</li><li>Pour $n=200$, calculer l’espérance et l’écart type de $X$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Loi binomiale : $P(X=k)=\dbinom nk\,p^k(1-p)^{n-k}$.</li>
+<li data-fiche="09-combinatoire-et-denombrement" data-sec="3">Coefficient $\dbinom nk$ : nombre de parties à $k$ éléments (fonction « combinaison » de la calculatrice).</li>
+<li data-sec="4">Espérance $np$ et variance $np(1-p)$ d’une loi binomiale.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $P(X=3)=\dbinom{10}3\times0{,}3^3\times0{,}7^7=120\times0{,}027\times0{,}0823543\approx0{,}267$.</p><p>2. $E(X)=10\times0{,}3=3$ et $V(X)=10\times0{,}3\times0{,}7=2{,}1$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Schéma de Bernoulli : épreuves identiques, indépendantes, à deux issues ; le nombre de succès suit $\mathcal B(n\,;p)$.</li>
+<li data-sec="3">Au moins un succès : $P(X\geqslant1)=1-P(X=0)$.</li>
+<li data-sec="3">$P(X\leqslant k)$ : somme des $P(X=i)$ pour $i$ allant de $0$ à $k$.</li>
+<li data-sec="1">Probabilité d’une suite de résultats indépendants : produit des probabilités le long d’une branche de l’arbre.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. Chaque tir est une épreuve de Bernoulli (réussite avec $p=0{,}6$) ; les 8 tirs sont identiques et indépendants. Donc $X\sim\mathcal B(8\,;0{,}6)$.</p><p>2. $P(X=8)=0{,}6^8\approx0{,}017$.</p><p>3. $P(X\geqslant1)=1-P(X=0)=1-0{,}4^8\approx1-0{,}0007=0{,}9993$.</p><p>4. $P(X\leqslant2)=P(0)+P(1)+P(2)$ avec $P(0)=0{,}4^8\approx0{,}00066$, $P(1)=8\times0{,}6\times0{,}4^7\approx0{,}00786$, $P(2)=28\times0{,}6^2\times0{,}4^6\approx0{,}04129$. Donc $P(X\leqslant2)\approx0{,}0498$, soit environ $5\,\%$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Identifier $n$ et $p$ dans l’énoncé (épreuves identiques et indépendantes).</li>
+<li data-sec="3">Inéquation $1-(1-p)^n\geqslant s$ : résoudre avec $\ln$, en surveillant le signe de $\ln(1-p)$.</li>
+<li data-fiche="05-logarithme-neperien" data-sec="4">Inéquation en $q^n$ : prendre le logarithme ; si $0&lt;q&lt;1$, $\ln q$ est négatif et le sens de l’inégalité change.</li>
+<li data-sec="4">Espérance $np$ et écart type $\sqrt{np(1-p)}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $X\sim\mathcal B(20\,;0{,}05)$. $P(X=0)=0{,}95^{20}\approx0{,}358$ ; $P(X\geqslant1)=1-0{,}358\approx0{,}642$.</p><p>2. $P(X\geqslant1)=1-0{,}95^n\geqslant0{,}99\iff0{,}95^n\leqslant0{,}01\iff n\ln0{,}95\leqslant\ln0{,}01\iff n\geqslant\dfrac{\ln0{,}01}{\ln0{,}95}\approx89{,}8$ (on divise par $\ln0{,}95&lt;0$, le sens change). Le plus petit entier est $n=90$. Vérification : $0{,}95^{90}\approx0{,}0099\leqslant0{,}01$ et $0{,}95^{89}\approx0{,}0104&gt;0{,}01$.</p><p>3. $E(X)=200\times0{,}05=10$ ; $V(X)=200\times0{,}05\times0{,}95=9{,}5$ ; $\sigma(X)=\sqrt{9{,}5}\approx3{,}08$.</p></div>
+</section>

@@ -1,0 +1,49 @@
+<h1>Pensée informatique : instructions et boucles</h1>
+<p class="intro">Programmer, c’est donner à un ordinateur une suite d’instructions précises. En 6e, on utilise des blocs (par exemple avec Scratch) pour déplacer un personnage, dessiner des figures et répéter des actions.</p>
+
+<h2>1. Instructions et séquences</h2>
+<div class="def"><p><b>Définition.</b> Une <b>instruction</b> est un ordre simple (« avancer de 50 pas », « tourner de 90 degrés »). Un <b>programme</b> est une <b>séquence</b> d’instructions exécutées l’une après l’autre, dans l’ordre.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Pour dessiner un carré de côté 50 : avancer de 50, tourner de $90^\circ$, avancer de 50, tourner de $90^\circ$, avancer de 50, tourner de $90^\circ$, avancer de 50, tourner de $90^\circ$.</p></div>
+<div class="remarque"><p><b>L’ordre compte.</b> « Avancer puis tourner » ne donne pas le même résultat que « tourner puis avancer ».</p></div>
+
+<h2>2. Entrées et sorties</h2>
+<p>Une <b>entrée</b> est une information donnée au programme (un nombre que l’utilisateur tape, un clic). Une <b>sortie</b> est un résultat produit (un nombre affiché, un dessin, un son). On peut stocker un nombre dans une <b>variable</b>.</p>
+<div class="exemple"><p><b>Exemple.</b> Programme : « demander un nombre », « multiplier par 3 », « ajouter 2 », « afficher le résultat ». Avec l’entrée $5$, la sortie est $5\times3+2=17$.</p></div>
+
+<h2>2 bis. Programmer par blocs</h2>
+<p>Dans un langage <b>par blocs</b> comme Scratch, chaque instruction est un bloc coloré. On les assemble comme des briques : les blocs de mouvement (avancer, tourner), les blocs de contrôle (répéter, attendre) et les blocs d’apparence ou de son. Si le programme ne fait pas ce qu’on attend, on cherche l’erreur en le relisant bloc par bloc : c’est le <b>débogage</b>.</p>
+
+<h2>3. Boucles de répétition</h2>
+<div class="def"><p><b>Définition.</b> Une <b>boucle</b> répète plusieurs fois les mêmes instructions : « répéter 4 fois [ avancer de 50 ; tourner de $90^\circ$ ] ». Elle remplace une suite d’instructions copiées.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour repérer une boucle, on cherche un groupe d’instructions qui se répète. Le programme est plus court et plus facile à modifier.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Triangle équilatéral de côté 60 : « répéter 3 fois [ avancer de 60 ; tourner de $120^\circ$ ] ». L’angle à tourner vaut $360\div3=120^\circ$.</p></div>
+<p>Pour qu’un personnage revienne à sa position de départ après un tour complet, la somme des rotations vaut $360^\circ$ : pour un polygone régulier à $n$ côtés, on tourne de $360\div n$ à chaque fois.</p>
+
+<div class="retenir"><p><b>À retenir.</b> Un programme est une séquence d’instructions ; l’ordre compte ; entrée = information donnée, sortie = résultat ; une boucle répète des instructions ; carré : 4 fois, rotation $90^\circ$ ; triangle équilatéral : 3 fois, rotation $120^\circ$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Lire un programme</h3><p>Un personnage commence à la position $(0\ ;\ 0)$, tourné vers la droite. Le programme est : avancer de 20 ; tourner de $90^\circ$ à gauche ; avancer de 20. Décrire le déplacement.</p></div>
+<div class="exercice"><h3>Exercice 2 · Entrée et sortie</h3><p>Programme : demander un nombre ; le multiplier par 3 ; ajouter 2 ; afficher le résultat. Quelle sortie pour l’entrée $4$ ? Pour l’entrée $0{,}5$ ? Quelle entrée donne la sortie $23$ ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Dessiner avec une boucle</h3><p>1) Écrire un programme avec une boucle qui trace un carré de côté 50.<br>2) Même question pour un hexagone régulier de côté 40 (6 côtés).<br>3) Combien d’instructions « avancer » sont exécutées dans chaque cas ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Un programme est une séquence d’instructions exécutées dans l’ordre ; l’ordre compte.</li>
+<li data-sec="1">Suivre le personnage pas à pas : position et direction après chaque instruction.</li>
+<li data-sec="1">Tourner change la direction ; avancer se fait dans la direction actuelle.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>Le personnage avance de 20 vers la droite, tourne de $90^\circ$ vers la gauche (il regarde alors vers le haut), puis avance de 20 vers le haut. Il arrive en $(20\ ;\ 20)$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Entrée : information donnée au programme ; sortie : résultat produit.</li>
+<li data-fiche="03-operations-division" data-sec="2">Calcul avec des décimaux : multiplier comme des entiers, puis placer la virgule.</li>
+<li data-fiche="05-pre-algebre" data-sec="3">Retrouver une entrée à partir d’une sortie : défaire les opérations dans l’ordre inverse.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>Entrée $4$ : $4\times3+2=14$. Entrée $0{,}5$ : $0{,}5\times3+2=1{,}5+2=3{,}5$. Pour la sortie $23$ : on défait les opérations en sens inverse, $23-2=21$ puis $21\div3=7$. Entrée : $7$. (Vérification : $7\times3+2=23$.)</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Boucle : répéter plusieurs fois le même groupe d’instructions.</li>
+<li data-sec="3">Polygone régulier à $n$ côtés : tourner de $360\div n$ à chaque sommet.</li>
+<li data-sec="1">Chaque côté d’une figure correspond à une instruction « avancer » suivie d’une rotation.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) Répéter 4 fois [ avancer de 50 ; tourner de $90^\circ$ ].<br>2) Répéter 6 fois [ avancer de 40 ; tourner de $60^\circ$ ], car $360\div6=60$.<br>3) 4 instructions « avancer » pour le carré et 6 pour l’hexagone.</p></div>
+</section>

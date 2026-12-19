@@ -1,0 +1,306 @@
+/* Fiches de cours Amplio : titres en rouge, texte en noir, exercices en bleu, corrigés en rouge. */
+@page {
+  size: A4;
+  margin: 15mm 16mm 17mm;
+}
+:root {
+  --rouge: #c8102e;
+  --bleu: #1849c6;
+  --encre: #111;
+  --gris: #5d6470;
+}
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  font:
+    10.4pt/1.52 DM,
+    'Segoe UI',
+    sans-serif;
+  color: var(--encre);
+}
+.niveau {
+  color: var(--rouge);
+  font-size: 8.4pt;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 1.5mm;
+}
+h1 {
+  color: var(--rouge);
+  font-size: 21pt;
+  line-height: 1.15;
+  margin: 0 0 3mm;
+  padding-bottom: 2.2mm;
+  border-bottom: 2.2px solid var(--rouge);
+}
+h2 {
+  color: var(--rouge);
+  font-size: 13.6pt;
+  margin: 6mm 0 2mm;
+  break-after: avoid;
+}
+h3 {
+  color: var(--rouge);
+  font-size: 11.2pt;
+  margin: 4mm 0 1.5mm;
+  break-after: avoid;
+}
+h4 {
+  color: var(--rouge);
+  font-size: 10.4pt;
+  margin: 3mm 0 1mm;
+  break-after: avoid;
+}
+p {
+  margin: 1.6mm 0;
+}
+ul,
+ol {
+  margin: 1.5mm 0;
+  padding-left: 6mm;
+}
+li {
+  margin: 0.8mm 0;
+}
+.intro {
+  font-size: 10.8pt;
+  color: var(--gris);
+  margin-bottom: 4mm;
+}
+.def,
+.prop,
+.thm,
+.formule {
+  border-left: 3px solid var(--rouge);
+  background: #fdf2f3;
+  padding: 2.2mm 4mm;
+  margin: 2.8mm 0;
+  break-inside: avoid;
+  border-radius: 0 2mm 2mm 0;
+}
+.methode,
+.exemple,
+.remarque {
+  border-left: 3px solid #b9bec7;
+  background: #f5f6f8;
+  padding: 2.2mm 4mm;
+  margin: 2.8mm 0;
+  break-inside: avoid;
+  border-radius: 0 2mm 2mm 0;
+}
+.retenir {
+  border: 1.6px solid var(--rouge);
+  border-radius: 3mm;
+  padding: 2.5mm 4.5mm;
+  margin: 4mm 0;
+  break-inside: avoid;
+}
+.retenir > :first-child,
+.def > :first-child,
+.prop > :first-child,
+.thm > :first-child,
+.formule > :first-child,
+.methode > :first-child,
+.exemple > :first-child,
+.remarque > :first-child {
+  margin-top: 0;
+}
+.retenir > :last-child,
+.def > :last-child,
+.prop > :last-child,
+.thm > :last-child,
+.formule > :last-child,
+.methode > :last-child,
+.exemple > :last-child,
+.remarque > :last-child {
+  margin-bottom: 0;
+}
+.exercices {
+  break-before: auto;
+}
+.exercices > h2 {
+  color: var(--bleu);
+}
+.exercice {
+  color: var(--bleu);
+  border: 1.3px solid var(--bleu);
+  border-radius: 3mm;
+  padding: 2.5mm 4.5mm;
+  margin: 3.5mm 0;
+  break-inside: avoid;
+}
+.exercice h3 {
+  color: var(--bleu);
+  margin-top: 1mm;
+}
+.corriges {
+  break-before: page;
+}
+/* Hints: the tools needed for the exercise, in dark yellow with a bulb, right before each corrigé. */
+.indice {
+  color: #7a5600;
+  background: #fff7d6;
+  border-left: 3px solid #d29b00;
+  border-radius: 0 2mm 2mm 0;
+  padding: 1.8mm 4.5mm;
+  margin: 3.5mm 0 1.5mm;
+  break-inside: avoid;
+}
+.indice h3 {
+  color: #7a5600;
+  font-size: 10.4pt;
+  margin: 0.6mm 0 1mm;
+  padding-left: 5.2mm;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b07d00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z' fill='%23ffd84d'/%3E%3C/svg%3E")
+    left center / 4mm no-repeat;
+}
+.indice ul {
+  margin: 0.5mm 0;
+}
+.indice li {
+  margin: 0.5mm 0;
+  font-weight: 700;
+}
+.indice .voir {
+  color: #a07000;
+  font-size: 8.4pt;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.indice a.voir:after {
+  content: ' ↗';
+}
+.corriges > h2 {
+  color: var(--rouge);
+}
+.corrige {
+  color: var(--rouge);
+  border-left: 3px solid var(--rouge);
+  padding: 0.5mm 4.5mm;
+  margin: 3.5mm 0;
+}
+.corrige h3 {
+  color: var(--rouge);
+  margin-top: 1mm;
+}
+table {
+  border-collapse: collapse;
+  margin: 2.5mm 0;
+  break-inside: avoid;
+}
+th,
+td {
+  border: 1px solid #c3c7ce;
+  padding: 1.2mm 2.6mm;
+  text-align: center;
+  vertical-align: middle;
+}
+th {
+  background: #f3f4f6;
+}
+.exercice th,
+.corrige th {
+  background: transparent;
+}
+figure {
+  margin: 3mm 0;
+  text-align: center;
+  break-inside: avoid;
+}
+figcaption {
+  font-size: 9pt;
+  color: var(--gris);
+}
+svg {
+  max-width: 100%;
+  height: auto;
+}
+.katex {
+  font-size: 1.07em;
+}
+.katex-display {
+  margin: 2mm 0;
+}
+.deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+}
+/* Vocabulaire */
+.vocab th {
+  text-align: left;
+}
+.vocab td {
+  text-align: left;
+}
+.vocab td:first-child {
+  font-weight: 700;
+}
+
+/* Code Python (algorithmique) */
+code {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.92em;
+  background: #f3f4f6;
+  border-radius: 3px;
+  padding: 0 0.25em;
+}
+pre {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 9.5pt;
+  line-height: 1.45;
+  background: #f6f7f9;
+  border: 1px solid #e1e4e8;
+  border-left: 3px solid #9aa3ad;
+  border-radius: 4px;
+  padding: 0.55em 0.8em;
+  margin: 0.5em 0;
+  white-space: pre-wrap;
+  break-inside: avoid;
+}
+pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Long vocabulary tables: break between rows, never inside a row */
+table.vocab {
+  break-inside: auto;
+  width: 100%;
+  font-size: 9.6pt;
+}
+.vocab tr {
+  break-inside: avoid;
+}
+.vocab td,
+.vocab th {
+  padding: 1.2mm 2mm;
+  vertical-align: top;
+}
+.vocab th {
+  background: #fdf2f3;
+  color: var(--rouge);
+}
+table.vocab {
+  font-size: 9pt;
+  line-height: 1.32;
+  table-layout: fixed;
+}
+.vocab td,
+.vocab th {
+  padding: 0.7mm 1.8mm;
+}
+.vocab td:nth-child(1),
+.vocab th:nth-child(1) {
+  width: 25%;
+}
+.vocab td:nth-child(2),
+.vocab th:nth-child(2) {
+  width: 27%;
+}

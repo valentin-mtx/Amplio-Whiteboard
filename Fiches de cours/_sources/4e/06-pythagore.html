@@ -1,0 +1,55 @@
+<h1>Théorème de Pythagore et sa réciproque</h1>
+<p class="intro">Dans un triangle rectangle, les longueurs des côtés sont liées par une relation très puissante : elle permet de calculer une longueur manquante, mais aussi de prouver qu’un triangle est rectangle.</p>
+
+<h2>1. Racine carrée</h2>
+<div class="def"><p><b>Définition.</b> Pour $a\geq0$, la <b>racine carrée</b> de $a$, notée $\sqrt a$, est le nombre positif dont le carré vaut $a$. Ainsi $\sqrt{a}\times\sqrt{a}=a$ et $\sqrt{a^2}=a$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\sqrt{49}=7$ ; $\sqrt{144}=12$ ; $\sqrt{2}\approx1{,}41$. Si $x^2=25$ avec $x$ positif, alors $x=5$.</p></div>
+<div class="remarque"><p><b>Carrés parfaits à connaître.</b> $1,\ 4,\ 9,\ 16,\ 25,\ 36,\ 49,\ 64,\ 81,\ 100,\ 121,\ 144,\ 169,\ 196,\ 225$. On ne peut pas calculer $\sqrt{a}$ pour $a$ négatif.</p></div>
+
+<h2>2. Le théorème</h2>
+<div class="def"><p><b>Vocabulaire.</b> Dans un triangle rectangle, l’<b>hypoténuse</b> est le côté opposé à l’angle droit : c’est le plus long côté.</p></div>
+<div class="thm"><p><b>Théorème de Pythagore.</b> Si un triangle $ABC$ est rectangle en $A$, alors $BC^2=AB^2+AC^2$.</p></div>
+<figure><svg viewBox="0 0 200 130" width="200"><polygon points="30,110 170,110 30,20" fill="none" stroke="#111" stroke-width="2"/><polyline points="30,98 42,98 42,110" fill="none" stroke="#111"/><text x="14" y="118" font-size="12">A</text><text x="174" y="118" font-size="12">B</text><text x="14" y="18" font-size="12">C</text><text x="105" y="72" font-size="12" fill="#c8102e">hypoténuse BC</text></svg><figcaption>Triangle rectangle en A.</figcaption></figure>
+<div class="methode"><p><b>Rédaction.</b> (1) « Le triangle $ABC$ est rectangle en $A$. » (2) « D’après le théorème de Pythagore, $BC^2=AB^2+AC^2$. » (3) Remplacer par les valeurs. (4) Conclure avec la racine carrée. Pour un côté de l’angle droit : $AB^2=BC^2-AC^2$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $AB=6$ et $AC=8$ : $BC^2=36+64=100$, donc $BC=\sqrt{100}=10$.</p></div>
+
+<h2>3. Réciproque et contraposée</h2>
+<div class="thm"><p><b>Réciproque.</b> Si, dans un triangle $ABC$, $BC^2=AB^2+AC^2$, alors le triangle est rectangle en $A$.</p></div>
+<div class="thm"><p><b>Contraposée.</b> Si, dans un triangle $ABC$, $BC^2\neq AB^2+AC^2$ (où $[BC]$ est le plus grand côté), alors le triangle n’est pas rectangle en $A$.</p></div>
+<div class="methode"><p><b>Méthode.</b> On identifie le plus grand côté, puis on calcule séparément son carré et la somme des carrés des deux autres côtés. Si les résultats sont égaux, le triangle est rectangle ; sinon il ne l’est pas.</p></div>
+<div class="remarque"><p><b>Programme 2027.</b> Le nouveau programme parle explicitement de réciproque et de contraposée, et ajoute que le centre du cercle circonscrit à un triangle rectangle est le milieu de l’hypoténuse.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Triangle rectangle en $A$ : $BC^2=AB^2+AC^2$ ($BC$ hypoténuse). Réciproque : si l’égalité est vraie, le triangle est rectangle. Triplets utiles : $3\text{-}4\text{-}5$, $5\text{-}12\text{-}13$, $8\text{-}15\text{-}17$, $7\text{-}24\text{-}25$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculer une longueur</h3><p>a) $ABC$ est rectangle en $A$ avec $AB=6$ cm et $AC=8$ cm : calculer $BC$. b) $ABC$ est rectangle en $B$ avec $AC=13$ cm et $AB=5$ cm : calculer $BC$. c) $DEF$ est rectangle en $D$ avec $DE=5$ cm et $DF=7$ cm : calculer $EF$ (valeur exacte puis arrondie au dixième).</p></div>
+<div class="exercice"><h3>Exercice 2 · Triangle rectangle ou non ?</h3><p>Les triangles suivants sont-ils rectangles ? a) $AB=7{,}5$ ; $BC=10$ ; $AC=12{,}5$ (en cm). b) un triangle de côtés $5$, $6$ et $9$ (en cm).</p></div>
+<div class="exercice"><h3>Exercice 3 · Terrain et échelle</h3><p>a) Un terrain rectangulaire mesure 24 m sur 7 m. Quelle est la longueur de sa diagonale ? Combien de mètres économise-t-on en traversant en diagonale plutôt qu’en longeant deux côtés ? b) Une échelle de 5 m est posée contre un mur vertical, son pied étant à 1,4 m du mur. À quelle hauteur touche-t-elle le mur ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Si $ABC$ est rectangle en $A$ : $BC^2=AB^2+AC^2$ ; $BC$ est l’hypoténuse, le plus grand côté.</li>
+<li data-sec="2">Côté de l’angle droit : $AB^2=BC^2-AC^2$.</li>
+<li data-sec="1">Racine carrée : $\sqrt a$ est le nombre positif dont le carré vaut $a$ ; on garde la valeur exacte, puis on arrondit si besoin.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>a) $ABC$ est rectangle en $A$ : d’après le théorème de Pythagore, $BC^2=AB^2+AC^2=36+64=100$, donc $BC=10$ cm.</p>
+<p>b) $ABC$ est rectangle en $B$, l’hypoténuse est $AC$ : $AC^2=AB^2+BC^2$, donc $BC^2=169-25=144$ et $BC=12$ cm.</p>
+<p>c) $EF^2=DE^2+DF^2=25+49=74$, donc $EF=\sqrt{74}\approx8{,}6$ cm.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Réciproque : si $BC^2=AB^2+AC^2$, alors $ABC$ est rectangle en $A$.</li>
+<li data-sec="3">Contraposée : si $BC^2\neq AB^2+AC^2$, alors $ABC$ n’est pas rectangle en $A$.</li>
+<li data-sec="3">Comparer le carré du plus grand côté à la somme des carrés des deux autres.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>a) Le plus grand côté est $[AC]$. $AC^2=12{,}5^2=156{,}25$ et $AB^2+BC^2=56{,}25+100=156{,}25$. Les deux résultats sont égaux : d’après la réciproque du théorème de Pythagore, le triangle est <b>rectangle en $B$</b>.</p>
+<p>b) Le plus grand côté mesure $9$ : $9^2=81$ et $5^2+6^2=25+36=61$. $81\neq61$ : d’après la contraposée, le triangle <b>n’est pas rectangle</b>.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Diagonale d’un rectangle : c’est l’hypoténuse du triangle rectangle formé par deux côtés adjacents.</li>
+<li data-sec="2">Côté de l’angle droit : $AB^2=BC^2-AC^2$ (l’hypoténuse est le plus grand côté).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>a) Le terrain est un rectangle : la diagonale est l’hypoténuse d’un triangle rectangle de côtés $24$ et $7$. $d^2=24^2+7^2=576+49=625$, donc $d=25$ m. En longeant deux côtés on parcourt $24+7=31$ m : on économise <b>6 m</b>.</p>
+<p>b) Mur et sol sont perpendiculaires : le triangle est rectangle, l’échelle est l’hypoténuse. $h^2=5^2-1{,}4^2=25-1{,}96=23{,}04$, donc $h=\sqrt{23{,}04}=4{,}8$ m.</p></div>
+</section>

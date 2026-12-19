@@ -1,0 +1,59 @@
+<h1>Suites numériques : arithmétiques et géométriques</h1>
+<p class="intro">Une suite décrit une évolution qui se déroule pas à pas : un loyer qui augmente chaque année, un capital qui rapporte des intérêts, une population qui croît. Les suites arithmétiques et géométriques sont les deux modèles de base.</p>
+
+<h2>1. Généralités</h2>
+<div class="def"><p><b>Définition.</b> Une suite $(u_n)$ associe à tout entier naturel $n$ un réel $u_n$. Elle peut être donnée par une <b>formule explicite</b> ($u_n=f(n)$) ou par une <b>relation de récurrence</b> ($u_0$ donné et $u_{n+1}=f(u_n)$).</p></div>
+<div class="def"><p><b>Sens de variation.</b> $(u_n)$ est <b>croissante</b> si $u_{n+1}\geqslant u_n$ pour tout $n$, <b>décroissante</b> si $u_{n+1}\leqslant u_n$, <b>constante</b> si $u_{n+1}=u_n$. En pratique, on étudie le signe de $u_{n+1}-u_n$ ; pour une suite à termes strictement positifs, on peut aussi comparer $\dfrac{u_{n+1}}{u_n}$ à $1$.</p></div>
+
+<h2>2. Suites arithmétiques</h2>
+<div class="def"><p><b>Définition.</b> $(u_n)$ est <b>arithmétique</b> de <b>raison</b> $r$ si, pour tout $n$ : $u_{n+1}=u_n+r$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> $u_n=u_0+nr$ et, plus généralement, $u_n=u_p+(n-p)r$. La suite est croissante si $r&gt;0$, décroissante si $r&lt;0$, constante si $r=0$. Ses points $(n\,;\,u_n)$ sont alignés.</p>
+<p>Somme : $1+2+\dots+n=\dfrac{n(n+1)}{2}$ et, pour une suite arithmétique, $u_0+u_1+\dots+u_n=(n+1)\times\dfrac{u_0+u_n}{2}$ (nombre de termes $\times$ moyenne du premier et du dernier).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $u_0=5$ et $r=3$ : $u_n=5+3n$, $u_{10}=35$.</p></div>
+
+<h2>3. Suites géométriques</h2>
+<div class="def"><p><b>Définition.</b> $(u_n)$ est <b>géométrique</b> de <b>raison</b> $q$ si, pour tout $n$ : $u_{n+1}=q\,u_n$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> $u_n=u_0\,q^n$ et $u_n=u_p\,q^{n-p}$. Pour $u_0&gt;0$ : croissante si $q&gt;1$, décroissante si $0&lt;q&lt;1$, constante si $q=1$ ; si $q&lt;0$, les termes changent de signe à chaque rang et la suite n’est pas monotone.</p>
+<p>Somme, pour $q\neq1$ : $1+q+q^2+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}$, donc $u_0+u_1+\dots+u_n=u_0\,\dfrac{1-q^{n+1}}{1-q}$.</p></div>
+<div class="remarque"><p><b>Lien avec les évolutions.</b> Augmenter de $t\,\%$ revient à multiplier par $1+\dfrac{t}{100}$ ; diminuer de $t\,\%$, par $1-\dfrac{t}{100}$. Des évolutions successives de même taux donnent une suite géométrique ; une augmentation fixe (en valeur) donne une suite arithmétique.</p></div>
+
+<h2>4. Comportement à long terme</h2>
+<p>On n’étudie pas encore la notion de limite en classe de première, mais on observe que :</p>
+<ul><li>si $r&gt;0$, une suite arithmétique finit par dépasser n’importe quel seuil, et si $r&lt;0$, elle passe sous n’importe quel seuil négatif ;</li><li>si $q&gt;1$ et $u_0&gt;0$, une suite géométrique dépasse aussi tout seuil, et plus vite ;</li><li>si $0&lt;q&lt;1$, les termes se rapprochent de $0$ ; si $q\leqslant-1$, la suite oscille sans limite.</li></ul>
+<div class="methode"><p><b>Méthode (seuil).</b> Pour trouver le plus petit rang $n$ tel que $u_n&gt;S$, on calcule les termes successifs avec un programme, une boucle <code>while u &lt;= S</code> qui fait avancer $n$ et $u$, ou à la calculatrice en explorant un tableau de valeurs.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Arithmétique : $u_{n+1}=u_n+r$, $u_n=u_0+nr$. Géométrique : $u_{n+1}=q\,u_n$, $u_n=u_0q^n$. $1+\dots+n=\dfrac{n(n+1)}{2}$ ; $1+q+\dots+q^n=\dfrac{1-q^{n+1}}{1-q}$. Variations : signe de $r$, ou de $q-1$ pour $u_0&gt;0$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Termes et somme</h3><p>1) $(u_n)$ est arithmétique de premier terme $u_0=5$ et de raison $3$. Calculer $u_{10}$ puis $u_0+u_1+\dots+u_{10}$. 2) $(v_n)$ est géométrique de premier terme $v_0=2$ et de raison $3$. Calculer $v_4$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Retrouver une suite</h3><p>$(v_n)$ est une suite géométrique de raison $q&gt;0$ telle que $v_3=24$ et $v_5=96$. Déterminer $q$ et $v_0$, exprimer $v_n$ en fonction de $n$, puis calculer $v_0+v_1+\dots+v_5$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Placement</h3><p>On place 1 000 € à 3 % par an. 1) Intérêts composés : on note $C_n$ le capital après $n$ ans. Quelle est la nature de $(C_n)$ ? Exprimer $C_n$. 2) Intérêts simples (30 € par an versés sur le capital initial) : exprimer le capital $D_n$. 3) À partir de quelle année le capital a-t-il doublé dans chaque cas ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Suite arithmétique : $u_n=u_0+nr$.</li>
+<li data-sec="2">Somme : $u_0+\dots+u_n=(n+1)\times\dfrac{u_0+u_n}{2}$ (nombre de termes fois moyenne du premier et du dernier).</li>
+<li data-sec="3">Suite géométrique : $v_n=v_0\,q^n$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1) $u_n=5+3n$ donc $u_{10}=35$. Il y a $11$ termes : $u_0+\dots+u_{10}=11\times\dfrac{5+35}{2}=11\times20=220$.</p>
+<p>2) $v_n=2\times3^n$ donc $v_4=2\times81=162$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Deux termes suffisent : $u_n=u_p\,q^{n-p}$.</li>
+<li data-sec="3">Somme : $u_0+\dots+u_n=u_0\,\dfrac{1-q^{n+1}}{1-q}$ pour $q\neq1$.</li>
+<li>Si $q>0$, on ne garde que la racine positive quand on extrait une racine carrée.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>$v_5=v_3\times q^2$ donc $q^2=\dfrac{96}{24}=4$, et $q&gt;0$ donne $q=2$. Ensuite $v_3=v_0q^3$ donc $v_0=\dfrac{24}{8}=3$. Ainsi $v_n=3\times2^n$.</p>
+<p>Somme : $v_0+\dots+v_5=3\times\dfrac{1-2^6}{1-2}=3\times63=189$. Contrôle : $3+6+12+24+48+96=189$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Intérêts composés : augmenter de $t\,\%$ revient à multiplier par $1+\dfrac{t}{100}$.</li>
+<li data-sec="2">Augmentation fixe en valeur : suite arithmétique $u_n=u_0+nr$.</li>
+<li data-sec="4">Seuil : chercher le plus petit rang $n$ tel que $u_n\geqslant S$, avec une boucle ou un tableau de valeurs.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) Chaque année, le capital est multiplié par $1{,}03$ : $(C_n)$ est géométrique de raison $1{,}03$, $C_n=1000\times1{,}03^n$.</p>
+<p>2) On ajoute $30$ € chaque année : $(D_n)$ est arithmétique de raison $30$, $D_n=1000+30n$.</p>
+<p>3) Intérêts simples : $1000+30n\geqslant2000\iff n\geqslant33{,}3$ : à partir de la <b>34<sup>e</sup> année</b>. Intérêts composés : à la calculatrice (ou avec un petit programme), $1{,}03^{23}\approx1{,}974$ et $1{,}03^{24}\approx2{,}033$ : à partir de la <b>24<sup>e</sup> année</b>. Les intérêts composés doublent le capital beaucoup plus vite.</p></div>
+</section>

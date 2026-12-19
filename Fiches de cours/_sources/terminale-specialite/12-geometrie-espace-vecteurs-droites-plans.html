@@ -1,0 +1,58 @@
+<h1>Géométrie dans l’espace : vecteurs, droites et plans</h1>
+<p class="intro">On étend à l’espace les outils de la géométrie plane : vecteurs, coordonnées, droites. On y ajoute les plans et la notion de coplanarité, ce qui permet de décrire des objets comme des solides ou des trajectoires.</p>
+
+<h2>1. Vecteurs de l’espace</h2>
+<div class="def"><p><b>Vecteurs.</b> Les vecteurs de l’espace se définissent comme dans le plan (direction, sens, norme). $\overrightarrow{AB}=\overrightarrow{CD}$ équivaut à $ABDC$ parallélogramme. Les règles de calcul sont les mêmes : relation de Chasles, addition, multiplication par un réel.</p></div>
+<div class="def"><p><b>Colinéarité.</b> Deux vecteurs non nuls $\vec u$ et $\vec v$ sont <b>colinéaires</b> s’il existe un réel $k$ tel que $\vec v=k\vec u$ (même direction). Trois points $A$, $B$, $C$ sont alignés si et seulement si $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.</p></div>
+<div class="def"><p><b>Combinaison linéaire.</b> Un vecteur $\vec w$ est <b>combinaison linéaire</b> de $\vec u$ et $\vec v$ s’il existe des réels $\alpha,\beta$ tels que $\vec w=\alpha\vec u+\beta\vec v$.</p></div>
+<div class="def"><p><b>Coplanarité.</b> Des vecteurs sont <b>coplanaires</b> si leurs représentants d’origine commune sont dans un même plan. Trois vecteurs $\vec u$, $\vec v$, $\vec w$ avec $\vec u$ et $\vec v$ non colinéaires sont coplanaires si et seulement si $\vec w$ est combinaison linéaire de $\vec u$ et $\vec v$.</p></div>
+
+<h2>2. Bases, repères et coordonnées</h2>
+<div class="def"><p><b>Base et repère.</b> Si $\vec i$, $\vec j$, $\vec k$ sont trois vecteurs <b>non coplanaires</b>, ils forment une base. Tout vecteur s’écrit de façon unique $\vec u=x\vec i+y\vec j+z\vec k$ : ses coordonnées sont $(x\,;y\,;z)$. Avec un point $O$, $(O\,;\vec i,\vec j,\vec k)$ est un <b>repère</b>.</p></div>
+<div class="formule"><p>$A(x_A\,;y_A\,;z_A)$ et $B(x_B\,;y_B\,;z_B)$ : $\overrightarrow{AB}\begin{pmatrix}x_B-x_A\\y_B-y_A\\z_B-z_A\end{pmatrix}$ ; milieu de $[AB]$ : $\left(\dfrac{x_A+x_B}2\,;\dfrac{y_A+y_B}2\,;\dfrac{z_A+z_B}2\right)$.</p>
+<p>Si $\vec u(x\,;y\,;z)$ et $\vec v(x'\,;y'\,;z')$ : $\vec u+\vec v(x+x'\,;y+y'\,;z+z')$ et $k\vec u(kx\,;ky\,;kz)$.</p></div>
+<div class="remarque"><p><b>Colinéarité en coordonnées.</b> $\vec u$ et $\vec v$ sont colinéaires s’il existe $k$ avec $x'=kx$, $y'=ky$, $z'=kz$ (les coordonnées sont proportionnelles).</p></div>
+
+<h2>3. Droites : représentation paramétrique</h2>
+<div class="def"><p><b>Vecteur directeur.</b> Un vecteur directeur d’une droite $d$ est un vecteur non nul $\vec u$ tel que $d$ soit dirigée par $\vec u$ : $M\in d\iff\overrightarrow{AM}=t\vec u$ pour un réel $t$ ($A\in d$).</p></div>
+<div class="thm"><p><b>Représentation paramétrique.</b> La droite passant par $A(x_A\,;y_A\,;z_A)$ et de vecteur directeur $\vec u(a\,;b\,;c)$ est l’ensemble des points $M(x\,;y\,;z)$ tels que</p>
+$$\begin{cases}x=x_A+ta\\y=y_A+tb\\z=z_A+tc\end{cases}\quad(t\in\mathbb{R}).$$</div>
+<div class="exemple"><p><b>Exemple.</b> $A(1\,;2\,;3)$, $\vec u(2\,;-1\,;3)$ : $x=1+2t$, $y=2-t$, $z=3+3t$. Le point $(5\,;0\,;9)$ est sur la droite pour $t=2$.</p></div>
+<div class="prop"><p><b>Positions relatives de deux droites.</b> Deux droites sont <b>parallèles</b> si leurs vecteurs directeurs sont colinéaires. Sinon, elles sont <b>sécantes</b> (un point commun, qu’on trouve en résolvant le système) ou <b>non coplanaires</b> (aucun point commun).</p></div>
+
+<h2>4. Plans</h2>
+<div class="def"><p><b>Plan défini par un point et deux vecteurs.</b> Le plan $\mathcal P$ passant par $A$ et dirigé par deux vecteurs <b>non colinéaires</b> $\vec u$ et $\vec v$ est l’ensemble des points $M$ tels que $\overrightarrow{AM}=s\vec u+r\vec v$ ($s,r\in\mathbb{R}$). Trois points non alignés $A,B,C$ définissent un unique plan, dirigé par $\overrightarrow{AB}$ et $\overrightarrow{AC}$.</p></div>
+<div class="thm"><p><b>Représentation paramétrique d’un plan.</b> Avec $\vec u(a\,;b\,;c)$ et $\vec v(a'\,;b'\,;c')$ :</p>
+$$\begin{cases}x=x_A+sa+ra'\\y=y_A+sb+rb'\\z=z_A+sc+rc'\end{cases}\quad(s,r\in\mathbb{R}).$$</div>
+<div class="prop"><p><b>Positions relatives.</b></p><ul><li><b>Droite et plan</b> : $d$ est parallèle à $\mathcal P$ si un vecteur directeur de $d$ est combinaison linéaire des vecteurs directeurs de $\mathcal P$ (alors $d\subset\mathcal P$ ou aucun point commun) ; sinon $d$ coupe $\mathcal P$ en un point.</li><li><b>Deux plans</b> : parallèles (confondus ou disjoints) ou sécants suivant une droite.</li></ul></div>
+<div class="methode"><p><b>Méthode.</b> Pour l’intersection d’une droite et d’un plan donnés par des représentations paramétriques, on égalise les coordonnées : on obtient un système en $(t\,;s\,;r)$. Pour savoir si quatre points sont coplanaires, on teste si $\overrightarrow{AD}=\alpha\overrightarrow{AB}+\beta\overrightarrow{AC}$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\overrightarrow{AB}(x_B-x_A\,;\dots)$ ; colinéaires : coordonnées proportionnelles ; droite : $A+t\vec u$ ; plan : $A+s\vec u+r\vec v$ ($\vec u,\vec v$ non colinéaires) ; coplanarité : $\vec w=\alpha\vec u+\beta\vec v$ ; intersection : on résout le système.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Coordonnées</h3><p>L’espace est muni d’un repère orthonormé. On donne $A(1\,;2\,;3)$, $B(3\,;0\,;4)$, $C(-1\,;1\,;2)$.</p><ol><li>Calculer les coordonnées de $\overrightarrow{AB}$ et $\overrightarrow{AC}$. Les points $A$, $B$, $C$ sont-ils alignés ?</li><li>Déterminer les coordonnées du milieu $I$ de $[AB]$.</li><li>Les vecteurs $\vec u(1\,;-2\,;3)$ et $\vec v(-2\,;4\,;-6)$ sont-ils colinéaires ?</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Droite</h3><p>Soit $d$ la droite passant par $A(1\,;2\,;3)$ de vecteur directeur $\vec u(2\,;-1\,;3)$.</p><ol><li>Donner une représentation paramétrique de $d$.</li><li>Les points $B(5\,;0\,;9)$ et $C(3\,;1\,;5)$ appartiennent-ils à $d$ ?</li><li>Donner une représentation paramétrique de la droite parallèle à $d$ passant par $O(0\,;0\,;0)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Plan, coplanarité, intersection</h3><p>On donne $A(1\,;0\,;2)$, $B(0\,;1\,;1)$, $C(2\,;1\,;0)$, $D(2\,;3\,;-3)$ et $E(2\,;1\,;3)$.</p><ol><li>Montrer que $A$, $B$, $C$ ne sont pas alignés.</li><li>Montrer que $A$, $B$, $C$, $D$ sont coplanaires.</li><li>Les points $A$, $B$, $C$, $E$ sont-ils coplanaires ?</li><li>Soit $\mathcal P$ le plan passant par $O'(0\,;0\,;1)$ dirigé par $\vec p(1\,;0\,;1)$ et $\vec q(0\,;1\,;2)$, et $d$ la droite de représentation $x=1+t$, $y=2-t$, $z=2t$. Déterminer l’intersection de $d$ et $\mathcal P$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Coordonnées : $\overrightarrow{AB}(x_B-x_A\,;\,y_B-y_A\,;\,z_B-z_A)$.</li>
+<li data-sec="2">Milieu de $[AB]$ : coordonnées moyennes de $A$ et $B$.</li>
+<li data-sec="2">Colinéarité en coordonnées : les coordonnées des deux vecteurs sont proportionnelles.</li>
+<li data-sec="1">Points alignés : $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont colinéaires.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $\overrightarrow{AB}(2\,;-2\,;1)$ et $\overrightarrow{AC}(-2\,;-1\,;-1)$. Les coordonnées ne sont pas proportionnelles ($\dfrac{-2}2=-1$ mais $\dfrac{-1}{-2}=0{,}5$) : $A$, $B$, $C$ ne sont pas alignés.</p><p>2. $I\left(\dfrac{1+3}2\,;\dfrac{2+0}2\,;\dfrac{3+4}2\right)=\left(2\,;1\,;\dfrac72\right)$.</p><p>3. $\vec v=-2\vec u$ : les vecteurs sont colinéaires.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Représentation paramétrique : $x=x_A+ta$, $y=y_A+tb$, $z=z_A+tc$ ($t\in\mathbb{R}$).</li>
+<li data-sec="3">Appartenance d’un point : trouver $t$ avec une coordonnée, puis vérifier les deux autres.</li>
+<li data-sec="3">Droites parallèles : vecteurs directeurs colinéaires.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $d$ : $x=1+2t$, $y=2-t$, $z=3+3t$ ($t\in\mathbb{R}$).</p><p>2. Pour $B$ : $1+2t=5\Rightarrow t=2$ ; alors $y=2-2=0$ et $z=3+6=9$ : $B\in d$. Pour $C$ : $1+2t=3\Rightarrow t=1$ ; alors $y=1$ (cohérent) mais $z=6\neq5$ : $C\notin d$.</p><p>3. Même vecteur directeur : $x=2t$, $y=-t$, $z=3t$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Coplanarité : $\vec w=\alpha\vec u+\beta\vec v$ avec $\vec u$ et $\vec v$ non colinéaires.</li>
+<li data-sec="4">Plan défini par trois points non alignés $A$, $B$, $C$ : $\overrightarrow{AM}=s\overrightarrow{AB}+r\overrightarrow{AC}$.</li>
+<li data-sec="4">Intersection d’une droite et d’un plan : égaliser les coordonnées, on obtient un système d’inconnues $t$, $s$, $r$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $\overrightarrow{AB}(-1\,;1\,;-1)$ et $\overrightarrow{AC}(1\,;1\,;-2)$ ne sont pas colinéaires (par exemple $\dfrac11\neq\dfrac1{-1}$). Les points ne sont pas alignés ; ils définissent un plan.</p><p>2. $\overrightarrow{AD}(1\,;3\,;-5)$. On cherche $\alpha,\beta$ avec $\overrightarrow{AD}=\alpha\overrightarrow{AB}+\beta\overrightarrow{AC}$ : $-\alpha+\beta=1$ et $\alpha+\beta=3$ donnent $\beta=2$, $\alpha=1$. Troisième coordonnée : $-\alpha-2\beta=-1-4=-5$ ✓. Donc $\overrightarrow{AD}=\overrightarrow{AB}+2\overrightarrow{AC}$ : $A,B,C,D$ sont coplanaires.</p><p>3. $\overrightarrow{AE}(1\,;1\,;1)$. Les deux premières équations $-\alpha+\beta=1$ et $\alpha+\beta=1$ donnent $\beta=1$, $\alpha=0$. La troisième : $-\alpha-2\beta=-2\neq1$. Donc $\overrightarrow{AE}$ n’est pas combinaison linéaire de $\overrightarrow{AB}$ et $\overrightarrow{AC}$ : $A,B,C,E$ ne sont pas coplanaires.</p><p>4. $\mathcal P$ : $x=s$, $y=r$, $z=1+s+2r$. Un point de $d$ est dans $\mathcal P$ si $s=1+t$, $r=2-t$ et $2t=1+s+2r=1+(1+t)+2(2-t)=6-t$. Donc $3t=6$, $t=2$. L’intersection est le point de $d$ pour $t=2$ : $(3\,;0\,;4)$. Vérification : $s=3$, $r=0$, $z=1+3+0=4$ ✓.</p></div>
+</section>

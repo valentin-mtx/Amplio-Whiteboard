@@ -1,0 +1,51 @@
+<h1>Statistiques à deux variables</h1>
+<p class="intro">Le prix d’un appartement dépend de sa surface, les ventes de glaces de la température… Peut-on repérer un lien entre deux grandeurs et s’en servir pour estimer une valeur inconnue ? C’est l’objet de l’ajustement affine.</p>
+
+<h2>1. Rappel : médiane, quartiles et diagramme en boîte</h2>
+<div class="def"><p><b>Définition.</b> Pour une série de $n$ valeurs rangées dans l’ordre croissant : la <b>médiane</b> partage la série en deux moitiés de même effectif ; le <b>premier quartile</b> $Q_1$ est la plus petite valeur telle qu’au moins $25\,\%$ des données lui soient inférieures ou égales ; le <b>troisième quartile</b> $Q_3$ est la plus petite valeur telle qu’au moins $75\,\%$ des données lui soient inférieures ou égales.</p></div>
+<div class="methode"><p><b>Méthode.</b> Le rang de $Q_1$ est l’entier immédiatement supérieur ou égal à $\dfrac{n}{4}$ ; celui de $Q_3$, l’entier supérieur ou égal à $\dfrac{3n}{4}$. Le <b>diagramme en boîte</b> représente le minimum, $Q_1$, la médiane, $Q_3$ et le maximum. L’<b>écart interquartile</b> est $Q_3-Q_1$.</p></div>
+
+<h2>2. Nuage de points et point moyen</h2>
+<div class="def"><p><b>Définition.</b> Une série statistique à deux variables est une liste de couples $(x_i\,;\,y_i)$, $i=1,\dots,n$. Le <b>nuage de points</b> est l’ensemble des points $M_i(x_i\,;\,y_i)$ dans un repère. Le <b>point moyen</b> est $G(\bar x\,;\,\bar y)$ avec
+$$\bar x=\frac{x_1+x_2+\dots+x_n}{n},\qquad \bar y=\frac{y_1+y_2+\dots+y_n}{n}.$$</p></div>
+<div class="exemple"><p><b>Exemple.</b> Pour $(1\,;\,4),(2\,;\,5),(3\,;\,7),(4\,;\,8),(5\,;\,11)$ : $\bar x=\dfrac{15}{5}=3$ et $\bar y=\dfrac{35}{5}=7$, donc $G(3\,;\,7)$.</p></div>
+<figure><svg viewBox="0 0 250 160" width="250"><line x1="30" y1="140" x2="245" y2="140" stroke="#111"/><line x1="30" y1="150" x2="30" y2="10" stroke="#111"/><line x1="30" y1="115" x2="240" y2="25" stroke="#c8102e" stroke-width="1.5"/><circle cx="65" cy="100" r="3" fill="#111"/><circle cx="100" cy="90" r="3" fill="#111"/><circle cx="135" cy="70" r="3" fill="#111"/><circle cx="170" cy="60" r="3" fill="#111"/><circle cx="205" cy="30" r="3" fill="#111"/><circle cx="135" cy="70" r="6" fill="none" stroke="#c8102e" stroke-width="1.5"/><text x="142" y="86" fill="#c8102e" font-size="11">G</text><text x="225" y="154" font-size="10">x</text><text x="16" y="14" font-size="10">y</text></svg><figcaption>Un nuage de cinq points, son point moyen G et une droite d’ajustement passant par G.</figcaption></figure>
+
+<h2>3. Ajustement affine</h2>
+<div class="def"><p><b>Définition.</b> Quand le nuage a une forme allongée, on cherche une droite d’équation $y=ax+b$ qui résume le lien entre les variables : c’est un <b>ajustement affine</b>. Une telle droite passe en général par le point moyen $G$.</p></div>
+<div class="methode"><p><b>Méthode.</b> (1) Placer le nuage et calculer $G$. (2) Soit on trace « à la main » une droite passant par $G$ et par un autre point bien choisi, dont on calcule l’équation $y=ax+b$ ; soit on utilise la calculatrice ou le tableur, qui donne la droite d’ajustement par la méthode des <b>moindres carrés</b> (la droite qui rend minimale la somme des carrés des écarts verticaux). Dans les deux cas $G$ appartient à la droite.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Avec $G(3\,;\,7)$ et $A(1\,;\,4)$ : $a=\dfrac{7-4}{3-1}=1{,}5$, puis $b=7-1{,}5\times3=2{,}5$. La droite est $y=1{,}5x+2{,}5$.</p></div>
+
+<h2>4. Estimations</h2>
+<p>Avec l’équation de la droite, on estime une valeur de $y$ pour un $x$ donné (ou l’inverse en résolvant une équation).</p>
+<ul><li><b>Interpolation</b> : $x$ est dans l’intervalle des données ; l’estimation est en général fiable.</li><li><b>Extrapolation</b> : $x$ est en dehors de cet intervalle ; l’estimation est plus risquée, d’autant que $x$ est éloigné des données.</li></ul>
+<div class="remarque"><p><b>Esprit critique.</b> Une droite d’ajustement est un <b>modèle</b>. Un lien apparent entre deux grandeurs n’est pas forcément une relation de cause à effet. Il faut aussi vérifier que le résultat est réaliste (pas de pourcentage supérieur à $100$, etc.).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\bar x=\dfrac{\sum x_i}{n}$, $\bar y=\dfrac{\sum y_i}{n}$ ; $G(\bar x\,;\,\bar y)$ ; droite d’ajustement $y=ax+b$ passant par $G$ ; $a=\dfrac{y_B-y_A}{x_B-x_A}$ ; interpolation = estimation fiable, extrapolation = prudence ; $Q_1$, médiane, $Q_3$ pour le diagramme en boîte.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Point moyen et boîte</h3><p>Une série à deux variables est donnée par le tableau :</p><table><tr><th>$x_i$</th><td>2</td><td>4</td><td>6</td><td>8</td></tr><tr><th>$y_i$</th><td>10</td><td>14</td><td>15</td><td>21</td></tr></table><ol><li>Calculer les coordonnées du point moyen $G$.</li><li>Pour la série des $y_i$, déterminer le minimum, $Q_1$, la médiane, $Q_3$ et le maximum.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Droite d’ajustement</h3><p>On considère le nuage $(1\,;\,4),(2\,;\,5),(3\,;\,7),(4\,;\,8),(5\,;\,11)$.</p><ol><li>Calculer le point moyen $G$.</li><li>Déterminer l’équation de la droite $(AG)$ où $A(1\,;\,4)$.</li><li>Estimer $y$ pour $x=7$, puis pour $x=20$. Commenter.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Ventes de glaces</h3><p>Un glacier relève, pendant 8 jours, la température maximale $x$ (en °C, entre $15$ et $32$) et le nombre $y$ de glaces vendues (en dizaines). Le tableur fournit la droite d’ajustement $y=2{,}4x-10$, et le point moyen est $G(22\,;\,42{,}8)$.</p><ol><li>Vérifier que $G$ appartient à la droite.</li><li>Estimer les ventes pour une température de $25\,°C$, puis de $40\,°C$. Que penser de la seconde estimation ?</li><li>À partir de quelle température entière peut-on prévoir au moins $60$ dizaines de glaces vendues ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Point moyen : $\bar x=\dfrac{x_1+\dots+x_n}{n}$ et $\bar y=\dfrac{y_1+\dots+y_n}{n}$, soit $G(\bar x\,;\,\bar y)$.</li>
+<li data-sec="1">Médiane et quartiles : la série doit être rangée dans l’ordre croissant avant tout calcul.</li>
+<li data-sec="1">Rang de $Q_1$ : entier supérieur ou égal à $\dfrac{n}{4}$ ; rang de $Q_3$ : entier supérieur ou égal à $\dfrac{3n}{4}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$\bar x=\dfrac{2+4+6+8}{4}=5$ et $\bar y=\dfrac{10+14+15+21}{4}=\dfrac{60}{4}=15$ : $G(5\,;\,15)$.</li><li>La série $10\,;\,14\,;\,15\,;\,21$ est déjà ordonnée, $n=4$. Minimum $=10$ ; maximum $=21$. Médiane : $\dfrac{14+15}{2}=14{,}5$. Comme $\dfrac{n}{4}=1$, $Q_1$ est la 1<sup>re</sup> valeur, soit $10$ ; comme $\dfrac{3n}{4}=3$, $Q_3$ est la 3<sup>e</sup> valeur, soit $15$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Point moyen : $\bar x=\dfrac{\sum x_i}{n}$ et $\bar y=\dfrac{\sum y_i}{n}$ ; le point $G$ appartient à la droite d’ajustement.</li>
+<li data-sec="3">Droite par deux points $A$ et $G$ : $a=\dfrac{y_G-y_A}{x_G-x_A}$, puis $b=y_A-a\,x_A$.</li>
+<li data-sec="4">Estimation : remplacer $x$ dans $y=ax+b$ ; interpolation (fiable) ou extrapolation (prudence).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$\bar x=\dfrac{1+2+3+4+5}{5}=3$ ; $\bar y=\dfrac{4+5+7+8+11}{5}=\dfrac{35}{5}=7$. Donc $G(3\,;\,7)$.</li><li>$a=\dfrac{7-4}{3-1}=1{,}5$ ; $b=4-1{,}5\times1=2{,}5$. La droite $(AG)$ a pour équation $y=1{,}5x+2{,}5$. Vérification avec $G$ : $1{,}5\times3+2{,}5=7$.</li><li>Pour $x=7$ : $y=1{,}5\times7+2{,}5=13$. Pour $x=20$ : $y=1{,}5\times20+2{,}5=32{,}5$. Les valeurs observées vont de $x=1$ à $x=5$ : $x=7$ est une extrapolation proche, plausible ; $x=20$ est une extrapolation très lointaine, peu fiable (le phénomène peut changer de nature).</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Un point appartient à une droite si ses coordonnées vérifient son équation : on remplace $x$ et on compare à $y$.</li>
+<li data-sec="4">Estimer $x$ à partir d’un $y$ : résoudre l’équation $ax+b=c$ en isolant $x$ ; pour un seuil, résoudre $ax+b\geqslant c$ de la même façon.</li>
+<li data-sec="4">Extrapolation : estimation hors de la plage des données, à prendre avec prudence ; vérifier qu’elle reste réaliste.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>$2{,}4\times22-10=52{,}8-10=42{,}8$ : la droite passe bien par $G$.</li><li>Pour $25\,°C$ : $2{,}4\times25-10=50$, soit environ $500$ glaces (interpolation, car $25\in[15\,;\,32]$, estimation fiable). Pour $40\,°C$ : $2{,}4\times40-10=86$, soit $860$ glaces ; c’est une extrapolation hors de la plage observée, donc peu fiable (la fréquentation peut saturer par fortes chaleurs).</li><li>On résout $2{,}4x-10\geqslant60$ : $x\geqslant\dfrac{70}{2{,}4}\approx29{,}17$. À partir de <b>$30\,°C$</b> (température entière).</li></ol></div>
+</section>

@@ -1,0 +1,59 @@
+<h1>Raisonnement par récurrence et suites</h1>
+<p class="intro">La récurrence permet de démontrer qu’une propriété est vraie pour tous les entiers naturels à partir d’un certain rang, sans les vérifier un par un. C’est l’outil de base pour étudier les suites définies par une relation de récurrence.</p>
+
+<h2>1. Le principe de récurrence</h2>
+<div class="thm"><p><b>Principe de récurrence.</b> Soit $P(n)$ une propriété dépendant de l’entier $n\geqslant n_0$. Si</p>
+<ul><li><b>Initialisation</b> : $P(n_0)$ est vraie ;</li><li><b>Hérédité</b> : pour tout entier $n\geqslant n_0$, « $P(n)$ vraie $\Rightarrow$ $P(n+1)$ vraie »,</li></ul>
+<p>alors $P(n)$ est vraie pour tout entier $n\geqslant n_0$.</p></div>
+<p>Image à retenir : c’est un jeu de dominos. Le premier tombe (initialisation) et chaque domino qui tombe fait tomber le suivant (hérédité) : tous tombent.</p>
+<div class="methode"><p><b>Méthode.</b> Rédiger une récurrence en quatre temps :</p>
+<ol><li>Énoncer clairement $P(n)$.</li><li><b>Initialisation</b> : vérifier $P(n_0)$.</li><li><b>Hérédité</b> : on suppose $P(n)$ vraie pour un entier $n\geqslant n_0$ fixé (<i>hypothèse de récurrence</i>) ; on démontre $P(n+1)$ en utilisant cette hypothèse.</li><li><b>Conclusion</b> : d’après le principe de récurrence, $P(n)$ est vraie pour tout $n\geqslant n_0$.</li></ol></div>
+<div class="exemple"><p><b>Exemple.</b> Montrons que $3^n\geqslant 2n+1$ pour tout $n\in\mathbb{N}$. <i>Initialisation</i> : $3^0=1\geqslant 1$. <i>Hérédité</i> : si $3^n\geqslant 2n+1$, alors $3^{n+1}=3\times 3^n\geqslant 6n+3\geqslant 2n+3=2(n+1)+1$ car $4n\geqslant 0$. Donc $P(n+1)$ est vraie. <i>Conclusion</i> : la propriété est vraie pour tout $n$.</p></div>
+<div class="remarque"><p><b>Attention.</b> Sans initialisation, l’hérédité seule ne prouve rien : la propriété « $2^n$ est divisible par 3 » est héréditaire mais fausse. Et il ne faut pas écrire « supposons que $P(n)$ est vraie pour tout $n$ » : ce serait supposer ce que l’on veut démontrer.</p></div>
+
+<h2>2. Suites définies par récurrence</h2>
+<div class="def"><p><b>Définitions.</b> Une suite $(u_n)$ est définie par récurrence lorsqu’on donne son premier terme et une relation $u_{n+1}=f(u_n)$. On peut aussi la définir de façon <b>explicite</b> : $u_n=g(n)$.</p></div>
+<p>La récurrence sert à démontrer qu’une formule explicite est correcte, ou qu’une suite reste dans un intervalle donné (encadrement).</p>
+<div class="exemple"><p><b>Exemple.</b> $u_0=1$ et $u_{n+1}=\dfrac{u_n}{2}+1$. Montrons que $u_n\leqslant 2$ pour tout $n$. Initialisation : $u_0=1\leqslant 2$. Hérédité : si $u_n\leqslant 2$, alors $\dfrac{u_n}{2}\leqslant 1$ donc $u_{n+1}\leqslant 2$.</p></div>
+
+<h2>3. Sens de variation</h2>
+<div class="def"><p><b>Définitions.</b> Une suite $(u_n)$ est <b>croissante</b> (resp. <b>décroissante</b>) si, pour tout $n$, $u_{n+1}\geqslant u_n$ (resp. $u_{n+1}\leqslant u_n$). Elle est <b>monotone</b> si elle est croissante ou décroissante.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour étudier le sens de variation :</p>
+<ul><li>étudier le signe de $u_{n+1}-u_n$ ;</li><li>si tous les termes sont strictement positifs, comparer $\dfrac{u_{n+1}}{u_n}$ à $1$ ;</li><li>si $u_n=f(n)$ avec $f$ monotone sur $[0\,;+\infty[$, la suite a le même sens de variation que $f$ ;</li><li>pour $u_{n+1}=f(u_n)$ : une récurrence peut établir $u_{n+1}\geqslant u_n$ si $f$ est croissante.</li></ul></div>
+<div class="def"><p><b>Suite bornée.</b> $(u_n)$ est <b>majorée</b> par $M$ si $u_n\leqslant M$ pour tout $n$, <b>minorée</b> par $m$ si $u_n\geqslant m$ pour tout $n$, <b>bornée</b> si elle est les deux.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $u_n=\dfrac{n}{n+1}$ : $u_{n+1}-u_n=\dfrac{n+1}{n+2}-\dfrac{n}{n+1}=\dfrac{1}{(n+1)(n+2)}&gt;0$ ; la suite est croissante, minorée par $0$ et majorée par $1$.</p></div>
+
+<h2>4. Suites arithmétiques et géométriques (rappels)</h2>
+<table><tr><th></th><th>Arithmétique de raison $r$</th><th>Géométrique de raison $q$</th></tr>
+<tr><td>Relation</td><td>$u_{n+1}=u_n+r$</td><td>$u_{n+1}=q\,u_n$</td></tr>
+<tr><td>Terme général</td><td>$u_n=u_0+nr$</td><td>$u_n=u_0\,q^n$</td></tr>
+<tr><td>Somme</td><td>$u_0+\dots+u_n=(n+1)\dfrac{u_0+u_n}{2}$</td><td>$u_0+\dots+u_n=u_0\dfrac{1-q^{n+1}}{1-q}$ ($q\neq1$)</td></tr></table>
+
+<div class="retenir"><p><b>À retenir.</b> Récurrence = initialisation + hérédité + conclusion. L’hypothèse de récurrence ne se démontre pas, elle s’utilise. Pour la monotonie : signe de $u_{n+1}-u_n$, ou comparaison de $\dfrac{u_{n+1}}{u_n}$ à 1. $\sum_{k=0}^{n}q^k=\dfrac{1-q^{n+1}}{1-q}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Une inégalité</h3><p>Démontrer par récurrence que, pour tout entier naturel $n$, $2^n\geqslant n+1$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Formule explicite</h3><p>Soit $(u_n)$ définie par $u_0=1$ et $u_{n+1}=\dfrac{u_n}{1+u_n}$.</p><ol><li>Calculer $u_1$, $u_2$, $u_3$.</li><li>Conjecturer une expression de $u_n$, puis la démontrer par récurrence.</li><li>En déduire le sens de variation de $(u_n)$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Suite et encadrement</h3><p>Soit $(u_n)$ définie par $u_0=10$ et $u_{n+1}=\dfrac12 u_n+3$.</p><ol><li>Calculer $u_1$ et $u_2$.</li><li>Démontrer par récurrence que, pour tout $n$, $u_n\geqslant 6$.</li><li>Montrer que $(u_n)$ est décroissante.</li><li>On pose $v_n=u_n-6$. Montrer que $(v_n)$ est géométrique ; en déduire $u_n$ en fonction de $n$.</li><li>Déterminer $\displaystyle\lim_{n\to+\infty}u_n$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Récurrence en trois temps : initialisation, hérédité (hypothèse $P(n)$, puis démonstration de $P(n+1)$), conclusion.</li>
+<li data-sec="1">Dans l’hérédité, une inégalité est conservée en multipliant par un réel positif : si $a\geqslant b$, alors $2a\geqslant2b$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>Soit $P(n)$ : « $2^n\geqslant n+1$ ».</p><p><b>Initialisation.</b> $2^0=1\geqslant 0+1=1$ : $P(0)$ est vraie.</p><p><b>Hérédité.</b> Soit $n\in\mathbb{N}$ tel que $2^n\geqslant n+1$. Alors $2^{n+1}=2\times2^n\geqslant 2(n+1)=2n+2$. Or $2n+2\geqslant n+2$ car $n\geqslant0$. Donc $2^{n+1}\geqslant (n+1)+1$ : $P(n+1)$ est vraie.</p><p><b>Conclusion.</b> $P(n)$ est vraie pour tout entier naturel $n$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Suite définie par $u_{n+1}=f(u_n)$ : calculer les premiers termes pour conjecturer une formule explicite.</li>
+<li data-sec="1">Démontrer la formule conjecturée par récurrence : initialisation, puis remplacement de $u_n$ par son expression dans $u_{n+1}$.</li>
+<li data-sec="3">Sens de variation : étudier le signe de $u_{n+1}-u_n$, ou comparer $\dfrac{u_{n+1}}{u_n}$ à $1$ si les termes sont strictement positifs.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $u_1=\dfrac{1}{2}$, $u_2=\dfrac{1/2}{3/2}=\dfrac13$, $u_3=\dfrac{1/3}{4/3}=\dfrac14$.</p><p>2. Conjecture : $u_n=\dfrac{1}{n+1}$. <i>Initialisation</i> : $u_0=1=\dfrac{1}{0+1}$. <i>Hérédité</i> : supposons $u_n=\dfrac1{n+1}$. Alors $u_{n+1}=\dfrac{\frac1{n+1}}{1+\frac1{n+1}}=\dfrac{\frac1{n+1}}{\frac{n+2}{n+1}}=\dfrac{1}{n+2}$, ce qui est la formule au rang $n+1$. <i>Conclusion</i> : pour tout $n$, $u_n=\dfrac1{n+1}$.</p><p>3. $\dfrac{1}{n+2}\leqslant\dfrac1{n+1}$ car $n+2&gt;n+1&gt;0$ : la suite est strictement décroissante.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Suite géométrique de raison $q$ : $v_{n+1}=q\,v_n$ et $v_n=v_0\,q^n$.</li>
+<li data-sec="1">Minoration par récurrence : initialisation, puis transmission de l’inégalité de $u_n$ à $u_{n+1}$ grâce à la relation de récurrence.</li>
+<li data-sec="3">Décroissance : signe de $u_{n+1}-u_n$.</li>
+<li data-fiche="02-limites-de-suites" data-sec="2">Limite d’une suite géométrique : $q^n\to0$ si $-1&lt;q&lt;1$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $u_1=\dfrac{10}{2}+3=8$ et $u_2=\dfrac82+3=7$.</p><p>2. <i>Initialisation</i> : $u_0=10\geqslant6$. <i>Hérédité</i> : si $u_n\geqslant6$ alors $\dfrac12u_n\geqslant3$, donc $u_{n+1}=\dfrac12u_n+3\geqslant 6$. Conclusion : $u_n\geqslant6$ pour tout $n$.</p><p>3. $u_{n+1}-u_n=3-\dfrac12u_n=\dfrac{6-u_n}{2}\leqslant0$ d’après la question 2. La suite est décroissante.</p><p>4. $v_{n+1}=u_{n+1}-6=\dfrac12u_n-3=\dfrac12(u_n-6)=\dfrac12v_n$ : $(v_n)$ est géométrique de raison $\dfrac12$ et de premier terme $v_0=4$. Donc $v_n=4\left(\dfrac12\right)^n$ et $u_n=6+4\left(\dfrac12\right)^n$.</p><p>5. Comme $-1&lt;\dfrac12&lt;1$, $\left(\dfrac12\right)^n\to0$ et $\displaystyle\lim_{n\to+\infty}u_n=6$.</p></div>
+</section>

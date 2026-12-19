@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+*.pdf binary
+*.ttf binary
+*.woff2 binary
+*.wasm binary
+*.onnx binary
+*.bcmap binary
+*.pfb binary

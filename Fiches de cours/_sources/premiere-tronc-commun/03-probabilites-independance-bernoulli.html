@@ -1,0 +1,58 @@
+<h1>Probabilités : conditionnement, indépendance, épreuves de Bernoulli</h1>
+<p class="intro">Un test médical est-il fiable ? Quelle est la chance de réussir au moins un tir sur trois ? Les probabilités conditionnelles et l’indépendance permettent de répondre à ce genre de questions.</p>
+
+<h2>1. Rappels sur les probabilités</h2>
+<div class="def"><p><b>Définition.</b> Pour une expérience aléatoire d’univers $\Omega$, la probabilité d’un évènement $A$ est un nombre $P(A)\in[0\,;\,1]$. On note $\overline{A}$ l’évènement contraire, $A\cap B$ (« $A$ et $B$ ») et $A\cup B$ (« $A$ ou $B$ »).</p></div>
+<div class="formule"><p><b>Formules.</b></p>
+$$P(\overline{A})=1-P(A)\qquad P(A\cup B)=P(A)+P(B)-P(A\cap B)$$</div>
+
+<h2>2. Probabilité conditionnelle</h2>
+<div class="def"><p><b>Définition.</b> Soit $A$ un évènement de probabilité non nulle. La probabilité de $B$ sachant $A$ est
+$$P_A(B)=\frac{P(A\cap B)}{P(A)}.$$
+On en déduit la formule des probabilités composées : $P(A\cap B)=P(A)\times P_A(B)$.</p></div>
+<div class="methode"><p><b>Méthode : arbre pondéré.</b> On place sur les branches du premier niveau $P(A)$ et $P(\overline{A})$, puis sur celles du second niveau les probabilités conditionnelles ($P_A(B)$, $P_A(\overline{B})$…). La somme des probabilités des branches issues d’un même nœud vaut $1$. La probabilité d’un chemin est le <b>produit</b> de ses branches.</p></div>
+<div class="prop"><p><b>Formule des probabilités totales.</b> Comme $A$ et $\overline{A}$ partagent l’univers :
+$$P(B)=P(A\cap B)+P(\overline{A}\cap B)=P(A)\,P_A(B)+P(\overline{A})\,P_{\overline{A}}(B).$$</p></div>
+<div class="exemple"><p><b>Exemple.</b> Dans un lycée, $55\,\%$ des élèves sont internes ($I$) ; $20\,\%$ des internes et $10\,\%$ des externes pratiquent le rugby ($R$). Alors $P(R)=0{,}55\times0{,}20+0{,}45\times0{,}10=0{,}11+0{,}045=0{,}155$. Pour un rugbyman, la probabilité d’être interne est $P_R(I)=\dfrac{0{,}11}{0{,}155}\approx0{,}71$.</p></div>
+<div class="remarque"><p><b>Tableau croisé.</b> Les mêmes calculs se lisent dans un tableau d’effectifs ou de probabilités : $P_A(B)$ est l’effectif de la case $A\cap B$ divisé par le total de la ligne ou colonne $A$.</p></div>
+
+<h2>3. Indépendance de deux évènements</h2>
+<div class="def"><p><b>Définition.</b> Deux évènements $A$ et $B$ sont <b>indépendants</b> si $P(A\cap B)=P(A)\times P(B)$.</p></div>
+<div class="prop"><p><b>Propriété.</b> Si $P(A)\neq0$, $A$ et $B$ sont indépendants si et seulement si $P_A(B)=P(B)$ : savoir que $A$ est réalisé ne change pas la probabilité de $B$. Dans ce cas, $\overline{A}$ et $B$ sont aussi indépendants.</p></div>
+<div class="remarque"><p><b>Attention.</b> « Indépendants » ne veut pas dire « incompatibles » ($A\cap B=\varnothing$). Deux évènements incompatibles de probabilités non nulles ne sont jamais indépendants.</p></div>
+
+<h2>4. Épreuves de Bernoulli répétées</h2>
+<div class="def"><p><b>Définition.</b> Une <b>épreuve de Bernoulli</b> est une expérience à deux issues : le <b>succès</b> $S$ (de probabilité $p$) et l’<b>échec</b> $\overline{S}$ (de probabilité $1-p$). On répète $n$ fois cette épreuve de façon identique et indépendante ($n\leqslant4$) : c’est un <b>schéma de Bernoulli</b>.</p></div>
+<div class="methode"><p><b>Méthode.</b> On dresse l’arbre à $n$ niveaux. Un chemin avec $k$ succès et $n-k$ échecs a pour probabilité $p^k(1-p)^{n-k}$. Pour obtenir exactement $k$ succès, on additionne les probabilités des chemins correspondants : leur nombre est donné par le tableau ci-dessous.</p>
+<table><tr><th>$n$ \ $k$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><th>2</th><td>1</td><td>2</td><td>1</td><td></td><td></td></tr><tr><th>3</th><td>1</td><td>3</td><td>3</td><td>1</td><td></td></tr><tr><th>4</th><td>1</td><td>4</td><td>6</td><td>4</td><td>1</td></tr></table></div>
+<div class="exemple"><p><b>Exemple.</b> Pour $n=3$ et $p=0{,}5$ (pile ou face) : $P(\text{exactement 2 piles})=3\times0{,}5^2\times0{,}5=0{,}375$. « Au moins un succès » se calcule avec le contraire : $1-(1-p)^n$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ ; $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$ ; $P(B)=P(A)P_A(B)+P(\overline{A})P_{\overline{A}}(B)$ ; $A,B$ indépendants $\iff P(A\cap B)=P(A)P(B)$ ; $k$ succès en $n$ épreuves : (nombre de chemins)$\times p^k(1-p)^{n-k}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Automatismes</h3><p>Soit $A$ et $B$ deux évènements tels que $P(A)=0{,}5$, $P(B)=0{,}3$ et $P(A\cap B)=0{,}1$.</p><ol><li>Calculer $P(A\cup B)$ et $P(\overline{A})$.</li><li>Calculer $P_A(B)$.</li><li>$A$ et $B$ sont-ils indépendants ?</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Option musique</h3><p>Dans un lycée, $60\,\%$ des élèves sont des filles ($F$). Parmi elles, $40\,\%$ suivent l’option musique ($M$) ; parmi les garçons, $25\,\%$ la suivent. On choisit un élève au hasard.</p><ol><li>Construire l’arbre pondéré.</li><li>Calculer $P(M)$.</li><li>L’élève suit l’option musique : quelle est la probabilité que ce soit une fille ?</li><li>$F$ et $M$ sont-ils indépendants ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Trois tirs</h3><p>Un joueur réussit chaque lancer franc avec la probabilité $0{,}7$, indépendamment des autres. Il effectue $3$ lancers.</p><ol><li>Calculer la probabilité de réussir exactement $2$ lancers.</li><li>Calculer la probabilité de réussir au moins un lancer.</li><li>Calculer la probabilité de $k$ réussites pour $k=0,1,2,3$ et vérifier que la somme vaut $1$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Formules : $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ et $P(\overline{A})=1-P(A)$.</li>
+<li data-sec="2">Probabilité conditionnelle : $P_A(B)=\dfrac{P(A\cap B)}{P(A)}$.</li>
+<li data-sec="3">Indépendance : $A$ et $B$ sont indépendants si $P(A\cap B)=P(A)\times P(B)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$P(A\cup B)=0{,}5+0{,}3-0{,}1=0{,}7$ et $P(\overline{A})=1-0{,}5=0{,}5$.</li><li>$P_A(B)=\dfrac{0{,}1}{0{,}5}=0{,}2$.</li><li>$P(A)\times P(B)=0{,}5\times0{,}3=0{,}15\neq0{,}1=P(A\cap B)$ : les évènements <b>ne sont pas indépendants</b>. (On retrouve $P_A(B)=0{,}2\neq P(B)=0{,}3$.)</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Arbre pondéré : la somme des branches issues d’un même nœud vaut $1$ ; la probabilité d’un chemin est le produit de ses branches.</li>
+<li data-sec="2">Probabilités totales : $P(B)=P(A)\,P_A(B)+P(\overline{A})\,P_{\overline{A}}(B)$.</li>
+<li data-sec="2">Probabilité conditionnelle : $P_M(F)=\dfrac{P(F\cap M)}{P(M)}$.</li>
+<li data-sec="3">Indépendance : comparer $P_F(M)$ à $P(M)$ ; elles sont égales si les évènements sont indépendants.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>Premier niveau : $F$ ($0{,}6$) et $G$ ($0{,}4$). Second niveau : après $F$, $M$ ($0{,}4$) et $\overline{M}$ ($0{,}6$) ; après $G$, $M$ ($0{,}25$) et $\overline{M}$ ($0{,}75$).</li><li>$P(F\cap M)=0{,}6\times0{,}4=0{,}24$ et $P(G\cap M)=0{,}4\times0{,}25=0{,}10$. Par les probabilités totales : $P(M)=0{,}24+0{,}10=0{,}34$.</li><li>$P_M(F)=\dfrac{P(F\cap M)}{P(M)}=\dfrac{0{,}24}{0{,}34}=\dfrac{12}{17}\approx0{,}71$.</li><li>$P_F(M)=0{,}4\neq P(M)=0{,}34$ : $F$ et $M$ ne sont <b>pas indépendants</b>.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Schéma de Bernoulli : un chemin avec $k$ succès et $n-k$ échecs a pour probabilité $p^k(1-p)^{n-k}$.</li>
+<li data-sec="4">Nombre de chemins ayant $k$ succès : lire le tableau de la fiche pour $n$ épreuves et $k$ succès.</li>
+<li data-sec="4">« Au moins un succès » : passer par le contraire, $1-P(\text{aucun succès})$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>Schéma de Bernoulli avec $n=3$, $p=0{,}7$, $1-p=0{,}3$.</p><ol><li>Trois chemins comportent exactement $2$ succès, chacun de probabilité $0{,}7^2\times0{,}3=0{,}147$ : $P=3\times0{,}147=0{,}441$.</li><li>Contraire : « aucun succès », de probabilité $0{,}3^3=0{,}027$. Donc $P(\text{au moins un})=1-0{,}027=0{,}973$.</li><li>$P(0)=0{,}3^3=0{,}027$ ; $P(1)=3\times0{,}7\times0{,}3^2=3\times0{,}063=0{,}189$ ; $P(2)=0{,}441$ ; $P(3)=0{,}7^3=0{,}343$. Somme : $0{,}027+0{,}189+0{,}441+0{,}343=1$.</li></ol></div>
+</section>

@@ -1,0 +1,62 @@
+<h1>Primitives et équations différentielles</h1>
+<p class="intro">Trouver une primitive, c’est « remonter » d’une dérivée à la fonction de départ. Cet outil permet de résoudre les équations différentielles $y'=ay+b$, qui modélisent la décroissance radioactive, le refroidissement, la charge d’un condensateur…</p>
+
+<h2>1. Primitives</h2>
+<div class="def"><p><b>Définition.</b> Soit $f$ une fonction définie sur un intervalle $I$. Une <b>primitive</b> de $f$ sur $I$ est une fonction $F$ dérivable sur $I$ telle que $F'=f$.</p></div>
+<div class="thm"><p><b>Théorème.</b> Toute fonction continue sur un intervalle $I$ admet des primitives sur $I$. Si $F$ en est une, les autres sont les fonctions $F+C$ avec $C\in\mathbb{R}$. Pour $x_0\in I$ et $y_0$ réel donnés, il existe une <b>unique</b> primitive $G$ de $f$ vérifiant $G(x_0)=y_0$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Les primitives de $f(x)=2x$ sont $x^2+C$. Celle qui vaut $5$ en $1$ est $x^2+4$.</p></div>
+
+<h2>2. Primitives usuelles</h2>
+<table><tr><th>Fonction $f$</th><th>Une primitive $F$</th><th>Sur</th></tr>
+<tr><td>$a$ (constante)</td><td>$ax$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$x^n$ ($n\in\mathbb{N}$)</td><td>$\dfrac{x^{n+1}}{n+1}$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$\dfrac1{x^2}$</td><td>$-\dfrac1x$</td><td>$]0\,;+\infty[$ ou $]-\infty\,;0[$</td></tr>
+<tr><td>$\dfrac1{\sqrt x}$</td><td>$2\sqrt x$</td><td>$]0\,;+\infty[$</td></tr>
+<tr><td>$\dfrac1x$</td><td>$\ln x$</td><td>$]0\,;+\infty[$</td></tr>
+<tr><td>$e^x$</td><td>$e^x$</td><td>$\mathbb{R}$</td></tr>
+<tr><td>$\cos x$ ; $\sin x$</td><td>$\sin x$ ; $-\cos x$</td><td>$\mathbb{R}$</td></tr></table>
+<div class="formule"><p><b>Formes composées</b> (à reconnaître en lisant les dérivées de droite à gauche) :</p>
+<ul><li>$u'u^n$ ($n\neq-1$) a pour primitive $\dfrac{u^{n+1}}{n+1}$ ;</li><li>$\dfrac{u'}{u}$ a pour primitive $\ln u$ (si $u&gt;0$) ;</li><li>$u'e^u$ a pour primitive $e^u$ ;</li><li>$\dfrac{u'}{\sqrt u}$ a pour primitive $2\sqrt u$ (si $u&gt;0$) ;</li><li>$u'\cos u$ a pour primitive $\sin u$ ; $u'\sin u$ a pour primitive $-\cos u$.</li></ul></div>
+<p>Les primitives sont linéaires : $F+G$ est une primitive de $f+g$ et $kF$ une primitive de $kf$.</p>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=x\,e^{x^2}$ : on écrit $f=\dfrac12\times2x\,e^{x^2}=\dfrac12u'e^u$ avec $u=x^2$. Une primitive est $F(x)=\dfrac12e^{x^2}$.</p></div>
+
+<h2>3. L’équation $y'=ay$</h2>
+<div class="thm"><p><b>Théorème.</b> Soit $a\in\mathbb{R}$. Les solutions sur $\mathbb{R}$ de l’équation différentielle $y'=ay$ sont les fonctions $x\mapsto Ce^{ax}$, $C\in\mathbb{R}$. Pour tous réels $x_0$ et $y_0$, il existe une unique solution vérifiant $y(x_0)=y_0$.</p></div>
+
+<h2>4. L’équation $y'=ay+b$</h2>
+<div class="thm"><p><b>Théorème.</b> Soit $a\neq0$ et $b$ réels. Les solutions de $y'=ay+b$ sont les fonctions</p>
+$$x\mapsto Ce^{ax}-\dfrac ba\qquad(C\in\mathbb{R}).$$</div>
+<div class="methode"><p><b>Méthode.</b> (1) Chercher la solution constante $y=-\dfrac ba$ (c’est la solution « d’équilibre ») ; (2) ajouter la solution générale $Ce^{ax}$ de l’équation sans second membre ; (3) déterminer $C$ avec la <b>condition initiale</b> $y(x_0)=y_0$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $y'=3y-6$ : solution constante $y=2$, donc $y(x)=Ce^{3x}+2$. Avec $y(0)=5$ : $C+2=5$, $C=3$ et $y(x)=3e^{3x}+2$.</p></div>
+<div class="remarque"><p><b>Interprétation.</b> Si $a&lt;0$, $e^{ax}\to0$ : la solution tend vers $-\dfrac ba$, l’état d’équilibre (cas du refroidissement ou de la charge d’un condensateur).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Primitives définies à une constante près ; une seule primitive prend une valeur donnée en un point. $y'=ay\iff y=Ce^{ax}$. $y'=ay+b\iff y=Ce^{ax}-\dfrac ba$ ($a\neq0$). On détermine $C$ avec la condition initiale. $u'u^n$, $\dfrac{u'}u$, $u'e^u$ : à reconnaître.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Primitives</h3><p>Déterminer une primitive de chaque fonction sur l’intervalle indiqué.</p><ol><li>$f(x)=3x^2-4x+1$ sur $\mathbb{R}$ ;</li><li>$g(x)=2x(x^2+1)^3$ sur $\mathbb{R}$ ;</li><li>$h(x)=\dfrac1{2x+1}$ sur $\left]-\dfrac12\,;+\infty\right[$ ;</li><li>$k(x)=\cos(2x)$ sur $\mathbb{R}$ ;</li><li>La primitive de $m(x)=x\,e^{x^2}$ qui prend la valeur $1$ en $0$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Équations différentielles</h3><ol><li>Résoudre $y'=-3y$ avec $y(0)=2$.</li><li>Résoudre $y'=2y+6$ avec $y(0)=1$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Refroidissement</h3><p>Une boisson à $90\,^\circ\mathrm C$ est posée dans une pièce à $20\,^\circ\mathrm C$. On admet que sa température $\theta(t)$ (en $^\circ\mathrm C$, $t$ en minutes) vérifie $\theta'(t)=-0{,}1\bigl(\theta(t)-20\bigr)$.</p><ol><li>Montrer que $\theta$ est solution d’une équation du type $y'=ay+b$ et donner $a$ et $b$.</li><li>Déterminer $\theta(t)$ sachant que $\theta(0)=90$.</li><li>Quelle est la limite de $\theta$ en $+\infty$ ? L’interpréter.</li><li>Au bout de combien de temps la boisson atteint-elle $40\,^\circ\mathrm C$ ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">$u'u^n$ a pour primitive $\dfrac{u^{n+1}}{n+1}$ ; $\dfrac{u'}{u}$ a pour primitive $\ln u$ (si $u&gt;0$).</li>
+<li data-sec="2">$u'e^u$ a pour primitive $e^u$ ; $u'\cos u$ a pour primitive $\sin u$.</li>
+<li data-sec="2">Linéarité : une constante se reporte devant la primitive ; pour $\cos(ax+b)$, il faut un facteur $\dfrac1a$.</li>
+<li data-sec="1">Primitives à une constante près : une condition $F(x_0)=y_0$ détermine la constante.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $F(x)=x^3-2x^2+x$.</p><p>2. $g=u'u^3$ avec $u=x^2+1$ : $G(x)=\dfrac{(x^2+1)^4}4$.</p><p>3. $h=\dfrac12\times\dfrac{2}{2x+1}=\dfrac12\dfrac{u'}u$ avec $u=2x+1&gt;0$ : $H(x)=\dfrac12\ln(2x+1)$.</p><p>4. $K(x)=\dfrac12\sin(2x)$ (dérivée : $\dfrac12\times2\cos2x$).</p><p>5. Les primitives de $m$ sont $\dfrac12e^{x^2}+C$. La condition $M(0)=1$ donne $\dfrac12+C=1$, donc $C=\dfrac12$ : $M(x)=\dfrac12e^{x^2}+\dfrac12$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">$y'=ay$ : les solutions sont $y=Ce^{ax}$.</li>
+<li data-sec="3">Condition initiale $y(x_0)=y_0$ : elle détermine la constante $C$.</li>
+<li data-sec="4">$y'=ay+b$ avec $a\neq0$ : à $Ce^{ax}$, on ajoute la solution constante $-\dfrac ba$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $y=Ce^{-3x}$ ; $y(0)=C=2$, donc $y(x)=2e^{-3x}$.</p><p>2. Solution constante : $0=2y+6\Rightarrow y=-3$. Solutions : $y(x)=Ce^{2x}-3$. $y(0)=C-3=1$ donne $C=4$ : $y(x)=4e^{2x}-3$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Reconnaître $y'=ay+b$ : développer le second membre pour lire $a$ et $b$.</li>
+<li data-sec="4">Méthode en trois temps : solution constante, ajout de $Ce^{ax}$, puis condition initiale.</li>
+<li data-sec="4">Si $a&lt;0$, $e^{ax}\to0$ : la solution tend vers $-\dfrac ba$ (état d’équilibre).</li>
+<li data-fiche="05-logarithme-neperien" data-sec="4">Résoudre $e^{ax}=k$ avec $k&gt;0$ : $ax=\ln k$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $\theta'=-0{,}1\theta+2$ : c’est $y'=ay+b$ avec $a=-0{,}1$ et $b=2$.</p><p>2. Solution constante : $-\dfrac ba=-\dfrac{2}{-0{,}1}=20$. Donc $\theta(t)=Ce^{-0{,}1t}+20$. Avec $\theta(0)=C+20=90$ : $C=70$ et $\theta(t)=70e^{-0{,}1t}+20$.</p><p>3. $e^{-0{,}1t}\to0$ donc $\theta(t)\to20$ : la boisson tend vers la température de la pièce.</p><p>4. $\theta(t)=40\iff70e^{-0{,}1t}=20\iff e^{-0{,}1t}=\dfrac27\iff-0{,}1t=\ln\dfrac27\iff t=10\ln\dfrac72\approx12{,}5$. La boisson atteint $40\,^\circ\mathrm C$ en environ <b>12,5 minutes</b>.</p></div>
+</section>

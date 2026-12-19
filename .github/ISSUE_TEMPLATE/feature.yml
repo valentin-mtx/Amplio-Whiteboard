@@ -1,0 +1,32 @@
+name: "Idée de fonctionnalité / Feature idea"
+description: "Proposer une amélioration pour Amplio. Suggest an improvement for Amplio."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Décrivez le besoin pédagogique avant la solution. Describe the teaching need before the solution."
+  - type: textarea
+    id: need
+    attributes:
+      label: "Besoin pédagogique / Teaching need"
+      description: "Quelle situation de cours est concernée ? What lesson situation does this concern?"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposition / Proposal"
+      description: "Comment cela pourrait-il fonctionner ? How could it work?"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives envisagées / Alternatives considered"
+  - type: checkboxes
+    id: local
+    attributes:
+      label: "Compatibilité / Compatibility"
+      options:
+        - label: "Cette idée respecte le fonctionnement local, sans serveur / This idea respects local operation, without a server"
+          required: true

@@ -1,0 +1,54 @@
+<h1>Variation exponentielle : suites géométriques et fonctions exponentielles</h1>
+<p class="intro">Une population qui augmente de $20\,\%$ chaque heure, un véhicule qui perd $15\,\%$ de sa valeur chaque année : quand une grandeur est multipliée par le même facteur à chaque étape, on parle de variation exponentielle.</p>
+
+<h2>1. Suites géométriques</h2>
+<div class="def"><p><b>Définition.</b> Une suite $u$ est <b>géométrique</b> de raison $q$ si l’on passe d’un terme au suivant en multipliant toujours par le même nombre $q$ :
+$$u(n+1)=q\times u(n)\quad\text{pour tout entier } n.$$</p></div>
+<div class="prop"><p><b>Propriété (terme général).</b> Si $u$ est géométrique de raison $q$ et de premier terme $u(0)$ :
+$$u(n)=u(0)\times q^n.$$</p></div>
+<div class="exemple"><p><b>Exemple.</b> $u(0)=200$ et $q=1{,}5$ : $u(1)=300$, $u(2)=450$, et $u(n)=200\times1{,}5^n$.</p></div>
+<div class="prop"><p><b>Lien avec les évolutions.</b> Une évolution de $t\,\%$ par étape correspond à la raison $q=1+\dfrac{t}{100}$ (coefficient multiplicateur). Pour $u(0)>0$ : si $q>1$, la suite est <b>croissante</b> ; si $0<q<1$, elle est <b>décroissante</b> ; si $q=1$, elle est constante.</p></div>
+<div class="remarque"><p><b>Comparaison.</b> Une suite arithmétique ajoute le même nombre (points alignés) ; une suite géométrique multiplie par le même nombre (croissance de plus en plus rapide si $q>1$, ralentissement si $0<q<1$).</p></div>
+
+<h2>2. Puissances</h2>
+<div class="formule"><p><b>Rappels.</b> Pour $a>0$ et des entiers (ou réels) $x$, $y$ :</p>
+$$a^{x+y}=a^x\times a^y\qquad a^{-x}=\frac{1}{a^x}\qquad (a^x)^y=a^{xy}\qquad a^0=1.$$</div>
+<div class="exemple"><p><b>Exemple.</b> $2^5=32$ ; $2^{-2}=\dfrac14$ ; $10^3\times10^{-5}=10^{-2}=0{,}01$.</p></div>
+
+<h2>3. Fonctions exponentielles de base $a$</h2>
+<div class="def"><p><b>Définition.</b> Soit $a$ un réel strictement positif, $a\neq1$. La <b>fonction exponentielle de base $a$</b> est $f(x)=a^x$, définie sur $\mathbb{R}$. Elle prolonge la suite $u(n)=a^n$ à tous les réels.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour tout réel $x$ : $a^x>0$ ; $f(0)=1$ ; $f(x+y)=f(x)f(y)$.</p>
+<ul><li>Si $a>1$ : $f$ est <b>strictement croissante</b> (croissance exponentielle).</li><li>Si $0<a<1$ : $f$ est <b>strictement décroissante</b> (décroissance exponentielle).</li></ul></div>
+<figure><svg viewBox="0 0 220 130" width="220"><line x1="10" y1="110" x2="212" y2="110" stroke="#111"/><line x1="100" y1="5" x2="100" y2="124" stroke="#111"/><path d="M 20 108 Q 90 104 130 80 T 200 10" fill="none" stroke="#c8102e" stroke-width="2"/><path d="M 20 12 Q 70 80 110 104 T 200 109" fill="none" stroke="#111" stroke-width="2"/><circle cx="100" cy="90" r="3" fill="#111"/><text x="166" y="22" font-size="11" fill="#c8102e">a &gt; 1</text><text x="30" y="30" font-size="11">0 &lt; a &lt; 1</text></svg><figcaption>Les deux courbes passent par le point (0 ; 1) et restent au-dessus de l’axe des abscisses.</figcaption></figure>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=0{,}85^x$ est décroissante car $0<0{,}85<1$ ; $g(x)=1{,}2^x$ est croissante. Pour toute fonction exponentielle, $f(x+1)=a\times f(x)$ : c’est le comportement d’une suite géométrique de raison $a$.</p></div>
+<div class="methode"><p><b>Méthode : chercher un seuil.</b> Pour trouver à partir de quelle étape $u(n)$ dépasse (ou passe sous) une valeur, on calcule les termes successifs (calculatrice, tableur) jusqu’à franchir le seuil ; la monotonie de la suite garantit que le seuil reste dépassé ensuite.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Suite géométrique : $u(n+1)=q\,u(n)$ et $u(n)=u(0)\,q^n$ ; $q=1+\dfrac{t}{100}$ pour une évolution de $t\,\%$. Fonction $a^x$ : $a^0=1$, $a^{x+y}=a^xa^y$, $a^{-x}=\dfrac{1}{a^x}$ ; croissante si $a>1$, décroissante si $0<a<1$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Automatismes</h3><ol><li>Une suite géométrique a pour premier terme $u(0)=200$ et pour raison $1{,}5$. Calculer $u(1)$, $u(2)$, $u(3)$ et donner $u(n)$.</li><li>Calculer sans calculatrice : $2^5$, $2^{-3}$, $10^3\times10^{-5}$.</li><li>Quelle est la raison d’une suite qui subit une baisse de $20\,\%$ à chaque étape ?</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Bactéries</h3><p>Une culture contient $1\,000$ bactéries à l’instant initial. Leur nombre augmente de $20\,\%$ chaque heure. On note $u(n)$ le nombre de bactéries après $n$ heures.</p><ol><li>Montrer que $u$ est une suite géométrique et exprimer $u(n)$.</li><li>Calculer $u(3)$ puis $u(5)$ (arrondi à l’unité).</li><li>Au bout de combien d’heures le nombre de bactéries dépasse-t-il $2\,000$ ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Décote d’une voiture</h3><p>Une voiture neuve vaut $20\,000$ € et perd $15\,\%$ de sa valeur chaque année. On note $v(n)$ sa valeur après $n$ années.</p><ol><li>Exprimer $v(n)$ et calculer $v(1)$, $v(2)$, $v(3)$.</li><li>Préciser le sens de variation de la fonction $f(x)=0{,}85^x$ et en déduire celui de $v$.</li><li>Au bout de combien d’années la voiture vaut-elle moins de la moitié de son prix neuf ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Suite géométrique : $u(n+1)=q\,u(n)$ et terme général $u(n)=u(0)\times q^n$.</li>
+<li data-sec="2">Puissances : $a^0=1$, $a^{-x}=\dfrac{1}{a^x}$, $a^{x+y}=a^x\times a^y$.</li>
+<li data-sec="1">Évolution de $t\,\%$ par étape : raison $q=1+\dfrac{t}{100}$ pour une hausse, $q=1-\dfrac{t}{100}$ pour une baisse.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$u(1)=200\times1{,}5=300$ ; $u(2)=300\times1{,}5=450$ ; $u(3)=450\times1{,}5=675$ ; $u(n)=200\times1{,}5^n$.</li><li>$2^5=32$ ; $2^{-3}=\dfrac{1}{2^3}=\dfrac18=0{,}125$ ; $10^3\times10^{-5}=10^{-2}=0{,}01$.</li><li>Une baisse de $20\,\%$ correspond à $q=1-0{,}2=0{,}8$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Hausse de $t\,\%$ par étape : raison $q=1+\dfrac{t}{100}$ ; la suite est géométrique de premier terme $u(0)$.</li>
+<li data-sec="1">Terme général : $u(n)=u(0)\times q^n$.</li>
+<li data-sec="3">Seuil : calculer les termes successifs jusqu’à franchir la valeur ; la monotonie garantit que le seuil reste franchi ensuite.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>Une hausse de $20\,\%$ revient à multiplier par $1{,}2$ : $u(n+1)=1{,}2\,u(n)$. La suite est géométrique de raison $1{,}2$ et de premier terme $1\,000$ : $u(n)=1\,000\times1{,}2^n$.</li><li>$u(3)=1\,000\times1{,}728=1\,728$. $u(5)=1\,000\times1{,}2^5=1\,000\times2{,}48832\approx2\,488$.</li><li>$u(3)=1\,728<2\,000$ et $u(4)=1\,000\times2{,}0736=2\,073{,}6>2\,000$. Comme $q>1$, la suite est croissante : le seuil est dépassé dès <b>4 heures</b>.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Baisse de $t\,\%$ par an : raison $q=1-\dfrac{t}{100}$ ; terme général $v(n)=v(0)\times q^n$.</li>
+<li data-sec="1">Sens de variation d’une suite géométrique de premier terme positif : croissante si $q&gt;1$, décroissante si $0&lt;q&lt;1$.</li>
+<li data-sec="3">Fonction $a^x$ : strictement décroissante si $0&lt;a&lt;1$, strictement croissante si $a&gt;1$.</li>
+<li data-sec="3">Seuil (moitié d’une valeur) : comparer $v(n)$ à la valeur seuil par calculs successifs.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Une baisse de $15\,\%$ correspond à $q=0{,}85$ : $v(n)=20\,000\times0{,}85^n$. Alors $v(1)=17\,000$ ; $v(2)=17\,000\times0{,}85=14\,450$ ; $v(3)=14\,450\times0{,}85=12\,282{,}5$.</li><li>Comme $0<0{,}85<1$, $f(x)=0{,}85^x$ est strictement décroissante ; la suite $v$ (de premier terme positif) est donc <b>strictement décroissante</b>.</li><li>Il faut $v(n)<10\,000$, soit $0{,}85^n<0{,}5$. $0{,}85^4=0{,}52200625$ donne $v(4)\approx10\,440{,}1$ (encore supérieur à $10\,000$) ; $0{,}85^5\approx0{,}4437$ donne $v(5)\approx8\,874{,}1<10\,000$. La voiture vaut moins de la moitié de son prix neuf <b>au bout de 5 ans</b>.</li></ol></div>
+</section>

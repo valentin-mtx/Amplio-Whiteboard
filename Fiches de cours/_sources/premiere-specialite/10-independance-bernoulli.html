@@ -1,0 +1,60 @@
+<h1>Indépendance et épreuves de Bernoulli</h1>
+<p class="intro">Deux événements sont indépendants quand savoir que l’un se réalise ne change pas la probabilité de l’autre. Cette idée permet de calculer simplement les probabilités de répétitions (lancers de pièce, tirs, questions à choix multiples).</p>
+
+<h2>1. Événements indépendants</h2>
+<div class="def"><p><b>Définition.</b> Deux événements $A$ et $B$ sont <b>indépendants</b> si $P(A\cap B)=P(A)\times P(B)$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Si $P(A)\neq0$ : $A$ et $B$ sont indépendants $\iff P_A(B)=P(B)$. Si $A$ et $B$ sont indépendants, alors $A$ et $\overline B$, $\overline A$ et $B$, $\overline A$ et $\overline B$ le sont aussi.</p></div>
+<div class="remarque"><p><b>Attention.</b> « Indépendants » n’est pas « incompatibles ». Deux événements incompatibles de probabilités non nulles sont au contraire dépendants ($P(A\cap B)=0\neq P(A)P(B)$).</p></div>
+<div class="exemple"><p><b>Exemple.</b> Dé équilibré à 6 faces, $A$ : « pair », $B$ : « au moins 5 ». $P(A)=\dfrac12$, $P(B)=\dfrac13$, $A\cap B=\{6\}$ donc $P(A\cap B)=\dfrac16=\dfrac12\times\dfrac13$ : indépendants.</p></div>
+
+<h2>2. Succession de deux épreuves indépendantes</h2>
+<div class="prop"><p><b>Propriété.</b> Si deux épreuves sont <b>indépendantes</b>, la probabilité d’un résultat « $a$ puis $b$ » est le produit des probabilités : $P(a\text{ puis }b)=P(a)\times P(b)$. Dans l’arbre, les probabilités de la seconde épreuve ne dépendent pas de la branche choisie à la première.</p></div>
+<div class="exemple"><p><b>Exemple.</b> On lance deux fois un dé : $P(\text{deux }6)=\dfrac16\times\dfrac16=\dfrac1{36}$. On tire deux cartes <i>avec remise</i> : les tirages sont indépendants ; <i>sans remise</i>, ils ne le sont pas.</p></div>
+
+<h2>3. Épreuve et schéma de Bernoulli</h2>
+<div class="def"><p><b>Épreuve de Bernoulli.</b> C’est une expérience à deux issues : le <b>succès</b> $S$ de probabilité $p$ et l’<b>échec</b> $\overline S$ de probabilité $1-p$. $p$ est son paramètre.</p></div>
+<div class="def"><p><b>Schéma de Bernoulli.</b> Répéter $n$ fois, de façon <b>indépendante</b>, la même épreuve de Bernoulli de paramètre $p$ (en première, $n\leqslant4$). Soit $X$ le nombre de succès.</p></div>
+<div class="prop"><p><b>Probabilités.</b> Un résultat comportant $k$ succès et $n-k$ échecs a pour probabilité $p^k(1-p)^{n-k}$. Donc
+$$P(X=k)=(\text{nombre de chemins à }k\text{ succès})\times p^k(1-p)^{n-k}.$$</p>
+<table><tr><th>$n$</th><th>$k=0$</th><th>$k=1$</th><th>$k=2$</th><th>$k=3$</th><th>$k=4$</th></tr>
+<tr><td>$2$</td><td>$1$</td><td>$2$</td><td>$1$</td><td></td><td></td></tr>
+<tr><td>$3$</td><td>$1$</td><td>$3$</td><td>$3$</td><td>$1$</td><td></td></tr>
+<tr><td>$4$</td><td>$1$</td><td>$4$</td><td>$6$</td><td>$4$</td><td>$1$</td></tr></table>
+<p>Ces nombres se lisent dans l’arbre en comptant les chemins qui mènent à $k$ succès.</p></div>
+<div class="methode"><p><b>Méthode.</b> « Au moins un succès » : passer par l’événement contraire « aucun succès » : $P(X\geqslant1)=1-(1-p)^n$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $A$, $B$ indépendants $\iff P(A\cap B)=P(A)P(B)$. Épreuves indépendantes : on multiplie. Bernoulli : $P(X=k)=(\text{chemins})\times p^k(1-p)^{n-k}$ ; chemins : $n=3\to1,3,3,1$ ; $n=4\to1,4,6,4,1$. $P(X\geqslant1)=1-(1-p)^n$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Indépendance</h3><p>On lance un dé équilibré. $A$ : « le résultat est pair », $B$ : « le résultat est au moins 4 ». Les événements $A$ et $B$ sont-ils indépendants ? Même question avec $C$ : « le résultat est au moins 5 ».</p></div>
+<div class="exercice"><h3>Exercice 2 · Deux tirs</h3><p>Un basketteur réussit un tir avec la probabilité $0{,}7$. Il effectue deux tirs indépendants. Calculer la probabilité de réussir les deux tirs, d’en réussir exactement un, d’en réussir au moins un.</p></div>
+<div class="exercice"><h3>Exercice 3 · QCM au hasard</h3><p>Un QCM comporte 4 questions, chacune avec 4 réponses dont une seule est correcte. Un élève répond au hasard. Soit $X$ le nombre de bonnes réponses. 1) Justifier qu’il s’agit d’un schéma de Bernoulli. 2) Donner la loi de $X$. 3) Calculer la probabilité d’avoir au moins deux bonnes réponses.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Indépendance : $A$ et $B$ sont indépendants si $P(A\cap B)=P(A)\times P(B)$.</li>
+<li data-sec="1">Si $P(A)\neq0$ : $A$ et $B$ indépendants $\iff P_A(B)=P(B)$.</li>
+<li data-sec="1">Incompatible ne signifie pas indépendant : ne pas confondre les deux notions.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$P(A)=\dfrac12$, $P(B)=\dfrac12$. $A\cap B=\{4\,;\,6\}$ donc $P(A\cap B)=\dfrac13\neq\dfrac14=P(A)P(B)$ : <b>non indépendants</b>.</p>
+<p>$P(C)=\dfrac13$ et $A\cap C=\{6\}$ : $P(A\cap C)=\dfrac16=\dfrac12\times\dfrac13=P(A)P(C)$ : <b>indépendants</b>.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Deux épreuves indépendantes : $P(a\text{ puis }b)=P(a)\times P(b)$.</li>
+<li data-sec="3">Schéma de Bernoulli : chaque chemin à $k$ succès a pour probabilité $p^k(1-p)^{n-k}$.</li>
+<li data-sec="3">Nombre de chemins à $k$ succès : lire le tableau des coefficients ($n=2$ : $1,2,1$).</li>
+<li data-sec="3">Au moins un succès : $P(X\geqslant1)=1-(1-p)^n$ (événement contraire).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>Deux tirs réussis : $0{,}7\times0{,}7=0{,}49$. Exactement un : réussir-puis-rater ou rater-puis-réussir : $2\times0{,}7\times0{,}3=0{,}42$. Au moins un : $1-P(\text{aucun})=1-0{,}3^2=1-0{,}09=0{,}91$. (Contrôle : $0{,}49+0{,}42=0{,}91$.)</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-fiche="11-variables-aleatoires" data-sec="1">Loi d’une variable : tableau des valeurs et de leurs probabilités.</li>
+<li data-sec="3">Schéma de Bernoulli : $n$ épreuves indépendantes de même paramètre $p$ ; $P(X=k)$ est le nombre de chemins $\times\,p^k(1-p)^{n-k}$.</li>
+<li data-sec="3">« Au moins deux » : passer par le contraire, $1-P(X=0)-P(X=1)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) Chaque question est une épreuve de Bernoulli (succès = bonne réponse, $p=\dfrac14$), les réponses au hasard étant indépendantes : on répète $4$ fois la même épreuve, donc $X$ compte les succès d’un schéma de Bernoulli avec $n=4$ et $p=\dfrac14$.</p>
+<p>2) Avec les nombres de chemins $1,4,6,4,1$ : $P(X=0)=\left(\dfrac34\right)^4=\dfrac{81}{256}$ ; $P(X=1)=4\times\dfrac14\times\left(\dfrac34\right)^3=\dfrac{108}{256}$ ; $P(X=2)=6\times\dfrac1{16}\times\dfrac9{16}=\dfrac{54}{256}$ ; $P(X=3)=4\times\dfrac1{64}\times\dfrac34=\dfrac{12}{256}$ ; $P(X=4)=\dfrac1{256}$. La somme fait bien $\dfrac{256}{256}=1$.</p>
+<p>3) $P(X\geqslant2)=\dfrac{54+12+1}{256}=\dfrac{67}{256}\approx0{,}262$. (Ou $1-\dfrac{81+108}{256}=\dfrac{67}{256}$.)</p></div>
+</section>

@@ -1,0 +1,119 @@
+# Installateurs du logiciel de bureau pour Windows (.exe), macOS (.dmg) et Linux (.AppImage), puis test de chacun.
+# Se lance à la main (onglet Actions) ou à l’envoi d’une étiquette de version (v3.3.0, etc.).
+# - Chaque installateur reçoit une attestation de provenance (actions/attest) : n’importe qui peut vérifier qu’il a
+#   été fabriqué ici, depuis ce code, avec  gh attestation verify <fichier> --repo <propriétaire>/<dépôt>
+# - Avec une étiquette de version, une release en brouillon est créée avec les installateurs et leurs SHA-256 :
+#   la relire, y joindre Fiches-de-cours-<version>.zip, puis la publier.
+# - Variable du dépôt AMPLIO_SANS_MODELE = 1 : installateurs sans les poids du modèle (voir docs/SIGNATURE.md).
+# - Signature Windows facultative, voir docs/SIGNATURE.md : SignPath (variables SIGNPATH_ORGANIZATION_ID,
+#   SIGNPATH_PROJECT_SLUG, SIGNPATH_POLICY_SLUG, secret SIGNPATH_API_TOKEN) ou certificat (secrets WIN_CSC_LINK,
+#   WIN_CSC_KEY_PASSWORD).
+name: Installateurs
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            ext: exe
+          - os: macos-latest
+            ext: dmg
+          - os: ubuntu-latest
+            ext: AppImage
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: false
+      AMPLIO_SANS_MODELE: ${{ vars.AMPLIO_SANS_MODELE }}
+      HAS_WIN_CERT: ${{ secrets.WIN_CSC_LINK != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tests/recognition.cjs
+      - run: node tools/release.cjs --check
+      - name: Certificat de signature (seulement si les secrets existent)
+        if: runner.os == 'Windows' && env.HAS_WIN_CERT == 'true'
+        shell: bash
+        run: |
+          echo "CSC_LINK=${{ secrets.WIN_CSC_LINK }}" >> "$GITHUB_ENV"
+          echo "CSC_KEY_PASSWORD=${{ secrets.WIN_CSC_KEY_PASSWORD }}" >> "$GITHUB_ENV"
+      - name: Installateur (télécharge le modèle et vérifie son SHA-256, tools/modele.json)
+        run: node tools/desktop.cjs
+      - name: Test du logiciel construit (Windows, macOS)
+        if: runner.os != 'Linux'
+        run: node tests/desktop.mjs built
+      - name: Test du logiciel construit (Linux, écran virtuel)
+        if: runner.os == 'Linux'
+        run: |
+          command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb)
+          xvfb-run -a node tests/desktop.mjs built
+
+      # Signature par SignPath Foundation, une fois le projet accepté (signpath.org) : le setup non signé part chez
+      # SignPath, le mainteneur approuve la demande, le setup signé revient et remplace l’original.
+      - name: Setup non signé, pour SignPath
+        id: unsigned
+        if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned-windows
+          path: desktop/out/Amplio-Setup-*.exe
+          if-no-files-found: error
+      - name: Signature SignPath
+        if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: desktop/out/signed
+      - name: Setup signé à la place de l’original
+        if: runner.os == 'Windows' && vars.SIGNPATH_ORGANIZATION_ID != ''
+        shell: bash
+        run: cp -f desktop/out/signed/*.exe desktop/out/
+
+      - name: Attestation de provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: desktop/out/Amplio-*.${{ matrix.ext }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: amplio-${{ matrix.os }}
+          path: desktop/out/Amplio-*.${{ matrix.ext }}
+          if-no-files-found: error
+
+  # Étiquette de version : release en brouillon (rien n’est publié sans le mainteneur).
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release en brouillon avec les installateurs et leurs SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh run download "${{ github.run_id }}" -p 'amplio-*' -D files
+          mkdir upload && find files -type f -exec mv {} upload/ \;
+          (cd upload && sha256sum * > SHA256SUMS.txt)
+          node -e "const v=process.env.TAG.slice(1),s=require('fs').readFileSync('CHANGELOG.md','utf8'),i=s.indexOf('## ['+v+']');if(i<0)throw Error('CHANGELOG: no section '+v);const j=s.indexOf('\n## [',i+1);require('fs').writeFileSync('notes.md',s.slice(i,j<0?undefined:j).split('\n').slice(1).join('\n').trim()+'\n')"
+          gh release create "$TAG" --draft --verify-tag --title "Amplio ${TAG#v}" --notes-file notes.md upload/*

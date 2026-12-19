@@ -1,0 +1,57 @@
+<h1>Primitives et calcul intégral</h1>
+<p class="intro">Dériver donne une vitesse de variation ; faire le chemin inverse (primitiver) permet de retrouver une quantité à partir de sa variation, et l’intégrale calcule un cumul : aire sous une courbe, coût total, distance parcourue.</p>
+
+<h2>1. Primitives</h2>
+<div class="def"><p><b>Définition.</b> $F$ est une <b>primitive</b> de $f$ sur un intervalle $I$ si $F$ est dérivable sur $I$ et $F'=f$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Toute fonction continue sur $I$ admet des primitives. Si $F$ en est une, les autres sont $F+C$ avec $C$ constante. Il existe une unique primitive prenant une valeur donnée en un point donné.</p></div>
+<table><tr><th>$f(x)$</th><th>Une primitive $F(x)$</th></tr>
+<tr><td>$k$</td><td>$kx$</td></tr>
+<tr><td>$x^n$ ($n\neq-1$ entier)</td><td>$\dfrac{x^{n+1}}{n+1}$</td></tr>
+<tr><td>$\dfrac1{x^2}$</td><td>$-\dfrac1x$</td></tr>
+<tr><td>$\dfrac1x$ ($x&gt;0$)</td><td>$\ln x$</td></tr>
+<tr><td>$e^x$</td><td>$e^x$</td></tr></table>
+<div class="formule"><p><b>Composées</b> (avec $u$ dérivable) :</p>
+$$u'e^{u}\ \to\ e^{u} \qquad \dfrac{u'}{u}\ (u&gt;0)\ \to\ \ln u \qquad u'u^n\ \to\ \dfrac{u^{n+1}}{n+1} \qquad e^{ax+b}\ \to\ \dfrac1a e^{ax+b}$$</div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=\dfrac{2x}{x^2+1}$ est de la forme $\dfrac{u'}u$ avec $u=x^2+1&gt;0$ : une primitive est $\ln(x^2+1)$.</p></div>
+
+<h2>2. Intégrale</h2>
+<div class="def"><p><b>Définition.</b> Si $f$ est continue sur $[a\,;\,b]$ et $F$ une primitive de $f$ :</p>
+$$\int_a^b f(x)\,dx=\big[F(x)\big]_a^b=F(b)-F(a)$$
+<p>Ce nombre ne dépend pas de la primitive choisie.</p></div>
+<div class="prop"><p><b>Aire.</b> Si $f\geqslant0$ sur $[a\,;\,b]$, $\int_a^b f(x)\,dx$ est l’aire (en unités d’aire) du domaine entre la courbe, l’axe des abscisses et les droites $x=a$, $x=b$. Si $f\leqslant 0$, l’intégrale est l’opposé de l’aire.</p></div>
+
+<h2>3. Propriétés</h2>
+<div class="prop"><p><b>Propriétés.</b></p>
+<ul><li><b>Linéarité</b> : $\int_a^b(f+g)=\int_a^bf+\int_a^bg$ et $\int_a^b kf=k\int_a^bf$.</li><li><b>Chasles</b> : $\int_a^bf+\int_b^cf=\int_a^cf$ ; et $\int_b^af=-\int_a^bf$.</li><li><b>Positivité</b> : si $f\geqslant0$ et $a\leqslant b$, alors $\int_a^bf\geqslant0$. <b>Croissance</b> : si $f\leqslant g$ alors $\int_a^bf\leqslant\int_a^bg$.</li></ul></div>
+<div class="def"><p><b>Valeur moyenne.</b> La valeur moyenne de $f$ sur $[a\,;\,b]$ ($a&lt;b$) est $\mu=\dfrac1{b-a}\displaystyle\int_a^bf(x)\,dx$.</p></div>
+<div class="methode"><p><b>Aire entre deux courbes.</b> Si $f\geqslant g$ sur $[a\,;\,b]$, l’aire entre les courbes est $\int_a^b\big(f(x)-g(x)\big)\,dx$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\int_0^2x^2\,dx=\left[\dfrac{x^3}3\right]_0^2=\dfrac83$ ; la valeur moyenne de $x^2$ sur $[0\,;\,2]$ est $\dfrac12\times\dfrac83=\dfrac43$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $F'=f$ ; $\int_a^bf=F(b)-F(a)$ ; $\int u'e^u=e^u$, $\int\dfrac{u'}u=\ln u$ ; linéarité et Chasles ; valeur moyenne $\dfrac1{b-a}\int_a^bf$ ; aire entre courbes $=\int(f-g)$ avec $f\geqslant g$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Primitives et intégrale</h3><ol><li>Donner une primitive de : (a) $f(x)=3x^2-4x+5$ ; (b) $g(x)=e^{3x}$ ; (c) $h(x)=\dfrac{2x}{x^2+1}$.</li><li>Calculer $\int_0^2(3x^2-4x+5)\,dx$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Calculs d’intégrales et aire</h3><ol><li>Calculer $\int_1^e\dfrac1x\,dx$ et $\int_0^1x\,e^{x^2}\,dx$.</li><li>Les courbes de $f(x)=x$ et $g(x)=x^2$ se coupent en $x=0$ et $x=1$. Calculer l’aire du domaine qu’elles délimitent.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Coût de production</h3><p>Le coût marginal d’une usine (coût d’une unité supplémentaire) est $C_m(q)=6q+20$ euros, où $q$ est le nombre d’unités déjà produites. Le coût fixe est de 100 €.</p><ol><li>Déterminer la fonction coût total $C$ sachant que $C'(q)=C_m(q)$ et $C(0)=100$.</li><li>Calculer le coût de production des unités de la 10<sup>e</sup> à la 20<sup>e</sup>, c’est-à-dire $\int_{10}^{20}C_m(q)\,dq$.</li><li>En déduire le coût marginal moyen sur cet intervalle.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">$e^{ax+b}$ a pour primitive $\dfrac1a\,e^{ax+b}$ ; $\dfrac{u'}{u}$ a pour primitive $\ln u$ (avec $u>0$).</li>
+<li data-sec="2">Intégrale : $\int_a^b f(x)\,dx=F(b)-F(a)$, où $F$ est une primitive de $f$.</li>
+<li data-sec="3">Linéarité : $\int_a^b(f+g)=\int_a^b f+\int_a^b g$ ; une constante multiplicative sort de l’intégrale.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>(a) $F(x)=x^3-2x^2+5x$. (b) $G(x)=\dfrac13e^{3x}$. (c) $h=\dfrac{u'}u$ avec $u=x^2+1&gt;0$ : $H(x)=\ln(x^2+1)$.</li><li>$\int_0^2(3x^2-4x+5)\,dx=\big[x^3-2x^2+5x\big]_0^2=(8-8+10)-0=\mathbf{10}$.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">$\int_a^b f(x)\,dx=F(b)-F(a)$.</li>
+<li data-sec="1">Reconnaître $u'e^{u}$ (primitive $e^{u}$) ou $\dfrac{u'}{u}$ (primitive $\ln u$).</li>
+<li data-sec="3">Aire entre deux courbes : si $f\geqslant g$ sur $[a\,;\,b]$, l’aire vaut $\int_a^b(f-g)\,dx$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$\int_1^e\dfrac1x\,dx=\big[\ln x\big]_1^e=\ln e-\ln1=\mathbf1$. Pour la seconde, $x\,e^{x^2}=\dfrac12\times2x\,e^{x^2}=\dfrac12u'e^u$ avec $u=x^2$ : une primitive est $\dfrac12e^{x^2}$, d’où $\int_0^1xe^{x^2}dx=\dfrac12(e^1-e^0)=\mathbf{\dfrac{e-1}2}\approx0{,}859$.</li><li>Sur $[0\,;\,1]$, $x\geqslant x^2$. Aire $=\int_0^1(x-x^2)\,dx=\left[\dfrac{x^2}2-\dfrac{x^3}3\right]_0^1=\dfrac12-\dfrac13=\mathbf{\dfrac16}$ u.a.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Primitive d’un polynôme : $\int x^n\,dx=\dfrac{x^{n+1}}{n+1}$ ; une primitive est définie à une constante près, que la condition initiale fixe.</li>
+<li data-sec="2">Une intégrale ne dépend pas de la constante : $\int_a^b f=F(b)-F(a)$.</li>
+<li data-sec="3">Valeur moyenne de $f$ sur $[a\,;\,b]$ : $\mu=\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Une primitive de $6q+20$ est $3q^2+20q$, donc $C(q)=3q^2+20q+K$ ; $C(0)=100$ donne $K=100$ : $C(q)=\mathbf{3q^2+20q+100}$.</li><li>$\int_{10}^{20}(6q+20)\,dq=\big[3q^2+20q\big]_{10}^{20}=(1\,200+400)-(300+200)=\mathbf{1\,100}$ €. (Vérification : $C(20)-C(10)=1\,700-600=1\,100$.)</li><li>Valeur moyenne : $\dfrac1{20-10}\times1\,100=\mathbf{110}$ € par unité.</li></ol></div>
+</section>

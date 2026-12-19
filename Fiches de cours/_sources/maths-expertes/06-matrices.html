@@ -1,0 +1,65 @@
+<h1>Calcul matriciel</h1>
+<p class="intro">Une matrice est un tableau de nombres qui permet de traiter d’un seul coup plusieurs équations, plusieurs suites ou plusieurs états. Elle sert à résoudre des systèmes linéaires et à décrire des évolutions.</p>
+
+<h2>1. Définitions</h2>
+<div class="def"><p><b>Définition.</b> Une <b>matrice</b> $A$ de taille $n\times p$ est un tableau de $n$ lignes et $p$ colonnes de nombres $a_{ij}$ (ligne $i$, colonne $j$). Si $n=p$, la matrice est <b>carrée</b> d’ordre $n$. Une matrice à une seule colonne est une <b>matrice colonne</b>, à une seule ligne une <b>matrice ligne</b>.</p>
+<p>La <b>matrice identité</b> $I_n$ est la matrice carrée avec des $1$ sur la diagonale et des $0$ ailleurs. La <b>matrice nulle</b> a tous ses coefficients nuls.</p></div>
+
+<h2>2. Opérations</h2>
+<div class="prop"><p><b>Somme et produit par un réel.</b> Pour des matrices de même taille, $A+B$ s’obtient en additionnant les coefficients de même position ; $\lambda A$ en multipliant chaque coefficient par $\lambda$.</p></div>
+<div class="def"><p><b>Produit.</b> Si $A$ est $n\times p$ et $B$ est $p\times q$ (nombre de colonnes de $A$ = nombre de lignes de $B$), le produit $AB$ est la matrice $n\times q$ de coefficient</p>
+$$(AB)_{ij}=\sum_{k=1}^{p}a_{ik}b_{kj}$$
+<p>(ligne $i$ de $A$ par colonne $j$ de $B$).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}\begin{pmatrix}0&amp;1\\-1&amp;2\end{pmatrix}=\begin{pmatrix}1\times0+2\times(-1)&amp;1\times1+2\times2\\3\times0+4\times(-1)&amp;3\times1+4\times2\end{pmatrix}=\begin{pmatrix}-2&amp;5\\-4&amp;11\end{pmatrix}$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Quand les produits existent :</p>
+<ul><li>$(AB)C=A(BC)$ ; $\ A(B+C)=AB+AC$ ; $\ (A+B)C=AC+BC$ ;</li><li>$AI=IA=A$ ;</li><li><b>en général $AB\neq BA$</b> (le produit n’est pas commutatif) ;</li><li>$AB=0$ n’entraîne pas $A=0$ ou $B=0$.</li></ul>
+<p>Les puissances d’une matrice carrée : $A^0=I$, $A^{n+1}=A^n\times A$. À cause de la non-commutativité, $(A+B)^2=A^2+AB+BA+B^2$ en général.</p></div>
+
+<h2>3. Matrice inverse</h2>
+<div class="def"><p><b>Définition.</b> Une matrice carrée $A$ d’ordre $n$ est <b>inversible</b> s’il existe une matrice $B$ telle que $AB=BA=I_n$. Cette matrice est unique, notée $A^{-1}$.</p></div>
+<div class="thm"><p><b>Théorème (ordre 2).</b> Soit $A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}$ et $\det A=ad-bc$ son <b>déterminant</b>. $A$ est inversible si et seulement si $\det A\neq0$, et alors</p>
+$$A^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}.$$</div>
+<div class="remarque"><p><b>Remarque.</b> Pour l’ordre 3 en cours, on admet l’inversibilité et on utilise la calculatrice ou un système. Si $AB=I$ avec $A,B$ carrées, alors $B=A^{-1}$ (une seule des deux égalités suffit). On peut aussi trouver l’inverse à partir d’une relation du type $A^2+\alpha A+\beta I=0$.</p></div>
+
+<h2>4. Systèmes linéaires</h2>
+<div class="prop"><p><b>Propriété.</b> Un système de $n$ équations à $n$ inconnues s’écrit $AX=B$ avec $X$ la colonne des inconnues. Si $A$ est inversible, il a une <b>unique solution</b> $X=A^{-1}B$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Écrire le système sous forme matricielle, calculer $A^{-1}$ (formule ou calculatrice), puis le produit $A^{-1}B$. Si $A$ n’est pas inversible (déterminant nul), le système n’a aucune solution ou une infinité.</p></div>
+
+<h2>5. Suites de matrices colonnes</h2>
+<div class="prop"><p><b>Propriété.</b> Si $X_{n+1}=AX_n$, alors $X_n=A^nX_0$ pour tout $n$. Si une relation $X_{n+1}=AX_n+C$ admet un point fixe $L$ ($L=AL+C$), alors $X_n-L=A^n(X_0-L)$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $M=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}$ : $M^2=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix}$, et on démontre par récurrence que $M^n=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}$ : si c’est vrai au rang $n$, $M^{n+1}=M^nM=\begin{pmatrix}1&amp;n+1\\0&amp;1\end{pmatrix}$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $(AB)_{ij}=\sum a_{ik}b_{kj}$ ; $AB\neq BA$ en général ; $A^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}$ si $ad-bc\neq0$ ; $AX=B\Rightarrow X=A^{-1}B$ ; $X_{n+1}=AX_n\Rightarrow X_n=A^nX_0$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Opérations</h3><p>On donne $A=\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}$ et $B=\begin{pmatrix}0&amp;1\\-1&amp;2\end{pmatrix}$. Calculer $A+B$, $2A-B$, $AB$ et $BA$. Que constate-t-on ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Inverse et système</h3><p>1. Calculer $\det A$ puis $A^{-1}$.</p><p>2. Résoudre le système $\begin{cases}x+2y=5\\3x+4y=11\end{cases}$ à l’aide de $A^{-1}$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Relation polynomiale et puissances</h3><p>1. Vérifier que $A^2-5A-2I=0$. En déduire que $A$ est inversible et retrouver $A^{-1}$.</p><p>2. Soit $M=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}$. Montrer par récurrence que $M^n=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}$ pour tout $n\in\mathbb{N}$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Somme et produit par un réel : on additionne (ou on multiplie) les coefficients de même position.</li>
+<li data-sec="2">Produit : $(AB)_{ij}=\sum_{k}a_{ik}b_{kj}$, c’est la ligne $i$ de $A$ multipliée par la colonne $j$ de $B$.</li>
+<li data-sec="2">Le produit de matrices n’est pas commutatif : en général $AB\neq BA$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$A+B=\begin{pmatrix}1&amp;3\\2&amp;6\end{pmatrix}$. $2A-B=\begin{pmatrix}2&amp;4\\6&amp;8\end{pmatrix}-\begin{pmatrix}0&amp;1\\-1&amp;2\end{pmatrix}=\begin{pmatrix}2&amp;3\\7&amp;6\end{pmatrix}$.</p>
+<p>$AB=\begin{pmatrix}-2&amp;5\\-4&amp;11\end{pmatrix}$ et $BA=\begin{pmatrix}0\times1+1\times3&amp;0\times2+1\times4\\-1+6&amp;-2+8\end{pmatrix}=\begin{pmatrix}3&amp;4\\5&amp;6\end{pmatrix}$. On constate que $AB\neq BA$ : le produit n’est pas commutatif.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Déterminant d’ordre 2 : $\det A=ad-bc$, et $A$ est inversible si et seulement si $\det A\neq0$.</li>
+<li data-sec="3">Inverse : $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}$.</li>
+<li data-sec="4">Système : $AX=B$ avec $X$ la colonne des inconnues ; si $A$ est inversible, $X=A^{-1}B$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1. $\det A=1\times4-2\times3=-2\neq0$, donc $A$ est inversible et $A^{-1}=\dfrac1{-2}\begin{pmatrix}4&amp;-2\\-3&amp;1\end{pmatrix}=\begin{pmatrix}-2&amp;1\\\tfrac32&amp;-\tfrac12\end{pmatrix}$. (Contrôle : première ligne de $A$ par première colonne : $-2+3=1$ ; par deuxième colonne : $1-1=0$.)</p>
+<p>2. Le système s’écrit $A\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}5\\11\end{pmatrix}$, donc $\begin{pmatrix}x\\y\end{pmatrix}=A^{-1}\begin{pmatrix}5\\11\end{pmatrix}=\begin{pmatrix}-10+11\\7{,}5-5{,}5\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. Vérification : $1+4=5$ et $3+8=11$. Solution : $(1\,;2)$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Si $A^2+\alpha A+\beta I=0$, factoriser : $A(A+\alpha I)=-\beta I$, ce qui donne $A^{-1}=-\dfrac{1}{\beta}(A+\alpha I)$.</li>
+<li data-sec="2">Puissances : $A^{n+1}=A^n\times A$ ; pour $M^n$, raisonner par récurrence (initialisation en $n=0$, puis hérédité avec $M^{n+1}=M^nM$).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. $A^2=\begin{pmatrix}1+6&amp;2+8\\3+12&amp;6+16\end{pmatrix}=\begin{pmatrix}7&amp;10\\15&amp;22\end{pmatrix}$ et $5A=\begin{pmatrix}5&amp;10\\15&amp;20\end{pmatrix}$, donc $A^2-5A=\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}=2I$ : $A^2-5A-2I=0$.</p>
+<p>On en tire $A(A-5I)=2I$, soit $A\times\dfrac12(A-5I)=I$. Donc $A$ est inversible et $A^{-1}=\dfrac12(A-5I)=\dfrac12\begin{pmatrix}-4&amp;2\\3&amp;-1\end{pmatrix}=\begin{pmatrix}-2&amp;1\\\tfrac32&amp;-\tfrac12\end{pmatrix}$, ce qui confirme l’exercice 2.</p>
+<p>2. <i>Initialisation</i> : $M^0=I=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}$, vrai pour $n=0$. <i>Hérédité</i> : si $M^n=\begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}$, alors $M^{n+1}=M^nM=\begin{pmatrix}1&amp;1+n\\0&amp;1\end{pmatrix}$, la propriété est vraie au rang $n+1$. <i>Conclusion</i> : elle est vraie pour tout $n\in\mathbb{N}$.</p></div>
+</section>

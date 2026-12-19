@@ -1,0 +1,13 @@
+{
+  "name": "amplio-lint",
+  "private": true,
+  "description": "Formatter and linter for Amplio's sources (the app itself needs no npm). Run node tools/lint.cjs from the root.",
+  "license": "AGPL-3.0-or-later",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "espree": "^11.2.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
+}

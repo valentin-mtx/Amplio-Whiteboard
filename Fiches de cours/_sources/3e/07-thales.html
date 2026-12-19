@@ -1,0 +1,56 @@
+<h1>Théorème de Thalès et sa réciproque</h1>
+<p class="intro">Le théorème de Thalès relie les longueurs de deux triangles « emboîtés » dès que deux droites sont parallèles. Il permet de calculer des longueurs inaccessibles (hauteur d’un arbre, largeur d’une rivière) et, par sa réciproque, de prouver un parallélisme.</p>
+
+<h2>1. Le théorème de Thalès</h2>
+<div class="thm"><p><b>Théorème de Thalès.</b> Soit $ABC$ un triangle, $M$ un point de la droite $(AB)$ et $N$ un point de la droite $(AC)$. Si les droites $(MN)$ et $(BC)$ sont <b>parallèles</b>, alors :</p>
+$$\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$$</div>
+<figure><svg viewBox="0 0 200 120" width="200"><polygon points="60,10 20,100 160,100" fill="none" stroke="#111" stroke-width="1.5"/><line x1="44" y1="46" x2="100" y2="46" stroke="#c8102e" stroke-width="2"/><text x="56" y="10" font-size="12" fill="#111">A</text><text x="6" y="108" font-size="12" fill="#111">B</text><text x="164" y="108" font-size="12" fill="#111">C</text><text x="28" y="48" font-size="12" fill="#111">M</text><text x="104" y="48" font-size="12" fill="#111">N</text></svg><figcaption>$(MN)\parallel(BC)$ : les rapports des côtés sont égaux.</figcaption></figure>
+<p>Le théorème s’applique aussi dans la configuration « en papillon » (les points $M$ et $N$ de part et d’autre de $A$), avec la même égalité de rapports.</p>
+<div class="methode"><p><b>Méthode de rédaction.</b></p>
+<ol><li>Citer les droites parallèles et les droites sécantes (« Dans le triangle $ABC$, $M\in(AB)$, $N\in(AC)$ et $(MN)\parallel(BC)$ »).</li>
+<li>Écrire : « D’après le théorème de Thalès, $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$ ».</li>
+<li>Remplacer par les valeurs connues et résoudre avec un produit en croix.</li></ol></div>
+<div class="exemple"><p><b>Exemple.</b> $AM=3$, $AB=7{,}5$, $MN=2{,}8$ : $\dfrac{3}{7{,}5}=\dfrac{2{,}8}{BC}$ donc $BC=\dfrac{2{,}8\times7{,}5}{3}=7$.</p></div>
+
+<h2>2. Réciproque</h2>
+<div class="thm"><p><b>Réciproque.</b> Si les points $A$, $M$, $B$ d’une part et $A$, $N$, $C$ d’autre part sont <b>alignés dans le même ordre</b> et si $\dfrac{AM}{AB}=\dfrac{AN}{AC}$, alors les droites $(MN)$ et $(BC)$ sont <b>parallèles</b>.</p></div>
+<div class="methode"><p><b>Méthode.</b> On calcule séparément les deux rapports $\dfrac{AM}{AB}$ et $\dfrac{AN}{AC}$ et on compare. S’ils sont égaux (et l’alignement est dans le même ordre), les droites sont parallèles. S’ils sont différents, <b>les droites ne sont pas parallèles</b> : c’est la contraposée du théorème, sinon les rapports seraient égaux.</p></div>
+<div class="remarque"><p><b>Remarque.</b> Le programme de la rentrée 2028 nomme explicitement la contraposée de Thalès : si les rapports sont différents, les droites ne sont pas parallèles.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Parallèles $\Rightarrow$ rapports égaux : $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$ (Thalès). Rapports égaux + alignement dans le même ordre $\Rightarrow$ parallèles (réciproque). Rapports différents $\Rightarrow$ non parallèles.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculer des longueurs</h3>
+<p>Dans le triangle $ABC$, $M$ est sur $[AB]$ et $N$ sur $[AC]$, avec $(MN)\parallel(BC)$. On donne $AM=3$ cm, $AB=7{,}5$ cm, $AN=4$ cm et $MN=2{,}8$ cm. Calculer $AC$ et $BC$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Parallèles ou non ?</h3>
+<ol><li>$M\in[AB]$ et $N\in[AC]$ avec $AM=4{,}2$ cm, $AB=6$ cm, $AN=3{,}5$ cm, $AC=5$ cm. Les droites $(MN)$ et $(BC)$ sont-elles parallèles ?</li>
+<li>$D\in[AB]$ et $E\in[AC]$ avec $AD=2$ cm, $AB=5$ cm, $AE=3$ cm, $AC=6$ cm. Les droites $(DE)$ et $(BC)$ sont-elles parallèles ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Hauteur d’un arbre</h3>
+<p>À la même heure, un bâton vertical de 1,5 m projette une ombre de 2 m, et un arbre projette une ombre de 12 m. Le bâton et l’arbre sont verticaux et le sol est horizontal.</p>
+<ol><li>Faire un schéma et justifier que les droites utiles sont parallèles.</li>
+<li>Calculer la hauteur de l’arbre.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Théorème de Thalès : si $(MN)\parallel(BC)$, alors $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$.</li>
+<li data-sec="1">Pour calculer une longueur, écrire l’égalité des rapports, remplacer les valeurs connues, puis faire un produit en croix.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>Dans le triangle $ABC$, $M\in(AB)$, $N\in(AC)$ et $(MN)\parallel(BC)$. D’après le théorème de Thalès : $\dfrac{AM}{AB}=\dfrac{AN}{AC}=\dfrac{MN}{BC}$, soit $\dfrac{3}{7{,}5}=\dfrac{4}{AC}=\dfrac{2{,}8}{BC}$.</p>
+<p>$AC=\dfrac{4\times7{,}5}{3}=10$ cm. $BC=\dfrac{2{,}8\times7{,}5}{3}=7$ cm.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Réciproque : si les points sont alignés dans le même ordre et si les deux rapports $\dfrac{AM}{AB}$ et $\dfrac{AN}{AC}$ sont égaux, les droites sont parallèles.</li>
+<li data-sec="2">Contraposée : si les rapports sont différents, les droites ne sont pas parallèles.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<ol><li>$\dfrac{AM}{AB}=\dfrac{4{,}2}{6}=0{,}7$ et $\dfrac{AN}{AC}=\dfrac{3{,}5}{5}=0{,}7$. Les rapports sont égaux et les points sont alignés dans le même ordre ($A$, $M$, $B$ et $A$, $N$, $C$). D’après la réciproque de Thalès, $(MN)\parallel(BC)$.</li>
+<li>$\dfrac{AD}{AB}=\dfrac{2}{5}=0{,}4$ et $\dfrac{AE}{AC}=\dfrac{3}{6}=0{,}5$. Les rapports sont différents : si $(DE)$ était parallèle à $(BC)$, ils seraient égaux (Thalès). Donc $(DE)$ et $(BC)$ <b>ne sont pas parallèles</b>.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="1">Thalès s’applique à deux droites parallèles coupées par deux sécantes qui se croisent en un même point (ici, le sommet de l’ombre).</li>
+<li data-sec="1">Égalité de rapports : $\dfrac{\text{hauteur d’un objet}}{\text{hauteur de l’autre}}=\dfrac{\text{ombre}}{\text{ombre}}$, puis produit en croix.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<ol><li>Les rayons du Soleil sont parallèles. Le bâton et l’arbre sont tous deux perpendiculaires au sol : ils sont parallèles. On obtient deux triangles rectangles emboîtés (sommet au bout de l’ombre) dont les côtés opposés au sommet sont parallèles.</li>
+<li>D’après Thalès : $\dfrac{\text{hauteur bâton}}{\text{hauteur arbre}}=\dfrac{\text{ombre bâton}}{\text{ombre arbre}}$, donc $\dfrac{1{,}5}{h}=\dfrac{2}{12}$ et $h=\dfrac{1{,}5\times12}{2}=9$. L’arbre mesure <b>9 m</b>.</li></ol></div>
+</section>

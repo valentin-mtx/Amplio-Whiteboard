@@ -1,0 +1,69 @@
+<h1>PGCD, Bézout, Gauss, nombres premiers et Fermat</h1>
+<p class="intro">Ces outils servent à simplifier des fractions, résoudre des équations en nombres entiers et calculer de très grandes puissances modulo un nombre premier, comme dans la cryptographie.</p>
+
+<h2>1. PGCD</h2>
+<div class="def"><p><b>Définition.</b> Le <b>PGCD</b> de deux entiers $a$ et $b$ non tous deux nuls est le plus grand entier qui divise à la fois $a$ et $b$. On le note $\mathrm{PGCD}(a\,;b)$. Deux entiers sont <b>premiers entre eux</b> si leur PGCD vaut $1$.</p></div>
+<div class="prop"><p><b>Propriétés.</b></p>
+<ul><li>Les diviseurs communs à $a$ et $b$ sont exactement les diviseurs de leur PGCD.</li><li>Si $a=bq+r$, alors $\mathrm{PGCD}(a\,;b)=\mathrm{PGCD}(b\,;r)$.</li><li>$\mathrm{PGCD}(ka\,;kb)=k\,\mathrm{PGCD}(a\,;b)$ pour $k\geqslant1$.</li><li>$\mathrm{PGCD}(a\,;b)\times\mathrm{PPCM}(a\,;b)=|ab|$.</li></ul></div>
+<div class="methode"><p><b>Algorithme d’Euclide.</b> On effectue des divisions euclidiennes successives : $a=bq_1+r_1$, $b=r_1q_2+r_2$, etc. Le PGCD est le <b>dernier reste non nul</b>.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $252=198\times1+54$ ; $198=54\times3+36$ ; $54=36\times1+18$ ; $36=18\times2+0$. Donc $\mathrm{PGCD}(252\,;198)=18$.</p></div>
+
+<h2>2. Théorème de Bézout</h2>
+<div class="thm"><p><b>Théorème de Bézout.</b> Deux entiers $a$ et $b$ sont premiers entre eux si et seulement si il existe des entiers $u$ et $v$ tels que $au+bv=1$.</p>
+<p>Plus généralement, il existe $u,v$ avec $au+bv=\mathrm{PGCD}(a\,;b)$ (identité de Bézout).</p></div>
+<div class="methode"><p><b>Trouver $u$ et $v$.</b> On remonte l’algorithme d’Euclide en exprimant chaque reste à l’aide des précédents.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $13u+8v=1$ : $13=8+5$, $8=5+3$, $5=3+2$, $3=2+1$. En remontant : $1=3-2=3-(5-3)=2\times3-5=2(8-5)-5=2\times8-3\times5=2\times8-3(13-8)=5\times8-3\times13$. Donc $u=-3$, $v=5$.</p></div>
+<div class="prop"><p><b>Équation $ax+by=c$.</b> Elle a des solutions entières si et seulement si $\mathrm{PGCD}(a\,;b)$ divise $c$. Si $a$ et $b$ sont premiers entre eux et $(x_0,y_0)$ est une solution, les solutions sont $x=x_0+bk$, $y=y_0-ak$, $k\in\mathbb{Z}$.</p></div>
+
+<h2>3. Théorème de Gauss</h2>
+<div class="thm"><p><b>Théorème de Gauss.</b> Si $a\mid bc$ et si $a$ et $b$ sont premiers entre eux, alors $a\mid c$.</p></div>
+<div class="prop"><p><b>Corollaires.</b></p>
+<ul><li>Si $a$ et $b$ sont premiers entre eux et divisent tous deux $n$, alors $ab\mid n$.</li><li>Si $a$ est premier avec $b$ et avec $c$, il est premier avec $bc$.</li><li>Si $\mathrm{PGCD}(a\,;n)=1$, on peut simplifier : $ax\equiv ay\ [n]\Rightarrow x\equiv y\ [n]$.</li></ul></div>
+
+<h2>4. Nombres premiers</h2>
+<div class="def"><p><b>Définition.</b> Un entier $p\geqslant2$ est <b>premier</b> s’il n’a que deux diviseurs positifs : $1$ et $p$.</p></div>
+<div class="thm"><p><b>Théorèmes.</b></p>
+<ul><li>Tout entier $n\geqslant2$ a un diviseur premier. Si $n$ n’est pas premier, il a un diviseur premier $\leqslant\sqrt n$ : pour tester un nombre, il suffit d’essayer les premiers jusqu’à $\sqrt n$.</li><li>Il existe une infinité de nombres premiers.</li><li><b>Décomposition en facteurs premiers.</b> Tout entier $n\geqslant2$ s’écrit de façon unique (à l’ordre près) $n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}$ avec $p_i$ premiers distincts.</li></ul></div>
+<div class="prop"><p><b>Conséquences.</b> Le nombre de diviseurs positifs de $n$ est $(\alpha_1+1)\cdots(\alpha_k+1)$. Le PGCD s’obtient en prenant les facteurs communs avec le plus petit exposant, le PPCM avec le plus grand. Lemme d’Euclide : si $p$ est premier et $p\mid ab$, alors $p\mid a$ ou $p\mid b$.</p></div>
+
+<h2>5. Petit théorème de Fermat</h2>
+<div class="thm"><p><b>Petit théorème de Fermat.</b> Soit $p$ un nombre premier.</p>
+<ul><li>Pour tout entier $a$ : $a^p\equiv a\ [p]$.</li><li>Si $p$ ne divise pas $a$ : $a^{p-1}\equiv1\ [p]$.</li></ul></div>
+<div class="exemple"><p><b>Exemple.</b> Reste de $2^{100}$ par $13$ : $2^{12}\equiv1\ [13]$ et $100=12\times8+4$, donc $2^{100}\equiv2^4=16\equiv3\ [13]$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Euclide : $\mathrm{PGCD}(a\,;b)=\mathrm{PGCD}(b\,;r)$ ; Bézout : $a\wedge b=1\iff\exists u,v,\ au+bv=1$ ; Gauss : $a\mid bc$ et $a\wedge b=1\Rightarrow a\mid c$ ; $\mathrm{PGCD}\times\mathrm{PPCM}=|ab|$ ; $n=\prod p_i^{\alpha_i}$ a $\prod(\alpha_i+1)$ diviseurs ; Fermat : $p$ premier, $p\nmid a\Rightarrow a^{p-1}\equiv1\ [p]$, et $a^p\equiv a\ [p]$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · PGCD et décomposition</h3><p>1. Calculer $\mathrm{PGCD}(252\,;198)$ avec l’algorithme d’Euclide.</p><p>2. Décomposer $252$ et $198$ en facteurs premiers. Retrouver le PGCD, calculer le PPCM et le nombre de diviseurs de $252$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Équation et Gauss</h3><p>1. Déterminer deux entiers $u$ et $v$ tels que $13u+8v=1$.</p><p>2. Résoudre dans $\mathbb{Z}^2$ : $13x+8y=10$.</p><p>3. Soit $n$ un entier tel que $15$ divise $4n$. Montrer que $15$ divise $n$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Fermat</h3><p>1. Déterminer le reste de la division euclidienne de $2^{100}$ par $13$.</p><p>2. Montrer que pour tout entier $n$, $7$ divise $n^7-n$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Algorithme d’Euclide : divisions successives, le PGCD est le dernier reste non nul.</li>
+<li data-sec="4">Décomposition en facteurs premiers : le PGCD prend les facteurs communs à plus petit exposant, le PPCM ceux à plus grand exposant.</li>
+<li data-sec="1">$\mathrm{PGCD}(a\,;b)\times\mathrm{PPCM}(a\,;b)=|ab|$.</li>
+<li data-sec="4">Nombre de diviseurs positifs de $n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}$ : $(\alpha_1+1)\cdots(\alpha_k+1)$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1. $252=198\times1+54$ ; $198=54\times3+36$ ; $54=36\times1+18$ ; $36=18\times2+0$. Le dernier reste non nul est $18$ : $\mathrm{PGCD}(252\,;198)=18$.</p>
+<p>2. $252=2^2\times3^2\times7$ et $198=2\times3^2\times11$. Facteurs communs : $2^1\times3^2=18$ (cohérent). PPCM $=2^2\times3^2\times7\times11=2772$ ; vérification : $\dfrac{252\times198}{18}=2772$. Nombre de diviseurs de $252$ : $(2+1)(2+1)(1+1)=18$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Pour $au+bv=1$, remonter l’algorithme d’Euclide en exprimant chaque reste à l’aide des précédents ; pour $ax+by=c$, multiplier cette relation par $c$ donne une solution particulière.</li>
+<li data-sec="2">Équation $ax+by=c$ : elle a des solutions entières si $\mathrm{PGCD}(a\,;b)$ divise $c$ ; si $a$ et $b$ sont premiers entre eux, les solutions sont $x=x_0+bk$, $y=y_0-ak$.</li>
+<li data-sec="3">Théorème de Gauss : si $a\mid bc$ et si $a$ et $b$ sont premiers entre eux, alors $a\mid c$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1. D’après l’exemple du cours, $13\times(-3)+8\times5=-39+40=1$ : $u=-3$, $v=5$.</p>
+<p>2. En multipliant par $10$ : $13\times(-30)+8\times50=10$, donc $(-30\,;50)$ est solution. Si $(x,y)$ est solution, par soustraction $13(x+30)=-8(y-50)$, donc $8\mid13(x+30)$. Comme $8$ et $13$ sont premiers entre eux, Gauss donne $8\mid x+30$ : $x=-30+8k$. Alors $y=50-13k$. Réciproquement ces couples conviennent. Solutions : $(-30+8k\,;\,50-13k)$, $k\in\mathbb{Z}$.</p>
+<p>3. $15\mid4n$ et $\mathrm{PGCD}(15\,;4)=1$ ($15=3\times5$). D’après Gauss, $15\mid n$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="5">Petit théorème de Fermat : si $p$ est premier et $p\nmid a$, alors $a^{p-1}\equiv1\ [p]$.</li>
+<li data-sec="5">Réduire l’exposant modulo $p-1$ : si $k=q(p-1)+r$, alors $a^k\equiv a^r\ [p]$ (pour $p\nmid a$).</li>
+<li data-sec="5">Pour tout entier $a$ : $a^p\equiv a\ [p]$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. $13$ est premier et ne divise pas $2$, donc $2^{12}\equiv1\ [13]$ (contrôle : $2^{12}=4096=13\times315+1$). Or $100=12\times8+4$, donc $2^{100}=(2^{12})^8\times2^4\equiv16\equiv3\ [13]$. Le reste est $3$.</p>
+<p>2. $7$ est premier. D’après le petit théorème de Fermat, $n^7\equiv n\ [7]$ pour tout entier $n$ (que $7$ divise $n$ ou non : si $7\mid n$ les deux membres sont $\equiv0$). Donc $7\mid n^7-n$.</p></div>
+</section>

@@ -1,0 +1,59 @@
+<h1>Suites : modèles discrets et limites</h1>
+<p class="intro">Une suite décrit une grandeur qui évolue pas à pas (année après année, jour après jour) : capital placé, population, stock. Savoir reconnaître une évolution arithmétique ou géométrique permet de prévoir l’avenir du modèle.</p>
+
+<h2>1. Suites définies par récurrence</h2>
+<div class="def"><p><b>Définition.</b> Une <b>suite</b> $(u_n)$ associe à tout entier $n$ un réel $u_n$. Elle peut être donnée par une <b>formule explicite</b> $u_n=f(n)$ ou par une <b>relation de récurrence</b> $u_{n+1}=f(u_n)$ avec un terme initial $u_0$.</p></div>
+<p>Sens de variation : $(u_n)$ est croissante si $u_{n+1}-u_n\geqslant 0$ pour tout $n$, décroissante si $u_{n+1}-u_n\leqslant 0$.</p>
+
+<h2>2. Suites arithmétiques</h2>
+<div class="def"><p><b>Définition.</b> $(u_n)$ est <b>arithmétique de raison $r$</b> si $u_{n+1}=u_n+r$ pour tout $n$ (ajout d’une quantité constante).</p></div>
+<div class="prop"><p><b>Propriétés.</b></p>
+$$u_n=u_0+nr \qquad u_0+u_1+\dots+u_n=(n+1)\,\dfrac{u_0+u_n}{2}$$
+<p>La suite est croissante si $r&gt;0$, décroissante si $r&lt;0$.</p></div>
+
+<h2>3. Suites géométriques</h2>
+<div class="def"><p><b>Définition.</b> $(u_n)$ est <b>géométrique de raison $q$</b> si $u_{n+1}=q\,u_n$ pour tout $n$ (multiplication par un coefficient constant).</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour $q\neq 1$ :</p>
+$$u_n=u_0\,q^n \qquad u_0+u_1+\dots+u_n=u_0\,\dfrac{1-q^{n+1}}{1-q}$$
+</div>
+<div class="remarque"><p><b>Pourcentages.</b> Une hausse de $t\,\%$ correspond à $q=1+\dfrac{t}{100}$ ; une baisse de $t\,\%$ à $q=1-\dfrac{t}{100}$.</p></div>
+
+<h2>4. Limites</h2>
+<div class="prop"><p><b>Limite de $q^n$</b> (pour $u_0&gt;0$).</p>
+<ul><li>Si $q&gt;1$ : $\lim q^n=+\infty$ (croissance sans limite).</li><li>Si $-1&lt;q&lt;1$ : $\lim q^n=0$ (extinction).</li><li>Si $q\leqslant -1$ : pas de limite.</li></ul></div>
+<p>On dit que $(u_n)$ <b>converge</b> vers $\ell$ si $u_n$ se rapproche autant qu’on veut de $\ell$ pour $n$ grand ; sinon elle <b>diverge</b>. Une suite croissante et majorée converge.</p>
+<p>Pour trouver à partir de quand $u_n$ dépasse un seuil, on résout une inéquation (ou on utilise le tableau de valeurs de la calculatrice).</p>
+
+<h2>5. Modèle $u_{n+1}=a\,u_n+b$</h2>
+<p>Ce modèle décrit une évolution en pourcentage <i>plus</i> un apport constant (population avec réintroduction, remboursement d’emprunt).</p>
+<div class="methode"><p><b>Méthode</b> (avec $a\neq 1$).</p>
+<ol><li>Chercher le <b>point fixe</b> $\ell$ : $\ell=a\ell+b$, soit $\ell=\dfrac{b}{1-a}$.</li><li>Poser $v_n=u_n-\ell$ : la suite $(v_n)$ est géométrique de raison $a$ car $v_{n+1}=a\,v_n$.</li><li>En déduire $v_n=v_0\,a^n$ puis $u_n=\ell+(u_0-\ell)\,a^n$.</li><li>Si $-1&lt;a&lt;1$, $(u_n)$ converge vers $\ell$.</li></ol></div>
+<div class="exemple"><p><b>Exemple.</b> $u_0=10$ et $u_{n+1}=0{,}5\,u_n+4$. Point fixe : $\ell=\dfrac{4}{0{,}5}=8$. Alors $u_n=8+2\times0{,}5^n$, qui tend vers $8$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Arithmétique : $u_n=u_0+nr$. Géométrique : $u_n=u_0q^n$, somme $u_0\dfrac{1-q^{n+1}}{1-q}$. $q^n\to 0$ si $|q|&lt;1$, $\to+\infty$ si $q&gt;1$. Pour $u_{n+1}=au_n+b$ : $\ell=\dfrac{b}{1-a}$ et $u_n=\ell+(u_0-\ell)a^n$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Capital placé</h3><p>On place 2 000 € à intérêts composés au taux de 2 % par an. On note $C_n$ le capital après $n$ années.</p><ol><li>Quelle est la nature de $(C_n)$ ? Exprimer $C_n$ en fonction de $n$.</li><li>Calculer le capital après 5 ans (arrondi au centime).</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Évolution d’un salaire</h3><p>Un salarié gagne 1 800 € par mois la première année, puis son salaire mensuel augmente de 45 € chaque année. On note $S_n$ le salaire mensuel l’année $n$ (avec $S_0=1\,800$).</p><ol><li>Exprimer $S_n$ en fonction de $n$.</li><li>Calculer le salaire mensuel de la 10<sup>e</sup> année ($n=9$).</li><li>Calculer la somme des salaires mensuels $S_0+S_1+\dots+S_9$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Peuplement d’un étang</h3><p>Un étang contient 500 poissons. Chaque année, 10 % des poissons disparaissent (pêche, mortalité), puis on réintroduit 60 poissons. On note $u_n$ la population après $n$ années, $u_0=500$.</p><ol><li>Montrer que $u_{n+1}=0{,}9\,u_n+60$ et calculer $u_1$.</li><li>On pose $v_n=u_n-600$. Montrer que $(v_n)$ est géométrique ; en déduire $u_n$.</li><li>Déterminer la limite de $(u_n)$ et interpréter.</li><li>À partir de quelle année la population dépasse-t-elle 550 poissons ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="3">Hausse ou baisse de $t\,\%$ : coefficient multiplicatif $q=1+\dfrac{t}{100}$ (ou $q=1-\dfrac{t}{100}$ pour une baisse).</li>
+<li data-sec="3">Suite géométrique de raison $q$ : $u_n=u_0\,q^n$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>Chaque année le capital est multiplié par $1+\dfrac{2}{100}=1{,}02$ : $(C_n)$ est géométrique de raison $1{,}02$ et de premier terme $C_0=2\,000$. Donc $C_n=2\,000\times1{,}02^n$.</li><li>$C_5=2\,000\times1{,}02^5\approx2\,000\times1{,}10408\approx\mathbf{2\,208{,}16}$ €.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Suite arithmétique de raison $r$ : $u_n=u_0+nr$.</li>
+<li data-sec="2">Somme de termes consécutifs d’une suite arithmétique : $u_0+u_1+\dots+u_n=(n+1)\,\dfrac{u_0+u_n}{2}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>On ajoute 45 chaque année : $(S_n)$ est arithmétique de raison $45$, donc $S_n=1\,800+45n$.</li><li>$S_9=1\,800+45\times9=1\,800+405=\mathbf{2\,205}$ €.</li><li>Il y a 10 termes : $S_0+\dots+S_9=10\times\dfrac{1\,800+2\,205}{2}=10\times2\,002{,}5=\mathbf{20\,025}$ €.</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="5">Modèle $u_{n+1}=a\,u_n+b$ : point fixe $\ell$ défini par $\ell=a\ell+b$, soit $\ell=\dfrac{b}{1-a}$.</li>
+<li data-sec="5">Poser $v_n=u_n-\ell$ : la suite $(v_n)$ est géométrique ; on en déduit $u_n=\ell+(u_0-\ell)\,a^n$.</li>
+<li data-sec="4">Si $-1<q<1$, $q^n\to0$ : la suite converge vers le point fixe.</li>
+<li data-fiche="03-exponentielle-logarithme" data-sec="4">Seuil : résoudre $q^n<s$ ou $q^n>s$ en passant au logarithme ; le sens de l’inégalité s’inverse si $\ln q<0$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>Perdre 10 % revient à multiplier par $0{,}9$, puis on ajoute 60 : $u_{n+1}=0{,}9\,u_n+60$. Ainsi $u_1=0{,}9\times500+60=\mathbf{510}$.</li><li>$v_{n+1}=u_{n+1}-600=0{,}9\,u_n+60-600=0{,}9\,u_n-540=0{,}9\,(u_n-600)=0{,}9\,v_n$. Donc $(v_n)$ est géométrique de raison $0{,}9$, avec $v_0=500-600=-100$. Ainsi $v_n=-100\times0{,}9^n$ et $u_n=600-100\times0{,}9^n$.</li><li>Comme $-1&lt;0{,}9&lt;1$, $0{,}9^n\to0$, donc $u_n\to600$. À long terme la population se stabilise autour de 600 poissons.</li><li>$u_n&gt;550\iff 600-100\times0{,}9^n&gt;550\iff0{,}9^n&lt;0{,}5$. À la calculatrice : $0{,}9^6\approx0{,}531$ et $0{,}9^7\approx0{,}478$. La population dépasse donc 550 poissons à partir de $n=\mathbf{7}$ (après 7 années).</li></ol></div>
+</section>

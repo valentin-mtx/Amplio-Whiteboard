@@ -1,0 +1,62 @@
+<h1>Fonctions affines et tableaux de signes</h1>
+<p class="intro">Une fonction affine modélise une évolution régulière. Savoir étudier son signe permet, avec un tableau de signes, de résoudre des inéquations produit et quotient.</p>
+
+<h2>1. Fonction affine</h2>
+<div class="def"><p><b>Définition.</b> $f(x)=ax+b$ avec $a,b$ réels, définie sur $\mathbb{R}$. $a$ est le <b>coefficient directeur</b>, $b$ l’<b>ordonnée à l’origine</b> ($f(0)=b$). Si $b=0$, $f$ est linéaire ; si $a=0$, $f$ est constante.</p></div>
+<div class="prop"><p><b>Propriété.</b> La courbe est une <b>droite</b>. Pour $x_1\neq x_2$ : $a=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$. Si $a&gt;0$, $f$ est strictement croissante ; si $a&lt;0$, strictement décroissante ; si $a=0$, constante.</p></div>
+<div class="methode"><p><b>Méthode.</b> Connaissant $f(x_1)$ et $f(x_2)$ : on calcule $a$ par le quotient ci-dessus, puis $b=f(x_1)-ax_1$.</p></div>
+
+<h2>2. Signe de $ax+b$</h2>
+<div class="prop"><p><b>Propriété.</b> Pour $a\neq0$, $ax+b$ s’annule en $x_0=-\dfrac ba$ et :</p>
+<table><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-\dfrac ba$</td><td></td><td>$+\infty$</td></tr>
+<tr><th>si $a&gt;0$</th><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr>
+<tr><th>si $a&lt;0$</th><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td></td></tr></table>
+<p>Règle : signe de $a$ à droite de la racine.</p></div>
+
+<h2>3. Produit et quotient</h2>
+<div class="methode"><p><b>Méthode : tableau de signes.</b> 1) Factoriser pour obtenir un produit ou un quotient de facteurs affines ; 2) chercher les valeurs qui annulent chaque facteur et les ranger dans l’ordre croissant ; 3) donner le signe de chaque facteur, ligne par ligne ; 4) appliquer la règle des signes pour la ligne finale ; 5) conclure avec les bons crochets. Pour un quotient, les valeurs qui annulent le dénominateur sont <b>interdites</b> : double barre $\parallel$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Résoudre $\dfrac{2x-4}{x+1}\leqslant0$. Le numérateur s’annule en $2$ (négatif avant, positif après), le dénominateur en $-1$ (valeur interdite).</p>
+<table><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr>
+<tr><th>$2x-4$</th><td></td><td>$-$</td><td>$-$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr>
+<tr><th>$x+1$</th><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td>$+$</td><td>$+$</td><td></td></tr>
+<tr><th>quotient</th><td></td><td>$+$</td><td>$\parallel$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr></table>
+<p>Donc $S=\,]-1\,;\,2]$.</p></div>
+<div class="remarque"><p><b>Inéquation $f(x)&gt;g(x)$.</b> On se ramène à $f(x)-g(x)&gt;0$, on factorise, puis on dresse le tableau de signes. Ne jamais multiplier par une expression dont le signe n’est pas connu.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $f(x)=ax+b$ ; $a=\dfrac{\Delta y}{\Delta x}$ ; $ax+b$ est du signe de $a$ après $-\dfrac ba$ ; tableau de signes = factoriser, racines, signes, règle des signes, double barre pour les valeurs interdites.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Déterminer une fonction affine</h3><p>Déterminer la fonction affine $f$ telle que $f(-1)=7$ et $f(3)=-1$. Donner son sens de variation et la valeur en laquelle elle s’annule.</p></div>
+<div class="exercice"><h3>Exercice 2 · Tableau de signes</h3><p>Dresser le tableau de signes de $(3-x)(2x+4)$, puis résoudre $(3-x)(2x+4)&gt;0$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Inéquation quotient</h3><p>Résoudre dans $\mathbb{R}$ : $\dfrac{x-1}{x+2}\geqslant 2$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Coefficient directeur : $a=\dfrac{f(x_2)-f(x_1)}{x_2-x_1}$ ; ordonnée à l’origine : $b=f(x_1)-a\,x_1$.</li>
+<li data-sec="1">Sens de variation : croissante si $a&gt;0$, décroissante si $a&lt;0$.</li>
+<li data-sec="2">Zéro d’une fonction affine : $ax+b=0\iff x=-\dfrac ba$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$a=\dfrac{-1-7}{3-(-1)}=\dfrac{-8}{4}=-2$ puis $b=f(3)-3a=-1+6=5$ : $f(x)=-2x+5$. Comme $a&lt;0$, $f$ est strictement décroissante. $f(x)=0\iff x=\dfrac52$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Signe de $ax+b$ : du signe de $a$ après la racine $-\dfrac ba$, et du signe contraire avant.</li>
+<li data-sec="3">Produit : on dresse un tableau de signes ligne par ligne, puis on applique la règle des signes.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$3-x=0\iff x=3$ ; $a=-1&lt;0$ : positif avant $3$. $2x+4=0\iff x=-2$ ; $a=2&gt;0$ : positif après $-2$.</p>
+<table><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-2$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr>
+<tr><th>$3-x$</th><td></td><td>$+$</td><td>$+$</td><td>$+$</td><td>$0$</td><td>$-$</td><td></td></tr>
+<tr><th>$2x+4$</th><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td>$+$</td><td>$+$</td><td></td></tr>
+<tr><th>produit</th><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td>$0$</td><td>$-$</td><td></td></tr></table>
+<p>$S=\,]-2\,;\,3[$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Quotients : on ramène l’inéquation à une seule fraction, comparée à $0$.</li>
+<li data-sec="3">Ne jamais multiplier une inéquation par une expression dont le signe n’est pas connu.</li>
+<li data-sec="3">Valeur interdite : le dénominateur ne doit pas s’annuler ; on la marque par la double barre $\parallel$ dans le tableau.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>Valeur interdite : $x=-2$. $\dfrac{x-1}{x+2}-2\geqslant0\iff\dfrac{x-1-2(x+2)}{x+2}\geqslant0\iff\dfrac{-x-5}{x+2}\geqslant0$. Racines : $-5$ (numérateur, $a=-1$ : positif avant $-5$) et $-2$ (dénominateur interdit).</p>
+<table><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-5$</td><td></td><td>$-2$</td><td></td><td>$+\infty$</td></tr>
+<tr><th>$-x-5$</th><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td>$-$</td><td>$-$</td><td></td></tr>
+<tr><th>$x+2$</th><td></td><td>$-$</td><td>$-$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr>
+<tr><th>quotient</th><td></td><td>$-$</td><td>$0$</td><td>$+$</td><td>$\parallel$</td><td>$-$</td><td></td></tr></table>
+<p>$S=[-5\,;\,-2[$. Vérification : $x=-3$ donne $\dfrac{-4}{-1}=4\geqslant2$.</p></div>
+</section>

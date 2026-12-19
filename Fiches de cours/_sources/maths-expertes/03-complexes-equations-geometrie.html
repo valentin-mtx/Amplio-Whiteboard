@@ -1,0 +1,68 @@
+<h1>Équations complexes et géométrie</h1>
+<p class="intro">Les complexes permettent de résoudre toutes les équations polynomiales usuelles et de traduire en calcul des questions de géométrie : distances, angles, alignement, rotations.</p>
+
+<h2>1. Équation du second degré à coefficients réels</h2>
+<div class="thm"><p><b>Théorème.</b> Soit $az^2+bz+c=0$ avec $a,b,c$ réels, $a\neq0$, et $\Delta=b^2-4ac$.</p>
+<ul><li>Si $\Delta&gt;0$ : deux solutions réelles $\dfrac{-b\pm\sqrt\Delta}{2a}$.</li><li>Si $\Delta=0$ : une solution réelle double $-\dfrac b{2a}$.</li><li>Si $\Delta&lt;0$ : deux solutions complexes <b>conjuguées</b> $\dfrac{-b\pm i\sqrt{-\Delta}}{2a}$.</li></ul>
+<p>Dans tous les cas, $az^2+bz+c=a(z-z_1)(z-z_2)$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $z^2+2z+5=0$ : $\Delta=4-20=-16$, donc $z=\dfrac{-2\pm4i}{2}=-1\pm2i$.</p></div>
+<div class="remarque"><p><b>Remarque.</b> Un polynôme de degré $n$ à coefficients complexes admet toujours des racines complexes, et une racine $z_0$ permet de le factoriser par $(z-z_0)$. Si les coefficients sont réels, $\overline{z_0}$ est aussi racine.</p></div>
+
+<h2>2. Racines $n$-ièmes</h2>
+<div class="thm"><p><b>Théorème.</b> Pour $n\geqslant1$, l’équation $z^n=1$ admet exactement $n$ solutions, les <b>racines $n$-ièmes de l’unité</b> :</p>
+$$z_k=e^{\,2ik\pi/n},\qquad k=0,1,\dots,n-1.$$
+<p>Plus généralement, si $w=\rho e^{i\varphi}\neq0$, l’équation $z^n=w$ a $n$ solutions $z_k=\rho^{1/n}\,e^{\,i(\varphi+2k\pi)/n}$, $k=0,\dots,n-1$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Les images des racines $n$-ièmes de l’unité sont les sommets d’un polygone régulier à $n$ côtés inscrit dans le cercle unité. Leur somme vaut $0$ pour $n\geqslant2$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre $z^n=w$ : mettre $w$ sous forme exponentielle, écrire $z=re^{i\theta}$, identifier $r^n=\rho$ et $n\theta=\varphi+2k\pi$.</p></div>
+
+<h2>3. Géométrie : distances et angles</h2>
+<div class="prop"><p><b>Propriétés.</b> Soient $A$, $B$, $C$ d’affixes $z_A$, $z_B$, $z_C$, avec $A\neq B$ et $A\neq C$.</p>
+<ul><li>$\overrightarrow{AB}$ a pour affixe $z_B-z_A$ ; $AB=|z_B-z_A|$.</li><li>L’affixe du milieu de $[AB]$ est $\dfrac{z_A+z_B}2$.</li><li>$\left(\overrightarrow{AB},\overrightarrow{AC}\right)=\arg\dfrac{z_C-z_A}{z_B-z_A}\ [2\pi]$ et $\dfrac{AC}{AB}=\left|\dfrac{z_C-z_A}{z_B-z_A}\right|$.</li></ul></div>
+<div class="prop"><p><b>Conséquences</b>, avec $Q=\dfrac{z_C-z_A}{z_B-z_A}$ :</p>
+<ul><li>$A$, $B$, $C$ alignés $\iff Q$ réel ;</li><li>$(AB)\perp(AC)\iff Q$ imaginaire pur ;</li><li>$ABC$ isocèle rectangle en $A$ $\iff Q=\pm i$ ;</li><li>$ABC$ équilatéral $\iff Q=e^{\pm i\pi/3}$.</li></ul></div>
+
+<h2>4. Transformations</h2>
+<div class="prop"><p><b>Propriétés.</b> Écriture complexe de $M(z)\mapsto M'(z')$ :</p>
+<ul><li><b>translation</b> de vecteur d’affixe $b$ : $z'=z+b$ ;</li><li><b>homothétie</b> de centre $\Omega(\omega)$ et de rapport $k$ réel : $z'-\omega=k(z-\omega)$ ;</li><li><b>rotation</b> de centre $\Omega(\omega)$ et d’angle $\theta$ : $z'-\omega=e^{i\theta}(z-\omega)$.</li></ul></div>
+
+<h2>5. Ensembles de points</h2>
+<div class="prop"><p><b>Propriétés.</b> Soit $A(a)$ et $B(b)$, $r&gt;0$.</p>
+<ul><li>$|z-a|=r$ : cercle de centre $A$ et de rayon $r$ ;</li><li>$|z-a|=|z-b|$ : médiatrice de $[AB]$ ;</li><li>$z-a\in i\mathbb{R}$ ou $\dfrac{z-a}{z-b}\in\mathbb{R}$ : droites ou cercles à identifier en posant $z=x+iy$.</li></ul></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\Delta&lt;0\Rightarrow z=\dfrac{-b\pm i\sqrt{-\Delta}}{2a}$ ; $z^n=1\iff z=e^{2ik\pi/n}$ ; $AB=|z_B-z_A|$ ; $\arg\dfrac{z_C-z_A}{z_B-z_A}=(\overrightarrow{AB},\overrightarrow{AC})$ ; rotation : $z'-\omega=e^{i\theta}(z-\omega)$ ; $|z-a|=r$ est un cercle ; $|z-a|=|z-b|$ est une médiatrice.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Second degré</h3><p>Résoudre dans $\mathbb{C}$ : (a) $z^2-2z+10=0$ ; (b) $z^2-2\sqrt3\,z+4=0$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Racines $n$-ièmes</h3><p>Résoudre dans $\mathbb{C}$ : (a) $z^3=8$ ; (b) $z^4=-16$. Donner les solutions sous forme exponentielle puis, pour (b), sous forme algébrique.</p></div>
+<div class="exercice"><h3>Exercice 3 · Un carré</h3><p>Dans le plan complexe, on donne $A(1+i)$, $B(3+2i)$ et $C(3i)$.</p><p>1. Calculer $\dfrac{z_C-z_A}{z_B-z_A}$ et en déduire la nature du triangle $ABC$.</p><p>2. Déterminer l’affixe de $D$ tel que $ABDC$ soit un parallélogramme. Quelle est sa nature ?</p><p>3. Déterminer l’ensemble des points $M(z)$ tels que $|z-1-i|=\sqrt5$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Discriminant $\Delta=b^2-4ac$ ; si $\Delta&lt;0$, les solutions complexes conjuguées sont $\dfrac{-b\pm i\sqrt{-\Delta}}{2a}$.</li>
+<li data-sec="1">Factorisation : $az^2+bz+c=a(z-z_1)(z-z_2)$, où $z_1$ et $z_2$ sont les solutions.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>(a) $\Delta=4-40=-36=(6i)^2$. $z=\dfrac{2\pm6i}2=1\pm3i$. Solutions : $1+3i$ et $1-3i$.</p>
+<p>(b) $\Delta=12-16=-4$. $z=\dfrac{2\sqrt3\pm2i}2=\sqrt3\pm i$. Solutions : $\sqrt3+i$ et $\sqrt3-i$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Mettre le second membre sous forme exponentielle $w=\rho e^{i\varphi}$, puis écrire $z=re^{i\theta}$ et identifier $r^n=\rho$ et $n\theta=\varphi+2k\pi$.</li>
+<li data-sec="2">Racines $n$-ièmes : $z_k=\rho^{1/n}e^{i(\varphi+2k\pi)/n}$ pour $k=0,\dots,n-1$.</li>
+<li data-fiche="02-complexes-argument-exponentielle" data-sec="2">Forme algébrique à partir de la forme exponentielle : $a=r\cos\theta$ et $b=r\sin\theta$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>(a) $8=8e^{0}$. Avec $z=re^{i\theta}$ : $r^3=8$ donc $r=2$, et $3\theta=2k\pi$, soit $\theta=\dfrac{2k\pi}3$. Solutions : $2$, $2e^{2i\pi/3}=-1+i\sqrt3$ et $2e^{4i\pi/3}=-1-i\sqrt3$.</p>
+<p>(b) $-16=16e^{i\pi}$. $r^4=16$ donc $r=2$ ; $4\theta=\pi+2k\pi$ donc $\theta=\dfrac\pi4+\dfrac{k\pi}2$. Les quatre solutions sont $2e^{i\pi/4}=\sqrt2(1+i)$, $2e^{3i\pi/4}=\sqrt2(-1+i)$, $2e^{5i\pi/4}=\sqrt2(-1-i)$, $2e^{7i\pi/4}=\sqrt2(1-i)$. Contrôle : $\left(\sqrt2(1+i)\right)^4=4(1+i)^4=4\times(2i)^2=-16$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Affixe de $\overrightarrow{AB}$ : $z_B-z_A$ ; le module de $\dfrac{z_C-z_A}{z_B-z_A}$ donne $\dfrac{AC}{AB}$ et son argument donne $(\overrightarrow{AB},\overrightarrow{AC})$.</li>
+<li data-sec="3">Avec $Q=\dfrac{z_C-z_A}{z_B-z_A}$ : $Q$ imaginaire pur signifie $(AB)\perp(AC)$ ; $Q=\pm i$ signifie triangle isocèle rectangle en $A$.</li>
+<li data-sec="3">Parallélogramme $ABDC$ : $\overrightarrow{AB}=\overrightarrow{CD}$, soit $z_B-z_A=z_D-z_C$.</li>
+<li data-sec="5">Ensemble $|z-z_A|=r$ : cercle de centre $A$ et de rayon $r$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. $z_B-z_A=2+i$ et $z_C-z_A=-1+2i$. Alors</p>
+$$\dfrac{z_C-z_A}{z_B-z_A}=\dfrac{(-1+2i)(2-i)}{(2+i)(2-i)}=\dfrac{-2+i+4i+2}{5}=\dfrac{5i}{5}=i.$$
+<p>Le module vaut $1$ donc $AC=AB$, et l’argument vaut $\dfrac\pi2$ donc $(\overrightarrow{AB},\overrightarrow{AC})=\dfrac\pi2$ : le triangle $ABC$ est <b>isocèle rectangle en $A$</b> ($AB=AC=\sqrt5$).</p>
+<p>2. $ABDC$ parallélogramme $\iff\overrightarrow{AB}=\overrightarrow{CD}\iff z_B-z_A=z_D-z_C$, d’où $z_D=z_B+z_C-z_A=3+2i+3i-1-i=2+4i$. Le parallélogramme a un angle droit en $A$ et deux côtés consécutifs égaux : c’est un <b>carré</b>.</p>
+<p>3. $|z-z_A|=\sqrt5$ : cercle de centre $A$ et de rayon $\sqrt5$. Il passe par $B$ et $C$, car $AB=AC=\sqrt5$.</p></div>
+</section>

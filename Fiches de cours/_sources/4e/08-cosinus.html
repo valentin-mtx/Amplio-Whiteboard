@@ -1,0 +1,51 @@
+<h1>Cosinus d’un angle aigu</h1>
+<p class="intro">Le cosinus relie un angle d’un triangle rectangle à un rapport de longueurs. Il permet de calculer une longueur à partir d’un angle, ou un angle à partir de deux longueurs.</p>
+
+<h2>1. Définition</h2>
+<div class="def"><p><b>Vocabulaire.</b> Dans un triangle rectangle, pour un angle aigu donné : l’<b>hypoténuse</b> est le côté opposé à l’angle droit ; le <b>côté adjacent</b> est le côté de l’angle aigu qui n’est pas l’hypoténuse.</p></div>
+<div class="def"><p><b>Définition.</b> Dans un triangle $ABC$ rectangle en $A$, le cosinus de l’angle $\widehat{B}$ est :</p>
+$$\cos\widehat{B}=\dfrac{\text{côté adjacent}}{\text{hypoténuse}}=\dfrac{AB}{BC}$$</div>
+<figure><svg viewBox="0 0 200 120" width="200"><polygon points="30,100 170,100 30,20" fill="none" stroke="#111" stroke-width="2"/><polyline points="30,90 40,90 40,100" fill="none" stroke="#111"/><text x="14" y="108" font-size="12">A</text><text x="174" y="108" font-size="12">B</text><text x="14" y="20" font-size="12">C</text><text x="85" y="116" font-size="11" fill="#c8102e">adjacent AB</text><text x="100" y="52" font-size="11">hypoténuse BC</text></svg><figcaption>$\cos\widehat B=\dfrac{AB}{BC}$.</figcaption></figure>
+<div class="remarque"><p><b>Propriétés.</b> Le cosinus d’un angle aigu est toujours compris strictement entre $0$ et $1$ (l’hypoténuse est le plus grand côté). Il ne dépend que de l’angle, pas de la taille du triangle. Exemples : $\cos60^\circ=0{,}5$ ; $\cos0^\circ=1$ ; $\cos90^\circ=0$.</p></div>
+
+<h2>2. Calculer une longueur</h2>
+<div class="methode"><p><b>Méthode.</b> (1) Repérer l’angle connu, l’hypoténuse et le côté adjacent. (2) Écrire $\cos\widehat{B}=\dfrac{AB}{BC}$. (3) Isoler l’inconnue : $AB=BC\times\cos\widehat B$ ou $BC=\dfrac{AB}{\cos\widehat B}$. (4) Utiliser la calculatrice en <b>mode degré</b>.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $ABC$ rectangle en $A$, $\widehat B=35^\circ$ et $AB=7$ : $BC=\dfrac{7}{\cos35^\circ}\approx\dfrac{7}{0{,}819}\approx8{,}5$.</p></div>
+
+<h2>3. Calculer un angle</h2>
+<div class="methode"><p><b>Méthode.</b> On calcule d’abord le rapport $\dfrac{AB}{BC}$, puis on utilise la touche $\cos^{-1}$ (ou arccos) de la calculatrice : $\widehat B=\cos^{-1}\left(\dfrac{AB}{BC}\right)$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $AB=6$, $BC=10$ : $\cos\widehat B=0{,}6$, donc $\widehat{B}=\cos^{-1}(0{,}6)\approx53^\circ$.</p></div>
+<div class="remarque"><p><b>Lien avec Pythagore.</b> Si l’on connaît deux côtés, on peut calculer le troisième avec Pythagore. Dans un triangle rectangle, les deux angles aigus sont complémentaires : leur somme vaut $90^\circ$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\cos=\dfrac{\text{adjacent}}{\text{hypoténuse}}$ ; $0<\cos<1$ ; adjacent $=$ hypoténuse $\times\cos$ ; hypoténuse $=\dfrac{\text{adjacent}}{\cos}$ ; angle $=\cos^{-1}(\text{rapport})$. Calculatrice en degrés !</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Cosinus et angle</h3><p>$ABC$ est rectangle en $A$, $AB=6$ cm et $BC=10$ cm. a) Exprimer $\cos\widehat B$. b) En déduire la mesure de $\widehat B$ arrondie au degré, puis celle de $\widehat C$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Calculer des longueurs</h3><p>a) $ABC$ est rectangle en $B$, $\widehat A=35^\circ$ et $AB=7$ cm : calculer $AC$ au dixième. b) $EFG$ est rectangle en $E$, $\widehat G=40^\circ$ et $GF=9$ cm : calculer $EG$ au dixième.</p></div>
+<div class="exercice"><h3>Exercice 3 · Une rampe</h3><p>Une rampe d’accès mesure 4 m de long. Sa projection horizontale au sol mesure 3,8 m. a) Calculer l’angle que fait la rampe avec le sol (au dixième de degré). b) Quelle est la hauteur de la rampe ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">$\cos\widehat B=\dfrac{\text{côté adjacent}}{\text{hypoténuse}}$ dans un triangle rectangle.</li>
+<li data-sec="3">Angle : $\widehat B=\cos^{-1}(\text{rapport})$ à la calculatrice, en mode degré.</li>
+<li data-sec="3">Angles aigus complémentaires : dans un triangle rectangle, leur somme vaut $90^\circ$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>a) Dans le triangle $ABC$ rectangle en $A$, $\cos\widehat B=\dfrac{AB}{BC}=\dfrac{6}{10}=0{,}6$.</p>
+<p>b) $\widehat B=\cos^{-1}(0{,}6)\approx53^\circ$. Les angles aigus sont complémentaires : $\widehat C=90^\circ-53^\circ=37^\circ$ (environ).</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Repérer l’hypoténuse (côté opposé à l’angle droit) et le côté adjacent à l’angle donné.</li>
+<li data-sec="2">Longueur : côté adjacent $=$ hypoténuse $\times\cos$ ; hypoténuse $=\dfrac{\text{côté adjacent}}{\cos}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>a) Dans le triangle $ABC$ rectangle en $B$, l’hypoténuse est $AC$ et le côté adjacent à $\widehat A$ est $AB$ : $\cos35^\circ=\dfrac{AB}{AC}$. Donc $AC=\dfrac{7}{\cos35^\circ}\approx8{,}5$ cm.</p>
+<p>b) Dans $EFG$ rectangle en $E$, $\cos\widehat G=\dfrac{EG}{GF}$, donc $EG=9\times\cos40^\circ\approx9\times0{,}766\approx6{,}9$ cm.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Angle : on calcule le cosinus de l’angle, puis $\alpha=\cos^{-1}(\text{rapport})$ en mode degré.</li>
+<li data-fiche="06-pythagore" data-sec="2">Côté de l’angle droit : $AB^2=BC^2-AC^2$ si $BC$ est l’hypoténuse.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>a) La rampe est l’hypoténuse, la projection horizontale est le côté adjacent : $\cos\alpha=\dfrac{3{,}8}{4}=0{,}95$, donc $\alpha=\cos^{-1}(0{,}95)\approx18{,}2^\circ$.</p>
+<p>b) Par le théorème de Pythagore : $h^2=4^2-3{,}8^2=16-14{,}44=1{,}56$, donc $h=\sqrt{1{,}56}\approx1{,}25$ m.</p></div>
+</section>

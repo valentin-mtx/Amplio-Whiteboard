@@ -1,0 +1,51 @@
+<h1>Pyramides et cônes : volumes</h1>
+<p class="intro">Pyramides et cônes sont des solides « pointus » : leur volume vaut un tiers de celui du prisme ou du cylindre de même base et de même hauteur. On apprend à les représenter et à calculer leur volume.</p>
+
+<h2>1. Vocabulaire</h2>
+<div class="def"><p><b>Pyramide.</b> Une pyramide a une <b>base</b> polygonale (triangle, carré, rectangle…), des <b>faces latérales</b> triangulaires qui se rejoignent en un point appelé <b>sommet</b>. Sa <b>hauteur</b> est la distance du sommet au plan de la base (segment perpendiculaire à la base).</p></div>
+<div class="def"><p><b>Cône de révolution.</b> Un cône de révolution a pour base un disque de rayon $r$ ; son sommet se projette au centre du disque. Sa <b>hauteur</b> est $h$. Une <b>génératrice</b> est un segment qui joint le sommet à un point du cercle de base.</p></div>
+<figure><svg viewBox="0 0 220 140" width="220"><ellipse cx="110" cy="110" rx="60" ry="16" fill="none" stroke="#111" stroke-width="2"/><line x1="110" y1="12" x2="50" y2="110" stroke="#111" stroke-width="2"/><line x1="110" y1="12" x2="170" y2="110" stroke="#111" stroke-width="2"/><line x1="110" y1="12" x2="110" y2="110" stroke="#c8102e" stroke-dasharray="4"/><line x1="110" y1="110" x2="170" y2="110" stroke="#c8102e" stroke-dasharray="4"/><text x="114" y="65" font-size="12" fill="#c8102e">h</text><text x="136" y="124" font-size="12" fill="#c8102e">r</text></svg><figcaption>Cône de révolution : hauteur $h$, rayon $r$.</figcaption></figure>
+<div class="remarque"><p><b>Génératrice.</b> Le triangle formé par la hauteur, le rayon et une génératrice $g$ est rectangle : $g^2=h^2+r^2$.</p></div>
+
+<h2>2. Volumes</h2>
+<div class="formule"><p><b>Formulaire.</b> $\mathcal{B}$ désigne l’aire de la base.</p>
+<ul><li>Prisme droit et cylindre : $V=\mathcal{B}\times h$.</li><li>Pyramide : $V=\dfrac13\times\mathcal{B}\times h$.</li><li>Cône de révolution : $V=\dfrac13\times\pi r^2\times h$.</li></ul></div>
+<div class="exemple"><p><b>Exemple.</b> Pyramide de base carrée de côté $6$ cm et de hauteur $10$ cm : $V=\dfrac13\times36\times10=120$ cm$^3$.</p></div>
+<div class="remarque"><p><b>Unités.</b> $1\text{ dm}^3=1\text{ L}$ ; $1\text{ cm}^3=1\text{ mL}$ ; $1\text{ m}^3=1\,000\text{ L}$. Toutes les longueurs doivent être dans la même unité avant de calculer.</p></div>
+
+<h2>3. Représentation</h2>
+<p>On représente une pyramide ou un cône en perspective cavalière : les arêtes cachées sont en pointillés. Le patron d’un cône est formé d’un disque et d’un secteur circulaire ; celui d’une pyramide, de la base et de triangles.</p>
+
+<div class="retenir"><p><b>À retenir.</b> Pyramide : $V=\dfrac13\mathcal{B}h$. Cône : $V=\dfrac13\pi r^2h$. Génératrice : $g^2=h^2+r^2$. $1\text{ dm}^3=1\text{ L}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Deux volumes</h3><p>a) Calculer le volume d’une pyramide dont la base est un carré de côté 6 cm et dont la hauteur est 10 cm. b) Calculer le volume d’un cône de rayon 3 cm et de hauteur 7 cm (valeur exacte puis arrondie au dixième).</p></div>
+<div class="exercice"><h3>Exercice 2 · Retrouver une donnée</h3><p>a) Un cône a pour hauteur 12 cm et pour rayon 5 cm. Calculer sa génératrice puis son volume (exact puis arrondi au dixième). b) Une pyramide a pour base un rectangle de 8 cm sur 5 cm et pour volume 100 cm$^3$. Quelle est sa hauteur ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Verre conique</h3><p>Un verre a la forme d’un cône de rayon 4 cm et de hauteur 9 cm. a) Quelle est sa contenance, en cL (arrondie à l’unité) ? b) On le remplit jusqu’à la moitié de sa hauteur : le liquide forme un petit cône de hauteur 4,5 cm. Quel est son rayon et son volume ? Quelle fraction de la contenance cela représente-t-il ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Pyramide : $V=\dfrac13\times\mathcal{B}\times h$, où $\mathcal{B}$ est l’aire de la base.</li>
+<li data-sec="2">Cône de révolution : $V=\dfrac13\times\pi r^2\times h$.</li>
+<li data-sec="2">Unités : toutes les longueurs dans la même unité avant de calculer ; $1\text{ dm}^3=1\text{ L}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>a) $\mathcal{B}=6^2=36$ cm$^2$ donc $V=\dfrac13\times36\times10=120$ cm$^3$.</p>
+<p>b) $V=\dfrac13\times\pi\times3^2\times7=21\pi$ cm$^3\approx66{,}0$ cm$^3$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">Génératrice d’un cône : $g^2=h^2+r^2$ (triangle rectangle formé par la hauteur, le rayon et la génératrice).</li>
+<li data-sec="2">Pour retrouver une dimension, isoler la grandeur inconnue dans la formule du volume, par exemple $h$ dans $V=\dfrac13\mathcal{B}h$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>a) Le triangle formé par la hauteur, le rayon et la génératrice est rectangle : $g^2=12^2+5^2=144+25=169$, donc $g=13$ cm. Volume : $V=\dfrac13\times\pi\times5^2\times12=100\pi\approx314{,}2$ cm$^3$.</p>
+<p>b) $\mathcal{B}=8\times5=40$ cm$^2$ et $100=\dfrac13\times40\times h$, donc $h=\dfrac{300}{40}=7{,}5$ cm.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Cône : $V=\dfrac13\times\pi r^2\times h$ ; $1\text{ cm}^3=1\text{ mL}$ et $1\text{ dm}^3=1\text{ L}$.</li>
+<li data-fiche="07-thales-triangle" data-sec="3">Petit cône à l’intérieur du grand : les longueurs du petit sont celles du grand multipliées par le même coefficient $k$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>a) $V=\dfrac13\times\pi\times4^2\times9=48\pi\approx150{,}8$ cm$^3$. Or $1$ cm$^3=1$ mL, donc $150{,}8$ mL $\approx15$ cL.</p>
+<p>b) Par le théorème de Thalès (la surface du liquide est parallèle au bord), le rayon est la moitié : $2$ cm. Volume : $\dfrac13\times\pi\times2^2\times4{,}5=6\pi\approx18{,}8$ cm$^3$.</p>
+<p>Rapport : $\dfrac{6\pi}{48\pi}=\dfrac18$. À mi-hauteur, il n’y a que <b>un huitième</b> de la contenance.</p></div>
+</section>

@@ -1,0 +1,56 @@
+<h1>Statistique à deux variables et ajustements</h1>
+<p class="intro">Les ventes dépendent-elles du budget publicitaire ? La population d’une application suit-elle une croissance régulière ? On observe deux grandeurs sur les mêmes individus et on cherche une courbe simple qui résume leur lien, pour comprendre et prévoir.</p>
+
+<h2>1. Nuage de points et point moyen</h2>
+<div class="def"><p><b>Définitions.</b> Une série statistique à deux variables est une liste de couples $(x_i\,;\,y_i)$, $i=1,\dots,n$. Le <b>nuage de points</b> est l’ensemble des points $M_i(x_i\,;\,y_i)$. Le <b>point moyen</b> est $G(\bar x\,;\,\bar y)$ avec $\bar x=\dfrac1n\sum x_i$ et $\bar y=\dfrac1n\sum y_i$.</p></div>
+
+<h2>2. Droite de régression (moindres carrés)</h2>
+<div class="def"><p><b>Covariance et variance.</b></p>
+$$\operatorname{cov}(x,y)=\dfrac1n\sum(x_i-\bar x)(y_i-\bar y) \qquad V(x)=\dfrac1n\sum(x_i-\bar x)^2$$</div>
+<div class="formule"><p><b>Droite de régression de $y$ en $x$.</b> C’est la droite $y=ax+b$ qui minimise la somme des carrés des écarts verticaux $\sum(y_i-ax_i-b)^2$ :</p>
+$$a=\dfrac{\operatorname{cov}(x,y)}{V(x)} \qquad b=\bar y-a\,\bar x$$
+<p>Elle passe toujours par le point moyen $G$. Les calculatrices et tableurs la donnent directement.</p></div>
+<div class="prop"><p><b>Prévision.</b> On estime $y$ pour une valeur $x_0$ par $ax_0+b$. La prévision est fiable à l’intérieur de la plage observée (<i>interpolation</i>), beaucoup moins en dehors (<i>extrapolation</i>).</p></div>
+
+<h2>3. Coefficient de corrélation</h2>
+<div class="def"><p><b>Définition.</b> $r=\dfrac{\operatorname{cov}(x,y)}{\sigma_x\,\sigma_y}$ avec $\sigma_x=\sqrt{V(x)}$ et $\sigma_y=\sqrt{V(y)}$. On a toujours $-1\leqslant r\leqslant1$.</p></div>
+<div class="prop"><p><b>Lecture.</b> Plus $|r|$ est proche de $1$, plus les points sont proches d’une droite ($r&gt;0$ : $y$ augmente avec $x$ ; $r&lt;0$ : $y$ diminue). Si $r\approx0$, il n’y a pas de lien <i>affine</i>.</p></div>
+<div class="remarque"><p><b>Attention.</b> Une forte corrélation n’implique pas une relation de cause à effet. Et $r$ proche de $0$ n’exclut pas un lien non affine (parabole, exponentielle).</p></div>
+
+<h2>4. Ajustement exponentiel par changement de variable</h2>
+<p>Si le nuage « s’incurve » comme une croissance exponentielle, on pose $z=\ln y$ (avec $y&gt;0$) et on réalise l’ajustement affine de $z$ en $x$ : $z=ax+b$.</p>
+<div class="methode"><p><b>Méthode.</b></p>
+<ol><li>Calculer $z_i=\ln y_i$ et vérifier que le nuage $(x_i\,;\,z_i)$ est presque aligné.</li><li>Déterminer la droite de régression $z=ax+b$.</li><li>Revenir à $y$ : $y=e^{ax+b}=e^{b}\,(e^{a})^{x}$, c’est-à-dire $y=C\,q^{x}$ avec $q=e^a$ et $C=e^b$.</li><li>$q$ est le coefficient multiplicatif par unité de $x$ ; $q-1$ est le taux d’évolution.</li></ol></div>
+
+<div class="retenir"><p><b>À retenir.</b> $G(\bar x\,;\,\bar y)$ ; $a=\dfrac{\operatorname{cov}(x,y)}{V(x)}$, $b=\bar y-a\bar x$ ; $r\in[-1\,;\,1]$ mesure l’alignement ; ajustement exponentiel : poser $z=\ln y$, puis $y=e^{b}\,e^{ax}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Étude et temps de travail</h3><p>Cinq élèves déclarent leur temps de révision hebdomadaire $x$ (en heures) et obtiennent la note $y$ (sur 20) :
+<table><tr><th>$x$</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>$y$</th><td>3</td><td>5</td><td>6</td><td>8</td><td>10</td></tr></table></p><ol><li>Calculer le point moyen $G$.</li><li>Déterminer l’équation de la droite de régression de $y$ en $x$.</li><li>Estimer la note pour 6 heures de révision. Commenter la fiabilité.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Publicité et ventes</h3><p>Une boutique relève son budget publicitaire mensuel $x$ (en centaines d’euros) et ses ventes $y$ (en milliers d’euros) :
+<table><tr><th>$x$</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr><tr><th>$y$</th><td>20</td><td>26</td><td>31</td><td>38</td><td>45</td></tr></table></p><ol><li>Calculer $\bar x$, $\bar y$, $\operatorname{cov}(x,y)$ et $V(x)$.</li><li>Donner la droite de régression $y=ax+b$ et interpréter $a$.</li><li>Prévoir les ventes pour un budget de 12 centaines d’euros.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Croissance d’une application</h3><p>Le nombre d’utilisateurs $y$ (en milliers) d’une application est relevé chaque année $x$ (0 = lancement) :
+<table><tr><th>$x$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>$y$</th><td>100</td><td>150</td><td>225</td><td>338</td><td>506</td></tr></table>On pose $z=\ln y$.</p><ol><li>Compléter le tableau des $z_i$ (arrondis à $10^{-3}$) et justifier un ajustement exponentiel.</li><li>Déterminer la droite de régression $z=ax+b$ (coefficients à $10^{-3}$).</li><li>En déduire une expression de $y$ en fonction de $x$ et le taux de croissance annuel.</li><li>Prévoir $y$ pour $x=6$, puis l’année à partir de laquelle on dépasse 2 000 milliers d’utilisateurs.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Point moyen $G(\bar x\,;\,\bar y)$ avec $\bar x=\dfrac1n\sum x_i$ et $\bar y=\dfrac1n\sum y_i$.</li>
+<li data-sec="2">Droite de régression : $a=\dfrac{\operatorname{cov}(x,y)}{V(x)}$ et $b=\bar y-a\,\bar x$ ; elle passe par $G$.</li>
+<li data-sec="2">Prévision dans la plage observée : interpolation ; en dehors : extrapolation, moins fiable.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><ol><li>$\bar x=\dfrac{15}5=3$ et $\bar y=\dfrac{32}5=6{,}4$ : $G(3\,;\,6{,}4)$.</li><li>Écarts $x_i-3$ : $-2,-1,0,1,2$ ; écarts $y_i-6{,}4$ : $-3{,}4,-1{,}4,-0{,}4,1{,}6,3{,}6$. Produits : $6{,}8+1{,}4+0+1{,}6+7{,}2=17$, donc $\operatorname{cov}=\dfrac{17}5=3{,}4$. $V(x)=\dfrac{4+1+0+1+4}5=2$. Alors $a=\dfrac{3{,}4}2=1{,}7$ et $b=6{,}4-1{,}7\times3=1{,}3$. La droite est $\mathbf{y=1{,}7x+1{,}3}$.</li><li>Pour $x=6$ : $1{,}7\times6+1{,}3=\mathbf{11{,}5}$. Comme 6 est hors de la plage observée (1 à 5), c’est une extrapolation, à prendre avec prudence. (Ici $r\approx0{,}995$ : l’alignement est excellent.)</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">$\operatorname{cov}(x,y)=\dfrac1n\sum(x_i-\bar x)(y_i-\bar y)$ et $V(x)=\dfrac1n\sum(x_i-\bar x)^2$.</li>
+<li data-sec="2">$a=\dfrac{\operatorname{cov}(x,y)}{V(x)}$ et $b=\bar y-a\,\bar x$.</li>
+<li data-sec="2">Prévision : remplacer $x$ par la valeur demandée dans $ax+b$ ; c’est une extrapolation si elle sort de la plage observée.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><ol><li>$\bar x=6$, $\bar y=\dfrac{160}5=32$. Écarts de $x$ : $-4,-2,0,2,4$ ; écarts de $y$ : $-12,-6,-1,6,13$. Produits : $48+12+0+12+52=124$, donc $\operatorname{cov}=\dfrac{124}5=24{,}8$. $V(x)=\dfrac{16+4+0+4+16}5=8$.</li><li>$a=\dfrac{24{,}8}8=3{,}1$ et $b=32-3{,}1\times6=13{,}4$ : $\mathbf{y=3{,}1x+13{,}4}$. Interprétation : 100 € de publicité en plus font gagner en moyenne environ 3,1 milliers d’euros de ventes.</li><li>Pour $x=12$ : $3{,}1\times12+13{,}4=\mathbf{50{,}6}$ milliers d’euros (extrapolation).</li></ol></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Ajustement exponentiel : poser $z=\ln y$ (avec $y>0$), puis ajuster $z$ en $x$ par une droite.</li>
+<li data-sec="2">Droite $z=ax+b$ : $a=\dfrac{\operatorname{cov}(x,z)}{V(x)}$ et $b=\bar z-a\,\bar x$.</li>
+<li data-sec="4">Revenir à $y$ : $y=e^{ax+b}=C\,q^{x}$ avec $q=e^{a}$ ; $q-1$ est le taux d’évolution.</li>
+<li data-fiche="03-exponentielle-logarithme" data-sec="4">Dépasser un seuil avec $q^x>s$ : passer au logarithme (le sens s’inverse si $\ln q<0$).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><ol><li>$z_i=\ln y_i$ : $\ln100\approx4{,}605$ ; $\ln150\approx5{,}011$ ; $\ln225\approx5{,}416$ ; $\ln338\approx5{,}823$ ; $\ln506\approx6{,}227$. Les écarts successifs sont presque constants ($\approx0{,}405$) : le nuage $(x\,;\,z)$ est quasi aligné, d’où un ajustement exponentiel pour $y$.</li><li>$\bar x=2$ et $\bar z\approx5{,}416$. En calculant $\operatorname{cov}(x,z)/V(x)$ (avec $V(x)=2$), on trouve $a\approx\mathbf{0{,}406}$ puis $b=\bar z-2a\approx\mathbf{4{,}605}$ : $z\approx0{,}406x+4{,}605$.</li><li>$y=e^{z}\approx e^{4{,}605}\times e^{0{,}406x}\approx100\times1{,}5^{x}$ (car $e^{0{,}406}\approx1{,}5$). Le nombre d’utilisateurs est multiplié par $1{,}5$ chaque année : croissance de <b>50 % par an</b>.</li><li>Pour $x=6$ : $100\times1{,}5^6\approx100\times11{,}39\approx\mathbf{1\,139}$ milliers. Pour $100\times1{,}5^x&gt;2\,000$ : $1{,}5^x&gt;20\iff x&gt;\dfrac{\ln20}{\ln1{,}5}\approx\dfrac{2{,}996}{0{,}405}\approx7{,}4$. On dépasse 2 000 milliers à partir de $x=\mathbf8$, soit la 8<sup>e</sup> année après le lancement.</li></ol></div>
+</section>

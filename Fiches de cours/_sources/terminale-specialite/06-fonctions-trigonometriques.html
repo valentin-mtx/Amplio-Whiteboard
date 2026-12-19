@@ -1,0 +1,57 @@
+<h1>Fonctions sinus et cosinus</h1>
+<p class="intro">Les fonctions sinus et cosinus modélisent les phénomènes périodiques (ondes, marées, courant alternatif). En terminale, on les étudie comme fonctions : parité, périodicité, dérivées, variations.</p>
+
+<h2>1. Rappels sur le cercle trigonométrique</h2>
+<p>Le radian est l’unité d’angle telle que $\pi$ rad $=180^\circ$. Pour un réel $x$, le point $M$ du cercle trigonométrique associé a pour coordonnées $(\cos x\,;\sin x)$. Donc $\cos^2x+\sin^2x=1$ et $-1\leqslant\cos x\leqslant1$, $-1\leqslant\sin x\leqslant1$.</p>
+<table><tr><th>$x$</th><th>$0$</th><th>$\dfrac\pi6$</th><th>$\dfrac\pi4$</th><th>$\dfrac\pi3$</th><th>$\dfrac\pi2$</th><th>$\pi$</th></tr>
+<tr><td>$\cos x$</td><td>$1$</td><td>$\dfrac{\sqrt3}2$</td><td>$\dfrac{\sqrt2}2$</td><td>$\dfrac12$</td><td>$0$</td><td>$-1$</td></tr>
+<tr><td>$\sin x$</td><td>$0$</td><td>$\dfrac12$</td><td>$\dfrac{\sqrt2}2$</td><td>$\dfrac{\sqrt3}2$</td><td>$1$</td><td>$0$</td></tr></table>
+<div class="formule"><p>$\cos(-x)=\cos x$ ; $\sin(-x)=-\sin x$ ; $\cos(\pi-x)=-\cos x$ ; $\sin(\pi-x)=\sin x$ ; $\cos\left(\dfrac\pi2-x\right)=\sin x$ ; $\sin\left(\dfrac\pi2-x\right)=\cos x$ ; $\cos(x+\pi)=-\cos x$ ; $\sin(x+\pi)=-\sin x$.</p></div>
+
+<h2>2. Parité et périodicité</h2>
+<div class="prop"><p><b>Propriétés.</b></p><ul><li>$\cos$ est <b>paire</b> (courbe symétrique par rapport à l’axe des ordonnées), $\sin$ est <b>impaire</b> (symétrique par rapport à l’origine).</li><li>$\cos$ et $\sin$ sont <b>$2\pi$-périodiques</b> : $\cos(x+2\pi)=\cos x$, $\sin(x+2\pi)=\sin x$.</li></ul></div>
+<div class="methode"><p><b>Méthode.</b> Pour étudier une fonction $2\pi$-périodique et paire (ou impaire), on l’étudie sur $[0\,;\pi]$ puis on complète par symétrie et translations.</p></div>
+
+<h2>3. Dérivées</h2>
+<div class="thm"><p><b>Dérivées.</b> $\sin$ et $\cos$ sont dérivables sur $\mathbb{R}$ avec $\sin'=\cos$ et $\cos'=-\sin$. Plus généralement, pour $a$ et $b$ réels :</p>
+$$\bigl(\sin(ax+b)\bigr)'=a\cos(ax+b)\qquad\bigl(\cos(ax+b)\bigr)'=-a\sin(ax+b)$$</div>
+<div class="prop"><p><b>Limite associée.</b> $\displaystyle\lim_{x\to0}\dfrac{\sin x}x=1$ (c’est le nombre dérivé de $\sin$ en $0$).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $f(x)=\sin(3x)$ : $f'(x)=3\cos(3x)$. $\displaystyle\lim_{x\to0}\dfrac{\sin(3x)}{x}=3\lim\dfrac{\sin(3x)}{3x}=3$.</p></div>
+
+<h2>4. Variations</h2>
+<table><tr><th>$x$</th><th>$0$</th><th>$\dfrac\pi2$</th><th>$\pi$</th></tr><tr><td>$\sin x$</td><td>$0$ $\nearrow$</td><td>$1$</td><td>$\searrow$ $0$</td></tr>
+<tr><td>$\cos x$</td><td>$1$ $\searrow$</td><td>$0$</td><td>$\searrow$ $-1$</td></tr></table>
+<p>Sur $\mathbb{R}$, $\sin x\leqslant x$ pour $x\geqslant0$. Les dérivées secondes vérifient $\sin''=-\sin$ et $\cos''=-\cos$.</p>
+
+<h2>5. Équations trigonométriques</h2>
+<div class="formule"><p>$\cos x=\cos a\iff x=a+2k\pi$ ou $x=-a+2k\pi$ ($k\in\mathbb{Z}$).</p><p>$\sin x=\sin a\iff x=a+2k\pi$ ou $x=\pi-a+2k\pi$ ($k\in\mathbb{Z}$).</p></div>
+<div class="methode"><p><b>Méthode.</b> Se ramener à $\cos x=\cos a$ ou $\sin x=\sin a$ avec une valeur remarquable, résoudre avec la formule, puis ne garder que les solutions de l’intervalle demandé. Pour une inéquation, on lit le signe sur le cercle trigonométrique.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\cos^2+\sin^2=1$ ; $\sin'=\cos$, $\cos'=-\sin$ ; $(\cos(ax+b))'=-a\sin(ax+b)$ ; $\cos$ paire, $\sin$ impaire, périodes $2\pi$ ; $\lim_{x\to0}\dfrac{\sin x}x=1$ ; $\cos x=\cos a\iff x=\pm a+2k\pi$ ; $\sin x=\sin a\iff x=a+2k\pi$ ou $\pi-a+2k\pi$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Dérivées et limite</h3><ol><li>Dériver $f(x)=3\cos\left(2x+\dfrac\pi3\right)$, $g(x)=x\sin x$ et $h(x)=\sin^2x$.</li><li>Calculer $\displaystyle\lim_{x\to0}\dfrac{\sin(5x)}{2x}$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Équations et inéquation</h3><ol><li>Résoudre dans $]-\pi\,;\pi]$ : $\cos x=\dfrac{\sqrt2}2$.</li><li>Résoudre dans $[0\,;2\pi[$ : $\sin x=-\dfrac12$.</li><li>Résoudre dans $]-\pi\,;\pi]$ : $\cos x\geqslant0$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Étude d’une fonction</h3><p>Soit $f(x)=\sin x+\dfrac12\sin(2x)$ sur $\mathbb{R}$.</p><ol><li>Montrer que $f$ est $2\pi$-périodique et impaire. Justifier qu’on peut l’étudier sur $[0\,;\pi]$.</li><li>Montrer que $f'(x)=(2\cos x-1)(\cos x+1)$.</li><li>Étudier le signe de $f'$ sur $[0\,;\pi]$ et dresser le tableau de variations de $f$.</li><li>Quel est le maximum de $f$ sur $\mathbb{R}$ ?</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-fiche="04-derivation-et-convexite" data-sec="1">Produit : $(uv)'=u'v+uv'$ ; carré : $(u^2)'=2u'u$.</li>
+<li data-sec="3">$(\sin(ax+b))'=a\cos(ax+b)$ et $(\cos(ax+b))'=-a\sin(ax+b)$.</li>
+<li data-sec="3">Limite de référence : $\lim_{x\to0}\dfrac{\sin x}x=1$ ; se ramener à cette forme en multipliant par le facteur qui convient.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. $f'(x)=3\times(-2)\sin\left(2x+\dfrac\pi3\right)=-6\sin\left(2x+\dfrac\pi3\right)$.</p><p>$g'(x)=\sin x+x\cos x$ (dérivée d’un produit).</p><p>$h=\sin^2$ est de la forme $u^2$ avec $u=\sin$ : $h'(x)=2\sin x\cos x=\sin(2x)$.</p><p>2. $\dfrac{\sin(5x)}{2x}=\dfrac52\times\dfrac{\sin(5x)}{5x}\to\dfrac52\times1=\dfrac52$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="5">$\cos x=\cos a\iff x=\pm a+2k\pi$ ; $\sin x=\sin a\iff x=a+2k\pi$ ou $x=\pi-a+2k\pi$ ($k\in\mathbb{Z}$).</li>
+<li data-sec="5">Méthode : se ramener à une valeur remarquable, résoudre, puis ne garder que les solutions de l’intervalle demandé.</li>
+<li data-sec="1">Signe de $\cos x$ et de $\sin x$ lu sur le cercle trigonométrique (abscisse et ordonnée du point $M$).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $\cos x=\cos\dfrac\pi4\iff x=\dfrac\pi4+2k\pi$ ou $x=-\dfrac\pi4+2k\pi$. Dans $]-\pi\,;\pi]$ : $S=\left\{-\dfrac\pi4\,;\dfrac\pi4\right\}$.</p><p>2. $\sin x=-\dfrac12=\sin\left(-\dfrac\pi6\right)\iff x=-\dfrac\pi6+2k\pi$ ou $x=\pi+\dfrac\pi6+2k\pi=\dfrac{7\pi}6+2k\pi$. Dans $[0\,;2\pi[$ : $-\dfrac\pi6+2\pi=\dfrac{11\pi}6$ et $\dfrac{7\pi}6$. $S=\left\{\dfrac{7\pi}6\,;\dfrac{11\pi}6\right\}$.</p><p>3. Le cosinus est positif quand le point du cercle est à droite de l’axe des ordonnées : $S=\left[-\dfrac\pi2\,;\dfrac\pi2\right]$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Fonction $2\pi$-périodique et impaire : on l’étudie sur $[0\,;\pi]$, puis on complète par symétrie.</li>
+<li>Formule de duplication : $\cos(2x)=2\cos^2x-1$.</li>
+<li data-sec="4">Variations de $\sin$ et $\cos$ sur $[0\,;\pi]$ : le signe de $f'$ donne le tableau de variations.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $f(x+2\pi)=\sin(x+2\pi)+\dfrac12\sin(2x+4\pi)=f(x)$ : $f$ est $2\pi$-périodique. $f(-x)=-\sin x-\dfrac12\sin(2x)=-f(x)$ : $f$ est impaire. On étudie donc $f$ sur $[0\,;\pi]$ (période de longueur $2\pi$, symétrie par rapport à l’origine pour $[-\pi\,;0]$), puis on complète.</p><p>2. $f'(x)=\cos x+\cos(2x)=\cos x+2\cos^2x-1$. Or $(2\cos x-1)(\cos x+1)=2\cos^2x+2\cos x-\cos x-1=2\cos^2x+\cos x-1$. Donc $f'(x)=(2\cos x-1)(\cos x+1)$.</p><p>3. $\cos x+1\geqslant0$, et il ne s’annule qu’en $\pi$. Le signe de $f'$ est celui de $2\cos x-1$ : $2\cos x-1\geqslant0\iff\cos x\geqslant\dfrac12\iff x\in\left[0\,;\dfrac\pi3\right]$. Donc $f$ est croissante sur $\left[0\,;\dfrac\pi3\right]$, décroissante sur $\left[\dfrac\pi3\,;\pi\right]$. Valeurs : $f(0)=0$, $f(\pi)=0+\dfrac12\sin2\pi=0$, $f\left(\dfrac\pi3\right)=\dfrac{\sqrt3}2+\dfrac12\times\dfrac{\sqrt3}2=\dfrac{3\sqrt3}4$.</p><table><tr><th>$x$</th><th>$0$</th><th>$\dfrac\pi3$</th><th>$\pi$</th></tr><tr><td>$f'(x)$</td><td>$+$</td><td>$0$ $-$</td><td>$0$</td></tr><tr><td>$f(x)$</td><td>$0$ $\nearrow$</td><td>$\dfrac{3\sqrt3}4$</td><td>$\searrow$ $0$</td></tr></table><p>4. Sur $[0\,;\pi]$, le maximum est $\dfrac{3\sqrt3}4\approx1{,}30$. Par imparité $f\leqslant0$ sur $[-\pi\,;0]$, et par périodicité le maximum sur $\mathbb{R}$ vaut $\dfrac{3\sqrt3}4$.</p></div>
+</section>

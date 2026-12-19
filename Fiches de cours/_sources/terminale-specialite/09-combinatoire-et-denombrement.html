@@ -1,0 +1,61 @@
+<h1>Combinatoire et dénombrement</h1>
+<p class="intro">Dénombrer, c’est compter sans énumérer : codes, mains de cartes, tirages, comités… Ces techniques servent ensuite à calculer des probabilités dans les situations équiprobables.</p>
+
+<h2>1. Principes de base</h2>
+<div class="prop"><p><b>Principe additif.</b> Si $A$ et $B$ sont disjoints, $\mathrm{Card}(A\cup B)=\mathrm{Card}(A)+\mathrm{Card}(B)$. En général $\mathrm{Card}(A\cup B)=\mathrm{Card}(A)+\mathrm{Card}(B)-\mathrm{Card}(A\cap B)$. Pour le complémentaire : $\mathrm{Card}(\overline A)=\mathrm{Card}(E)-\mathrm{Card}(A)$.</p></div>
+<div class="prop"><p><b>Principe multiplicatif.</b> Si une situation se décrit par $k$ choix successifs ayant $n_1,n_2,\dots,n_k$ possibilités (indépendamment des choix précédents), le nombre total de résultats est $n_1\times n_2\times\dots\times n_k$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Un menu : 3 entrées, 4 plats, 2 desserts : $3\times4\times2=24$ menus.</p></div>
+
+<h2>2. $k$-uplets, arrangements et permutations</h2>
+<div class="def"><p><b>$k$-uplets.</b> Soit $E$ un ensemble à $n$ éléments. Un <b>$k$-uplet</b> d’éléments de $E$ est une liste ordonnée $(x_1,\dots,x_k)$, répétitions possibles. Il y en a $n^k$ (tirages successifs avec remise).</p></div>
+<div class="def"><p><b>Arrangements.</b> Un $k$-uplet d’éléments <b>deux à deux distincts</b> de $E$ s’appelle un <b>arrangement</b> (tirage successif sans remise). Leur nombre est $n(n-1)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}$.</p></div>
+<div class="def"><p><b>Permutations.</b> Une <b>permutation</b> de $E$ ($n$ éléments) est un arrangement des $n$ éléments, c’est-à-dire un ordre sur $E$. Il y en a $n!=n\times(n-1)\times\dots\times1$ (avec $0!=1$).</p></div>
+
+<h2>3. Combinaisons</h2>
+<div class="def"><p><b>Combinaison.</b> Une <b>combinaison</b> de $k$ éléments d’un ensemble à $n$ éléments est une <b>partie</b> (sous-ensemble) à $k$ éléments : l’ordre n’intervient pas. Leur nombre se note $\dbinom nk$ (« $k$ parmi $n$ ») et vaut</p>
+$$\binom nk=\dfrac{n!}{k!\,(n-k)!}=\dfrac{n(n-1)\cdots(n-k+1)}{k!}.$$</div>
+<div class="exemple"><p><b>Exemple.</b> Choisir 3 élèves parmi 12 pour un comité : $\dbinom{12}3=\dfrac{12\times11\times10}{6}=220$.</p></div>
+<div class="formule"><p><b>Propriétés</b> (pour $0\leqslant k\leqslant n$) :</p><ul><li>$\dbinom n0=\dbinom nn=1$, $\dbinom n1=n$, $\dbinom n2=\dfrac{n(n-1)}2$ ;</li><li><b>Symétrie</b> : $\dbinom nk=\dbinom n{n-k}$ ;</li><li><b>Relation de Pascal</b> : $\dbinom{n}{k}+\dbinom{n}{k+1}=\dbinom{n+1}{k+1}$ (pour $0\leqslant k\leqslant n-1$) ;</li><li><b>Somme</b> : $\displaystyle\sum_{k=0}^n\dbinom nk=2^n$ (nombre total de parties d’un ensemble à $n$ éléments).</li></ul></div>
+<p>La relation de Pascal se démontre en choisissant une partie à $k+1$ éléments parmi $n+1$, selon qu’elle contient ou non un élément fixé. Elle permet de construire le <b>triangle de Pascal</b> :</p>
+<table><tr><th>$n\backslash k$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>0</td><td>1</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>1</td><td>2</td><td>1</td><td></td><td></td><td></td></tr>
+<tr><td>3</td><td>1</td><td>3</td><td>3</td><td>1</td><td></td><td></td></tr>
+<tr><td>4</td><td>1</td><td>4</td><td>6</td><td>4</td><td>1</td><td></td></tr>
+<tr><td>5</td><td>1</td><td>5</td><td>10</td><td>10</td><td>5</td><td>1</td></tr></table>
+<div class="remarque"><p><b>Lien avec les identités remarquables.</b> Les lignes du triangle donnent les coefficients de $(a+b)^n$ : par exemple $(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$.</p></div>
+
+<h2>4. Stratégie pour dénombrer</h2>
+<div class="methode"><p><b>Méthode.</b> Se demander : (1) l’<b>ordre</b> compte-t-il ? (2) les <b>répétitions</b> sont-elles autorisées ?</p>
+<table><tr><th></th><th>avec répétition</th><th>sans répétition</th></tr><tr><td>ordre compte</td><td>$n^k$ ($k$-uplets)</td><td>$\dfrac{n!}{(n-k)!}$ (arrangements)</td></tr><tr><td>ordre ne compte pas</td><td></td><td>$\dbinom nk$ (combinaisons)</td></tr></table>
+<p>Pour une condition du type « au moins un », passer par le <b>contraire</b>. Pour « exactement… », découper en choix indépendants et multiplier.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $n^k$ ; $\dfrac{n!}{(n-k)!}$ ; $n!$ ; $\dbinom nk=\dfrac{n!}{k!(n-k)!}$ ; $\dbinom nk=\dbinom n{n-k}$ ; $\dbinom nk+\dbinom n{k+1}=\dbinom{n+1}{k+1}$ ; $\sum_{k=0}^n\dbinom nk=2^n$. Probabilité équiprobable : $\dfrac{\text{cas favorables}}{\text{cas possibles}}$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Codes et ordres</h3><ol><li>Combien de codes à 4 chiffres existe-t-il ? Combien ont 4 chiffres tous distincts ?</li><li>Combien d’anagrammes (avec ou sans sens) du mot MATHS ?</li><li>Dans une course de 8 coureurs, de combien de façons peut-on former le podium (or, argent, bronze) ?</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Comités</h3><p>Une classe compte 11 élèves : 6 filles et 5 garçons. On forme un comité de 4 élèves.</p><ol><li>Combien de comités différents peut-on former ?</li><li>Combien comptent au moins un garçon ?</li><li>Combien comptent exactement 2 filles ?</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Mains de cartes</h3><p>On tire simultanément 5 cartes dans un jeu de 32 cartes (dont 4 as).</p><ol><li>Combien y a-t-il de mains possibles ?</li><li>Combien de mains contiennent exactement 2 as ? En déduire la probabilité de cet événement (arrondie à $10^{-3}$).</li><li>Combien de mains contiennent au moins un as ?</li><li>Montrer que $\dbinom{32}5=\dbinom{31}4+\dbinom{31}5$ sans calcul, en interprétant le résultat.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="4">Deux questions à se poser : l’ordre compte-t-il ? les répétitions sont-elles autorisées ? Elles donnent la formule.</li>
+<li data-sec="2">$k$-uplets avec répétition : $n^k$ ; arrangements sans répétition : $\dfrac{n!}{(n-k)!}$ ; permutations : $n!$.</li>
+<li data-sec="1">Principe multiplicatif : $k$ choix successifs à $n_1,\dots,n_k$ possibilités donnent $n_1\times\dots\times n_k$ résultats.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. Chaque chiffre a 10 possibilités : $10^4=10\,000$ codes. Tous distincts : $10\times9\times8\times7=5\,040$.</p><p>2. MATHS a 5 lettres distinctes : $5!=120$ anagrammes.</p><p>3. Arrangement de 3 parmi 8 : $8\times7\times6=336$ podiums.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Combinaison : $\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$ (l’ordre ne compte pas).</li>
+<li data-sec="4">« Au moins un » : passer par le contraire.</li>
+<li data-sec="4">« Exactement » : découper en choix indépendants et multiplier les nombres de possibilités.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. $\dbinom{11}4=\dfrac{11\times10\times9\times8}{24}=330$.</p><p>2. Contraire : aucun garçon, c’est-à-dire 4 filles : $\dbinom64=15$. Donc $330-15=315$ comités.</p><p>3. 2 filles parmi 6 et 2 garçons parmi 5 : $\dbinom62\times\dbinom52=15\times10=150$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Combinaison : $\dbinom nk$ est le nombre de parties à $k$ éléments d’un ensemble à $n$ éléments.</li>
+<li data-sec="3">Relation de Pascal : $\dbinom nk+\dbinom n{k+1}=\dbinom{n+1}{k+1}$ ; symétrie : $\dbinom nk=\dbinom n{n-k}$.</li>
+<li data-sec="4">« Au moins un » : passer par le contraire.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. $\dbinom{32}5=\dfrac{32\times31\times30\times29\times28}{120}=201\,376$.</p><p>2. 2 as parmi 4 et 3 cartes non as parmi 28 : $\dbinom42\times\dbinom{28}3=6\times3\,276=19\,656$. Mains équiprobables : $p=\dfrac{19\,656}{201\,376}\approx0{,}098$.</p><p>3. Contraire : aucun as, soit 5 cartes parmi 28 : $\dbinom{28}5=98\,280$. Donc $201\,376-98\,280=103\,096$ mains.</p><p>4. C’est la relation de Pascal : on fixe une carte précise parmi les 32. Les mains de 5 cartes qui la contiennent sont obtenues en choisissant 4 autres cartes parmi 31 : $\dbinom{31}4$. Celles qui ne la contiennent pas se choisissent parmi les 31 autres : $\dbinom{31}5$. Les deux cas sont disjoints et couvrent toutes les mains, d’où $\dbinom{32}5=\dbinom{31}4+\dbinom{31}5$.</p></div>
+</section>

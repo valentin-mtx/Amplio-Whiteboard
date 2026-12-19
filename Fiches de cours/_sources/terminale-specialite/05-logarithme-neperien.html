@@ -1,0 +1,55 @@
+<h1>La fonction logarithme népérien</h1>
+<p class="intro">Le logarithme népérien est la fonction réciproque de l’exponentielle : il transforme les produits en sommes et permet de résoudre les équations où l’inconnue est en exposant.</p>
+
+<h2>1. Définition</h2>
+<div class="def"><p><b>Définition.</b> Pour tout réel $a&gt;0$, l’équation $e^x=a$ admet une unique solution, notée $\ln a$. La fonction $\ln$ est définie sur $]0\,;+\infty[$ et :</p>
+<ul><li>$e^{\ln a}=a$ pour tout $a&gt;0$ ;</li><li>$\ln(e^x)=x$ pour tout réel $x$ ;</li><li>$\ln1=0$, $\ln e=1$.</li></ul></div>
+<p>Les courbes de $\exp$ et de $\ln$ sont symétriques par rapport à la droite $y=x$.</p>
+
+<h2>2. Propriétés algébriques</h2>
+<div class="formule"><p>Pour tous réels $a&gt;0$, $b&gt;0$ et tout entier $n$ :</p>
+<ul><li>$\ln(ab)=\ln a+\ln b$ ;</li><li>$\ln\dfrac1a=-\ln a$ et $\ln\dfrac ab=\ln a-\ln b$ ;</li><li>$\ln(a^n)=n\ln a$ ; $\ln\sqrt a=\dfrac12\ln a$.</li></ul></div>
+<div class="exemple"><p><b>Exemple.</b> $\ln 8=\ln(2^3)=3\ln2$ ; $\ln\dfrac{6}{5}=\ln2+\ln3-\ln5$.</p></div>
+
+<h2>3. Étude de la fonction</h2>
+<div class="thm"><p><b>Dérivée et variations.</b> $\ln$ est dérivable sur $]0\,;+\infty[$ et $\ln'(x)=\dfrac1x$. Elle est donc <b>strictement croissante</b>. Pour $u$ dérivable et strictement positive : $(\ln u)'=\dfrac{u'}{u}$.</p></div>
+<div class="prop"><p><b>Conséquences.</b> Pour $a$ et $b$ strictement positifs :</p><ul><li>$\ln a=\ln b\iff a=b$ ; $\ln a&lt;\ln b\iff a&lt;b$ ;</li><li>$\ln x&gt;0\iff x&gt;1$ ; $\ln x&lt;0\iff0&lt;x&lt;1$.</li></ul></div>
+<div class="formule"><p><b>Limites.</b> $\displaystyle\lim_{x\to+\infty}\ln x=+\infty$, $\displaystyle\lim_{x\to0^+}\ln x=-\infty$ ; croissances comparées : $\displaystyle\lim_{x\to+\infty}\dfrac{\ln x}x=0$, $\displaystyle\lim_{x\to0^+}x\ln x=0$ ; $\displaystyle\lim_{x\to0}\dfrac{\ln(1+x)}x=1$.</p></div>
+<table><tr><th>$x$</th><th>$0$</th><th>$1$</th><th>$e$</th><th>$+\infty$</th></tr><tr><td>$\ln x$</td><td>$-\infty$ $\nearrow$</td><td>$0$</td><td>$1$</td><td>$\nearrow$ $+\infty$</td></tr></table>
+<div class="prop"><p><b>Convexité.</b> $\ln''(x)=-\dfrac1{x^2}&lt;0$ : $\ln$ est <b>concave</b>. Sa tangente en $1$ ($y=x-1$) donne $\ln x\leqslant x-1$ pour tout $x&gt;0$.</p></div>
+
+<h2>4. Équations et inéquations</h2>
+<div class="methode"><p><b>Méthode.</b> (1) Déterminer l’ensemble de définition (les expressions dans $\ln$ doivent être strictement positives) ; (2) transformer pour obtenir $\ln A=\ln B$ ou $\ln A=k$ ; (3) résoudre ; (4) vérifier que les solutions sont dans le domaine. Pour résoudre $e^x=k$ ($k&gt;0$) : $x=\ln k$ ; $q^n&gt;k$ : prendre le $\ln$ (attention au signe de $\ln q$).</p></div>
+<div class="exemple"><p><b>Exemple.</b> $e^{2x}=5\iff2x=\ln5\iff x=\dfrac{\ln5}2$. $\ln x\leqslant2\iff0&lt;x\leqslant e^2$.</p></div>
+<div class="remarque"><p><b>Autres bases.</b> Le logarithme décimal $\log x=\dfrac{\ln x}{\ln10}$ vérifie $\log10^n=n$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $\ln(ab)=\ln a+\ln b$ ; $\ln(a^n)=n\ln a$ ; $\ln'(x)=\dfrac1x$ ; $(\ln u)'=\dfrac{u'}u$ ; $\ln$ strictement croissante, concave, $\ln1=0$, $\ln e=1$ ; $\lim\dfrac{\ln x}x=0$ ; $\lim_{0^+}x\ln x=0$ ; $\ln x\leqslant x-1$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Équations et inéquations</h3><p>Résoudre dans $\mathbb{R}$ après avoir précisé l’ensemble de définition :</p><ol><li>$\ln(2x-1)=\ln(x+3)$ ;</li><li>$\ln x+\ln(x-3)=\ln4$ ;</li><li>$\ln x\leqslant2$ ;</li><li>$e^x&gt;5$.</li></ol></div>
+<div class="exercice"><h3>Exercice 2 · Étude de $f(x)=x-\ln x$</h3><p>On considère $f(x)=x-\ln x$ sur $]0\,;+\infty[$.</p><ol><li>Déterminer les limites de $f$ en $0$ et en $+\infty$.</li><li>Étudier les variations de $f$.</li><li>En déduire que $\ln x&lt;x$ pour tout $x&gt;0$.</li></ol></div>
+<div class="exercice"><h3>Exercice 3 · Étude de $f(x)=\dfrac{\ln x}{x}$</h3><p>Soit $f(x)=\dfrac{\ln x}{x}$ sur $]0\,;+\infty[$.</p><ol><li>Calculer les limites de $f$ aux bornes. Que peut-on dire de la courbe ?</li><li>Montrer que $f'(x)=\dfrac{1-\ln x}{x^2}$ puis dresser le tableau de variations.</li><li>Montrer que l’équation $f(x)=0{,}2$ admet exactement deux solutions.</li><li>Déduire de la question 2 que $\ln x\leqslant\dfrac xe$ pour tout $x&gt;0$.</li></ol></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="4">Méthode : déterminer le domaine (arguments de $\ln$ strictement positifs), transformer en $\ln A=\ln B$, résoudre et vérifier le domaine.</li>
+<li data-sec="3">$\ln$ est strictement croissante : $\ln a&lt;\ln b\iff a&lt;b$.</li>
+<li data-sec="1">Pour $a&gt;0$ : $e^x=a\iff x=\ln a$ ; $\ln(e^x)=x$.</li>
+<li data-sec="2">$\ln(ab)=\ln a+\ln b$ ; $\ln(a^n)=n\ln a$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1. Domaine : $2x-1&gt;0$ et $x+3&gt;0$, soit $x&gt;\dfrac12$. L’équation équivaut à $2x-1=x+3$, soit $x=4$, qui est bien dans le domaine. $S=\{4\}$.</p><p>2. Domaine : $x&gt;0$ et $x-3&gt;0$, soit $x&gt;3$. On a $\ln\bigl(x(x-3)\bigr)=\ln4\iff x^2-3x-4=0$. Discriminant $9+16=25$ : $x=4$ ou $x=-1$. Seul $4$ est dans le domaine. $S=\{4\}$.</p><p>3. Domaine $]0\,;+\infty[$. $\ln x\leqslant2=\ln e^2\iff x\leqslant e^2$. $S=]0\,;e^2]$.</p><p>4. $e^x&gt;5\iff x&gt;\ln5$. $S=]\ln5\,;+\infty[$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Dérivée : $\ln'(x)=\dfrac1x$ ; pour $u&gt;0$, $(\ln u)'=\dfrac{u'}{u}$.</li>
+<li data-sec="3">Forme $\infty-\infty$ : factoriser par $x$, puis utiliser $\dfrac{\ln x}{x}\to0$ en $+\infty$ (croissances comparées).</li>
+<li data-sec="3">Signe de $f'$ et tableau de variations : le minimum donne le signe de $f$ sur tout l’intervalle.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1. En $0^+$ : $-\ln x\to+\infty$ et $x\to0$, donc $f(x)\to+\infty$. En $+\infty$ : $f(x)=x\left(1-\dfrac{\ln x}{x}\right)$ avec $\dfrac{\ln x}x\to0$, donc $f(x)\to+\infty$.</p><p>2. $f'(x)=1-\dfrac1x=\dfrac{x-1}x$, du signe de $x-1$ sur $]0\,;+\infty[$. $f$ est décroissante sur $]0\,;1]$ puis croissante sur $[1\,;+\infty[$. Son minimum est $f(1)=1-0=1$.</p><p>3. $f(x)\geqslant1&gt;0$ pour tout $x&gt;0$, donc $x-\ln x&gt;0$, soit $\ln x&lt;x$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-fiche="04-derivation-et-convexite" data-sec="1">Dérivée d’un quotient : $\left(\dfrac uv\right)'=\dfrac{u'v-uv'}{v^2}$.</li>
+<li data-fiche="03-limites-de-fonctions-et-continuite" data-sec="1">Asymptote horizontale $y=\ell$ si $\lim_{\pm\infty}f=\ell$ ; asymptote verticale $x=a$ si $\lim_{a}f=\pm\infty$.</li>
+<li data-fiche="03-limites-de-fonctions-et-continuite" data-sec="5">TVI avec stricte monotonie : sur chaque intervalle où $f$ est continue et strictement monotone, l’équation $f(x)=k$ a une unique solution.</li>
+<li data-sec="3">Une inégalité valable sur tout l’intervalle se lit dans le tableau de variations (extremum).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1. En $+\infty$ : $\dfrac{\ln x}x\to0$ (croissances comparées) : asymptote horizontale $y=0$. En $0^+$ : $\ln x\to-\infty$ et $\dfrac1x\to+\infty$, donc $f(x)\to-\infty$ : asymptote verticale $x=0$.</p><p>2. $f'(x)=\dfrac{\frac1x\times x-\ln x\times1}{x^2}=\dfrac{1-\ln x}{x^2}$. Le signe est celui de $1-\ln x$, positif si $x\leqslant e$. Donc $f$ croît sur $]0\,;e]$, décroît sur $[e\,;+\infty[$ ; maximum $f(e)=\dfrac1e\approx0{,}368$.</p><table><tr><th>$x$</th><th>$0$</th><th>$e$</th><th>$+\infty$</th></tr><tr><td>$f(x)$</td><td>$-\infty$ $\nearrow$</td><td>$\dfrac1e$</td><td>$\searrow$ $0$</td></tr></table><p>3. Sur $]0\,;e]$, $f$ est continue et strictement croissante de $-\infty$ à $\dfrac1e$ ; or $0&lt;0{,}2&lt;\dfrac1e$ : d’après le corollaire du TVI, une unique solution dans $]0\,;e[$. Sur $[e\,;+\infty[$, $f$ est continue et strictement décroissante de $\dfrac1e$ vers $0$ (non atteint) : une unique solution dans $]e\,;+\infty[$. Au total, exactement deux solutions.</p><p>4. $f(x)\leqslant f(e)=\dfrac1e$, soit $\dfrac{\ln x}x\leqslant\dfrac1e$, et on multiplie par $x&gt;0$ : $\ln x\leqslant\dfrac xe$.</p></div>
+</section>

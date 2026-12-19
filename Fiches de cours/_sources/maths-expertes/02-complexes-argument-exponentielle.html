@@ -1,0 +1,72 @@
+<h1>Argument, forme trigonométrique et exponentielle</h1>
+<p class="intro">Chaque nombre complexe non nul se repère par sa distance à l’origine et son angle. Cette écriture transforme les produits en simples additions d’angles : c’est l’outil des rotations et des puissances.</p>
+
+<h2>1. Plan complexe, affixe, argument</h2>
+<p>Dans un repère orthonormé direct $(O\,;\vec u,\vec v)$, le point $M(a\,;\,b)$ a pour <b>affixe</b> $z=a+ib$ ; on dit que $z$ est l’affixe de $M$ et du vecteur $\overrightarrow{OM}$.</p>
+<div class="def"><p><b>Définition.</b> Soit $z\neq0$ et $M$ son image. Un <b>argument</b> de $z$ est une mesure $\theta$ (en radians) de l’angle $(\vec u,\overrightarrow{OM})$. On note $\arg(z)=\theta\ [2\pi]$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> $z$ est réel strictement positif $\iff\arg z=0\,[2\pi]$ ; réel strictement négatif $\iff\arg z=\pi\,[2\pi]$ ; imaginaire pur de partie imaginaire positive (resp. négative) $\iff\arg z=\dfrac\pi2$ (resp. $-\dfrac\pi2$) $[2\pi]$. De plus $\arg\overline{z}=-\arg z$ et $\arg(-z)=\arg z+\pi$.</p></div>
+
+<h2>2. Forme trigonométrique</h2>
+<div class="prop"><p><b>Propriété.</b> Si $r=|z|$ et $\theta=\arg z$, alors $z=r(\cos\theta+i\sin\theta)$ (<b>forme trigonométrique</b>), avec</p>
+$$\cos\theta=\dfrac{a}{r},\qquad\sin\theta=\dfrac{b}{r}\qquad(z=a+ib).$$</div>
+<div class="methode"><p><b>Méthode.</b> Pour passer de $a+ib$ à la forme trigonométrique : calculer $r=\sqrt{a^2+b^2}$, puis chercher $\theta$ vérifiant $\cos\theta=\dfrac ar$ et $\sin\theta=\dfrac br$. Les <b>deux</b> égalités sont nécessaires (le signe de $a$ et de $b$ fixe le bon quadrant). Réciproquement : $a=r\cos\theta$, $b=r\sin\theta$.</p></div>
+<table><tr><th>$\theta$</th><th>$0$</th><th>$\dfrac\pi6$</th><th>$\dfrac\pi4$</th><th>$\dfrac\pi3$</th><th>$\dfrac\pi2$</th></tr><tr><td>$\cos\theta$</td><td>$1$</td><td>$\dfrac{\sqrt3}{2}$</td><td>$\dfrac{\sqrt2}{2}$</td><td>$\dfrac12$</td><td>$0$</td></tr><tr><td>$\sin\theta$</td><td>$0$</td><td>$\dfrac12$</td><td>$\dfrac{\sqrt2}{2}$</td><td>$\dfrac{\sqrt3}{2}$</td><td>$1$</td></tr></table>
+<div class="exemple"><p><b>Exemple.</b> $z=1+i\sqrt3$ : $r=\sqrt{1+3}=2$ ; $\cos\theta=\dfrac12$, $\sin\theta=\dfrac{\sqrt3}2$ donc $\theta=\dfrac\pi3$ et $z=2\left(\cos\dfrac\pi3+i\sin\dfrac\pi3\right)$.</p></div>
+
+<h2>3. Forme exponentielle</h2>
+<div class="def"><p><b>Définition.</b> Pour tout réel $\theta$, on note $e^{i\theta}=\cos\theta+i\sin\theta$. Tout complexe non nul s’écrit $z=re^{i\theta}$ avec $r=|z|>0$ et $\theta=\arg z$ (<b>forme exponentielle</b>).</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour tous réels $\theta,\theta'$ et tout entier $n$ :</p>
+<ul><li>$e^{i\theta}e^{i\theta'}=e^{i(\theta+\theta')}$, $\ \dfrac{e^{i\theta}}{e^{i\theta'}}=e^{i(\theta-\theta')}$, $\ \overline{e^{i\theta}}=e^{-i\theta}=\dfrac1{e^{i\theta}}$ ;</li><li>$|e^{i\theta}|=1$ ; $\ e^{i\pi}=-1$, $\ e^{i\pi/2}=i$ ;</li><li>$\left(e^{i\theta}\right)^n=e^{in\theta}$.</li></ul></div>
+
+<h2>4. Produit, quotient, puissance</h2>
+<div class="thm"><p><b>Théorème.</b> Pour $z,z'$ non nuls et $n\in\mathbb{Z}$ :</p>
+<ul><li>$|zz'|=|z||z'|$ et $\arg(zz')=\arg z+\arg z'\ [2\pi]$ ;</li><li>$\arg\dfrac{z}{z'}=\arg z-\arg z'\ [2\pi]$ ; $\ \arg\dfrac1z=-\arg z\ [2\pi]$ ;</li><li>$\arg(z^n)=n\arg z\ [2\pi]$.</li></ul></div>
+<div class="thm"><p><b>Formule de Moivre.</b> Pour tout réel $\theta$ et tout entier $n$ : $(\cos\theta+i\sin\theta)^n=\cos(n\theta)+i\sin(n\theta)$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $(1+i)^{20}$ : $1+i=\sqrt2\,e^{i\pi/4}$, donc $(1+i)^{20}=(\sqrt2)^{20}e^{i5\pi}=2^{10}\times(-1)=-1024$.</p></div>
+
+<h2>5. Formules d’Euler et linéarisation</h2>
+<div class="thm"><p><b>Formules d’Euler.</b> Pour tout réel $\theta$ :</p>
+$$\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}{2},\qquad\sin\theta=\dfrac{e^{i\theta}-e^{-i\theta}}{2i}.$$</div>
+<div class="methode"><p><b>Méthode.</b> Pour <b>linéariser</b> $\cos^n\theta$ ou $\sin^n\theta$, on remplace par les formules d’Euler, on développe avec le binôme, puis on regroupe $e^{ik\theta}+e^{-ik\theta}=2\cos(k\theta)$. Pour <b>retrouver</b> $\cos(n\theta)$ et $\sin(n\theta)$ en fonction de $\cos\theta$ et $\sin\theta$, on développe la formule de Moivre et on identifie parties réelle et imaginaire.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\cos^2\theta=\dfrac{(e^{i\theta}+e^{-i\theta})^2}{4}=\dfrac{e^{2i\theta}+2+e^{-2i\theta}}{4}=\dfrac{1+\cos2\theta}2$.</p></div>
+<div class="remarque"><p><b>Remarque.</b> Les formules d’addition viennent de $e^{i(a+b)}=e^{ia}e^{ib}$ : en prenant la partie réelle, $\cos(a+b)=\cos a\cos b-\sin a\sin b$.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $z=r(\cos\theta+i\sin\theta)=re^{i\theta}$ avec $r=|z|$, $\theta=\arg z$ ; $\arg(zz')=\arg z+\arg z'$ ; $\arg(z^n)=n\arg z$ ; Moivre : $(e^{i\theta})^n=e^{in\theta}$ ; Euler : $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$, $\sin\theta=\dfrac{e^{i\theta}-e^{-i\theta}}{2i}$ ; $e^{i\pi}=-1$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Changer de forme</h3><p>Donner la forme exponentielle de $z_1=1+i\sqrt3$, $z_2=-\sqrt2-i\sqrt2$ et $z_3=-4i$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Puissances et quotients</h3><p>1. Calculer $(1+i\sqrt3)^6$ puis $(1+i)^{20}$.</p><p>2. Écrire $\dfrac{1+i}{\sqrt3-i}$ sous forme exponentielle.</p></div>
+<div class="exercice"><h3>Exercice 3 · Valeurs exactes de $\cos\dfrac\pi{12}$ et $\sin\dfrac\pi{12}$</h3><p>1. Écrire $e^{i\pi/12}$ comme produit $e^{i\pi/3}\times e^{-i\pi/4}$.</p><p>2. En déduire les valeurs exactes de $\cos\dfrac\pi{12}$ et $\sin\dfrac\pi{12}$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Forme trigonométrique : $\cos\theta=\dfrac{a}{r}$ et $\sin\theta=\dfrac{b}{r}$ avec $r=\sqrt{a^2+b^2}$ ; les deux égalités fixent le bon quadrant.</li>
+<li data-sec="2">Valeurs remarquables de $\cos$ et $\sin$ en $\dfrac{\pi}{6}$, $\dfrac{\pi}{4}$, $\dfrac{\pi}{3}$.</li>
+<li data-sec="3">Forme exponentielle : $z=re^{i\theta}$ avec $r=|z|$ et $\theta=\arg z$.</li>
+<li data-sec="1">Imaginaire pur : $\arg z=\pm\dfrac{\pi}{2}$ selon le signe de la partie imaginaire.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$z_1$ : $r=2$, $\cos\theta=\dfrac12$, $\sin\theta=\dfrac{\sqrt3}2$, donc $\theta=\dfrac\pi3$ : $z_1=2e^{i\pi/3}$.</p>
+<p>$z_2$ : $r=\sqrt{2+2}=2$, $\cos\theta=-\dfrac{\sqrt2}2$, $\sin\theta=-\dfrac{\sqrt2}2$ : $\theta=-\dfrac{3\pi}4$ (ou $\dfrac{5\pi}4$). Donc $z_2=2e^{-3i\pi/4}$.</p>
+<p>$z_3=-4i$ : $r=4$, $\cos\theta=0$, $\sin\theta=-1$, donc $\theta=-\dfrac\pi2$ : $z_3=4e^{-i\pi/2}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">Puissance : $|z^n|=|z|^n$ et $\arg(z^n)=n\arg z\ [2\pi]$ ; avec la forme exponentielle, $\left(e^{i\theta}\right)^n=e^{in\theta}$.</li>
+<li data-sec="4">Quotient : $\left|\dfrac{z}{z'}\right|=\dfrac{|z|}{|z'|}$ et $\arg\dfrac{z}{z'}=\arg z-\arg z'\ [2\pi]$.</li>
+<li data-sec="3">Écrire chaque nombre ($1+i\sqrt3$, $1+i$, $\sqrt3-i$) sous forme exponentielle, en calculant son module et son argument.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1. $1+i\sqrt3=2e^{i\pi/3}$ donc $(1+i\sqrt3)^6=2^6e^{i6\pi/3}=64e^{2i\pi}=64$.</p>
+<p>$1+i=\sqrt2e^{i\pi/4}$ donc $(1+i)^{20}=(\sqrt2)^{20}e^{i5\pi}=1024\times(-1)=-1024$.</p>
+<p>2. $1+i=\sqrt2e^{i\pi/4}$ ; $\sqrt3-i$ a pour module $2$, $\cos\theta=\dfrac{\sqrt3}2$, $\sin\theta=-\dfrac12$, donc $\theta=-\dfrac\pi6$ : $\sqrt3-i=2e^{-i\pi/6}$. Le quotient vaut $\dfrac{\sqrt2}{2}e^{i(\pi/4+\pi/6)}=\dfrac{\sqrt2}2e^{5i\pi/12}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Produit et quotient : $e^{i\theta}\,e^{i\theta'}=e^{i(\theta+\theta')}$ et $\dfrac{e^{i\theta}}{e^{i\theta'}}=e^{i(\theta-\theta')}$.</li>
+<li data-fiche="01-complexes-forme-algebrique" data-sec="1">Unicité de la forme algébrique : $a+ib=a'+ib'\iff a=a'$ et $b=b'$.</li>
+<li data-sec="2">Valeurs remarquables de $\cos$ et $\sin$ en $\dfrac{\pi}{3}$ et $\dfrac{\pi}{4}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. $\dfrac\pi3-\dfrac\pi4=\dfrac{4\pi-3\pi}{12}=\dfrac\pi{12}$, donc $e^{i\pi/12}=e^{i\pi/3}e^{-i\pi/4}$.</p>
+<p>2. $e^{i\pi/3}=\dfrac12+i\dfrac{\sqrt3}2$ et $e^{-i\pi/4}=\dfrac{\sqrt2}2-i\dfrac{\sqrt2}2$. Le produit vaut</p>
+$$\left(\tfrac12+i\tfrac{\sqrt3}2\right)\left(\tfrac{\sqrt2}2-i\tfrac{\sqrt2}2\right)=\tfrac{\sqrt2}4+\tfrac{\sqrt6}4+i\left(\tfrac{\sqrt6}4-\tfrac{\sqrt2}4\right).$$
+<p>Par identification avec $\cos\dfrac\pi{12}+i\sin\dfrac\pi{12}$ : $\cos\dfrac\pi{12}=\dfrac{\sqrt6+\sqrt2}4$ et $\sin\dfrac\pi{12}=\dfrac{\sqrt6-\sqrt2}4$. (Contrôle : $\cos^2+\sin^2=\dfrac{8+2\sqrt{12}+8-2\sqrt{12}}{16}=1$.)</p></div>
+</section>

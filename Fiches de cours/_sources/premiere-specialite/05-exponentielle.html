@@ -1,0 +1,64 @@
+<h1>Fonction exponentielle</h1>
+<p class="intro">La fonction exponentielle est celle qui est « égale à sa propre vitesse de variation ». Elle modélise les phénomènes de croissance ou de décroissance proportionnelle : populations, capitaux, désintégration radioactive, refroidissement.</p>
+
+<h2>1. Définition</h2>
+<div class="thm"><p><b>Théorème et définition.</b> Il existe une unique fonction $f$ dérivable sur $\mathbb{R}$ telle que $f'=f$ et $f(0)=1$. On l’appelle <b>fonction exponentielle</b> et on la note $\exp$ ; on note aussi $\exp(x)=\mathrm{e}^x$, où $\mathrm{e}=\exp(1)\approx2{,}718$.</p></div>
+<div class="remarque"><p><b>Premières conséquences.</b> $\mathrm{e}^0=1$. L’exponentielle ne s’annule jamais et $\mathrm{e}^x&gt;0$ pour tout réel $x$. Comme $(\mathrm{e}^x)'=\mathrm{e}^x&gt;0$, elle est <b>strictement croissante</b> sur $\mathbb{R}$. La tangente en $0$ a pour équation $y=x+1$.</p></div>
+
+<h2>2. Propriétés algébriques</h2>
+<div class="formule"><p><b>Pour tous réels $a$, $b$ et tout entier $n$ :</b></p>
+$$\mathrm{e}^{a+b}=\mathrm{e}^a\,\mathrm{e}^b\qquad\mathrm{e}^{-a}=\frac{1}{\mathrm{e}^a}\qquad\mathrm{e}^{a-b}=\frac{\mathrm{e}^a}{\mathrm{e}^b}\qquad\left(\mathrm{e}^a\right)^n=\mathrm{e}^{na}$$</div>
+<p><i>Idée de la preuve.</i> Pour $b$ fixé, la fonction $x\mapsto\mathrm{e}^{x+b}/\mathrm{e}^{b}$ vérifie $g'=g$ et $g(0)=1$ : par unicité, elle est égale à $\exp$.</p>
+<div class="exemple"><p><b>Exemples.</b> $\mathrm{e}^3\times\mathrm{e}^{-1}=\mathrm{e}^2$ ; $\dfrac{\mathrm{e}^{2x+1}}{\mathrm{e}^{x-3}}=\mathrm{e}^{x+4}$ ; $(\mathrm{e}^{x})^2=\mathrm{e}^{2x}$ ; $\mathrm{e}^{-x}=\dfrac1{\mathrm{e}^{x}}$.</p></div>
+
+<h2>3. Équations, inéquations, comparaison</h2>
+<div class="prop"><p><b>Propriété.</b> Comme $\exp$ est strictement croissante : $\mathrm{e}^a=\mathrm{e}^b\iff a=b$ et $\mathrm{e}^a&lt;\mathrm{e}^b\iff a&lt;b$ (idem avec $\leqslant$).</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre $\mathrm{e}^{u(x)}=\mathrm{e}^{v(x)}$ ou une inégalité, on se ramène à $u(x)=v(x)$ ou $u(x)&lt;v(x)$, en écrivant éventuellement les deux membres sous la forme $\mathrm{e}^{\dots}$ (avec $1=\mathrm{e}^0$). On ne peut pas conclure si l’un des membres est négatif ou nul : $\mathrm{e}^x=-2$ n’a aucune solution.</p></div>
+
+<h2>4. Dérivée de $t\mapsto\mathrm{e}^{at+b}$</h2>
+<div class="prop"><p><b>Propriété.</b> Pour $a$ et $b$ réels, la fonction $x\mapsto\mathrm{e}^{ax+b}$ est dérivable sur $\mathbb{R}$ et sa dérivée est $x\mapsto a\,\mathrm{e}^{ax+b}$. Plus généralement, $(\mathrm{e}^{u})'=u'\mathrm{e}^{u}$.</p></div>
+<div class="exemple"><p><b>Exemples.</b> $(\mathrm{e}^{-2x+1})'=-2\mathrm{e}^{-2x+1}$ ; $\left((x+1)\mathrm{e}^x\right)'=\mathrm{e}^x+(x+1)\mathrm{e}^x=(x+2)\mathrm{e}^x$. Comme $\mathrm{e}^x&gt;0$, le signe de la dérivée est celui de l’autre facteur.</p></div>
+
+<h2>5. Lien avec les suites géométriques</h2>
+<div class="prop"><p><b>Propriété.</b> Pour tout réel $a$, la suite $(u_n)$ définie par $u_n=\mathrm{e}^{an}$ est géométrique de raison $\mathrm{e}^a$ et de premier terme $1$ : $u_{n+1}=\mathrm{e}^{a(n+1)}=\mathrm{e}^a\,u_n$. Elle est croissante si $a&gt;0$, décroissante si $a&lt;0$.</p></div>
+<div class="remarque"><p><b>Allure de la courbe.</b> Pour $x$ très négatif, $\mathrm{e}^x$ est positif et très proche de $0$ ; pour $x$ grand, $\mathrm{e}^x$ devient très grand, bien plus vite que toute fonction affine ou polynôme. Elle passe par $(0\,;\,1)$ et $(1\,;\,\mathrm{e})$.</p></div>
+<figure><svg viewBox="0 0 200 130" width="200"><line x1="10" y1="105" x2="195" y2="105" stroke="#111"/><line x1="100" y1="125" x2="100" y2="5" stroke="#111"/><path d="M10 104 Q70 103 100 85 T165 10" fill="none" stroke="#c8102e" stroke-width="2"/><circle cx="100" cy="85" r="3" fill="#111"/><text x="104" y="82" font-size="11">(0 ; 1)</text><text x="125" y="40" font-size="11" fill="#c8102e">y = e^x</text></svg><figcaption>La courbe de l’exponentielle : toujours au-dessus de l’axe des abscisses, croissante.</figcaption></figure>
+
+<div class="retenir"><p><b>À retenir.</b> $\exp'=\exp$, $\mathrm{e}^0=1$, $\mathrm{e}^x&gt;0$, $\exp$ strictement croissante. $\mathrm{e}^{a+b}=\mathrm{e}^a\mathrm{e}^b$, $\mathrm{e}^{-a}=\dfrac1{\mathrm{e}^a}$, $(\mathrm{e}^a)^n=\mathrm{e}^{na}$. $(\mathrm{e}^{ax+b})'=a\mathrm{e}^{ax+b}$. $\mathrm{e}^{an}$ est géométrique de raison $\mathrm{e}^a$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calcul et équations</h3><p>1) Simplifier : $A=\mathrm{e}^{5}\times\mathrm{e}^{-2}$ ; $B=\dfrac{(\mathrm{e}^{2})^{3}}{\mathrm{e}^{4}}$ ; $C=\dfrac{\mathrm{e}^{2x+1}}{\mathrm{e}^{x-3}}$. 2) Résoudre $\mathrm{e}^{2x-1}=\mathrm{e}^{x+3}$ puis $\mathrm{e}^{3x}\geqslant\mathrm{e}^{6}$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Dérivées et variations</h3><p>1) Dériver $f(x)=(x+1)\mathrm{e}^{x}$ et $g(x)=\mathrm{e}^{-2x+1}$. 2) Soit $h(x)=x\,\mathrm{e}^{-x}$. Calculer $h'(x)$ et dresser le tableau de variations de $h$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Suite et approximation</h3><p>Soit $(u_n)$ la suite définie par $u_n=3\,\mathrm{e}^{-0{,}5n}$. 1) Montrer que $(u_n)$ est géométrique et préciser sa raison et son sens de variation. 2) Calculer $u_2$ à $10^{-2}$ près. 3) Donner l’équation de la tangente en $0$ à la courbe de $x\mapsto\mathrm{e}^{2x}$ et en déduire une valeur approchée de $\mathrm{e}^{0{,}1}$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">$\mathrm{e}^{a+b}=\mathrm{e}^a\,\mathrm{e}^b$ ; $\mathrm{e}^{-a}=\dfrac{1}{\mathrm{e}^a}$ ; $(\mathrm{e}^a)^n=\mathrm{e}^{na}$.</li>
+<li data-sec="3">$\mathrm{e}^a=\mathrm{e}^b\iff a=b$ ; $\mathrm{e}^a\geqslant\mathrm{e}^b\iff a\geqslant b$ (exponentielle strictement croissante).</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>1) $A=\mathrm{e}^{5-2}=\mathrm{e}^3$. $B=\dfrac{\mathrm{e}^{6}}{\mathrm{e}^{4}}=\mathrm{e}^{2}$. $C=\mathrm{e}^{(2x+1)-(x-3)}=\mathrm{e}^{x+4}$.</p>
+<p>2) $\mathrm{e}^{2x-1}=\mathrm{e}^{x+3}\iff2x-1=x+3\iff x=4$. $S=\{4\}$.</p>
+<p>$\mathrm{e}^{3x}\geqslant\mathrm{e}^{6}\iff3x\geqslant6\iff x\geqslant2$. $S=[2\,;\,+\infty[$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="4">$\left(\mathrm{e}^{ax+b}\right)'=a\,\mathrm{e}^{ax+b}$ ; $(\mathrm{e}^u)'=u'\,\mathrm{e}^u$.</li>
+<li data-fiche="03-derivation" data-sec="3">Dérivée d’un produit : $(uv)'=u'v+uv'$.</li>
+<li data-sec="4">Signe : $\mathrm{e}^x>0$, donc le signe de la dérivée est celui du facteur restant.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1) $f'(x)=1\times\mathrm{e}^{x}+(x+1)\mathrm{e}^{x}=(x+2)\mathrm{e}^{x}$. $g'(x)=-2\,\mathrm{e}^{-2x+1}$.</p>
+<p>2) $h'(x)=\mathrm{e}^{-x}+x\times(-\mathrm{e}^{-x})=(1-x)\mathrm{e}^{-x}$. Comme $\mathrm{e}^{-x}&gt;0$, $h'(x)$ a le signe de $1-x$ : positif pour $x&lt;1$, négatif pour $x&gt;1$. $h(1)=\mathrm{e}^{-1}=\dfrac1{\mathrm{e}}\approx0{,}37$.</p>
+<table><tr><th>$x$</th><th>$-\infty$</th><th>$1$</th><th>$+\infty$</th></tr><tr><td>$h'(x)$</td><td></td><td>$+\ 0\ -$</td><td></td></tr><tr><td>$h$</td><td>$\nearrow$</td><td>$1/\mathrm{e}$</td><td>$\searrow$</td></tr></table>
+<p>$h$ admet un maximum $\dfrac1{\mathrm{e}}$ en $x=1$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-fiche="02-suites" data-sec="3">Suite géométrique : $u_{n+1}=q\,u_n$ ; le rapport $\dfrac{u_{n+1}}{u_n}$ est constant.</li>
+<li data-sec="5">$u_n=\mathrm{e}^{an}$ est géométrique de raison $\mathrm{e}^a$ ; sens de variation selon le signe de $a$.</li>
+<li data-fiche="03-derivation" data-sec="1">Tangente en $a$ : $y=f'(a)(x-a)+f(a)$.</li>
+<li data-fiche="03-derivation" data-sec="4">Approximation affine : $f(a+h)\approx f(a)+f'(a)\,h$ pour $h$ proche de $0$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1) $u_n=3\left(\mathrm{e}^{-0{,}5}\right)^n$ : c’est une suite géométrique de premier terme $u_0=3$ et de raison $q=\mathrm{e}^{-0{,}5}\approx0{,}607$. Comme $0&lt;q&lt;1$ et $u_0&gt;0$, la suite est décroissante.</p>
+<p>2) $u_2=3\,\mathrm{e}^{-1}\approx3\times0{,}368=1{,}10$.</p>
+<p>3) $f(x)=\mathrm{e}^{2x}$, $f'(x)=2\mathrm{e}^{2x}$, $f(0)=1$ et $f'(0)=2$ : la tangente est $y=2x+1$. Ainsi $\mathrm{e}^{2x}\approx1+2x$ pour $x$ proche de $0$, d’où avec $x=0{,}05$ : $\mathrm{e}^{0{,}1}\approx1+0{,}1=1{,}1$ (valeur exacte : $1{,}105\dots$).</p></div>
+</section>

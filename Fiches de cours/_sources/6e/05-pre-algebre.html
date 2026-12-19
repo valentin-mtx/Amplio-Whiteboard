@@ -1,0 +1,57 @@
+<h1>Pré-algèbre : motifs, égalités et inconnues</h1>
+<p class="intro">L’algèbre, c’est l’art de raisonner avec des lettres à la place des nombres. En 6e, on commence tout doucement avec des motifs qui grandissent et des balances en équilibre.</p>
+
+<h2>1. Motifs évolutifs</h2>
+<p>Un <b>motif évolutif</b> est une construction qui s’agrandit étape après étape. On cherche à le prolonger, puis à trouver une règle pour calculer n’importe quelle étape.</p>
+<div class="exemple"><p><b>Exemple.</b> On aligne des carrés avec des allumettes. Un carré : 4 allumettes ; deux carrés : 7 ; trois carrés : 10. À chaque étape on ajoute 3 allumettes (un nouveau carré partage un côté avec le précédent).</p>
+<table><tr><th>Nombre de carrés</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Allumettes</th><td>4</td><td>7</td><td>10</td><td>13</td><td>16</td></tr></table></div>
+<figure><svg viewBox="0 0 220 60" width="220"><rect x="10" y="10" width="40" height="40" fill="none" stroke="#111" stroke-width="2"/><rect x="50" y="10" width="40" height="40" fill="none" stroke="#111" stroke-width="2"/><rect x="90" y="10" width="40" height="40" fill="none" stroke="#111" stroke-width="2"/></svg><figcaption>Trois carrés alignés : 10 allumettes.</figcaption></figure>
+<div class="methode"><p><b>Généraliser.</b> Le premier carré demande 4 allumettes, chaque carré suivant en demande 3. Pour $n$ carrés : $1+3\times n$ allumettes (on peut aussi voir le motif comme une allumette de départ, puis $n$ groupes de 3). On écrit : <b>nombre d’allumettes</b> $=3\times n+1$.</p></div>
+<p>Pour 20 carrés : $3\times20+1=61$ allumettes. Remplacer la lettre $n$ par un nombre et calculer s’appelle <b>calculer une expression</b>.</p>
+
+<h2>2. Égalités et balances</h2>
+<p>Une <b>égalité</b> comme $5+3=8$ dit que deux écritures désignent le même nombre. On peut l’imaginer comme une balance en équilibre : ce qui est sur un plateau pèse autant que ce qui est sur l’autre.</p>
+<div class="prop"><p><b>Règle de la balance.</b> Une balance reste en équilibre si on enlève (ou on ajoute) la <b>même masse</b> sur chaque plateau, ou si on partage chaque plateau en parts égales.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\square+5=12$. On enlève 5 de chaque côté : $\square=12-5=7$.</p></div>
+
+<h2>3. Rechercher un nombre inconnu</h2>
+<p>Quand un nombre est inconnu, on le représente par une case $\square$, un point d’interrogation ou une <b>lettre</b> comme $x$. L’égalité qui le contient s’appelle une <b>équation</b> ; la valeur qui la rend vraie est la <b>solution</b>.</p>
+<div class="methode"><p><b>Méthode.</b> Pour trouver l’inconnue, on « défait » les opérations dans l’ordre inverse : on enlève ce qu’on a ajouté, on divise ce qu’on a multiplié. Pour finir, on <b>vérifie</b> en remplaçant par la solution.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $2\times x+3=17$. On enlève 3 : $2\times x=14$. On divise par 2 : $x=7$. Vérification : $2\times7+3=17$.</p></div>
+<table><tr><th>Équation</th><th>Étape</th><th>Solution</th></tr>
+<tr><td>$x+8=21$</td><td>$21-8$</td><td>$x=13$</td></tr>
+<tr><td>$x-4=9$</td><td>$9+4$</td><td>$x=13$</td></tr>
+<tr><td>$5\times x=35$</td><td>$35\div5$</td><td>$x=7$</td></tr></table>
+
+<h2>4. Passage à l’écriture symbolique</h2>
+<p>On écrit « 5 fois $x$ » sous la forme $5x$ (le signe $\times$ s’oublie devant une lettre) et « $x$ plus 3 » sous la forme $x+3$. Une formule à connaître : le périmètre d’un carré de côté $c$ est $4\times c$, soit $4c$.</p>
+<div class="remarque"><p><b>Attention.</b> $3x$ veut dire $3\times x$, et non pas « 3 puis $x$ ». Si $x=5$, alors $3x=15$ (et pas 35).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> Un motif peut s’exprimer par une règle ($3n+1$) ; une égalité est une balance en équilibre ; on garde l’équilibre en faisant la même chose des deux côtés ; pour résoudre, on défait les opérations dans l’ordre inverse puis on vérifie ; $5x$ signifie $5\times x$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Un motif</h3><p>Avec des allumettes, on construit des triangles alignés. Un triangle : 3 allumettes ; deux triangles accolés : 5 ; trois : 7.<br>1) Combien d’allumettes pour 4 triangles ? pour 5 ?<br>2) Écrire une règle pour $n$ triangles.<br>3) Combien d’allumettes pour 30 triangles ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Nombres inconnus</h3><p>Trouver l’inconnue et vérifier :<br>a) $x+8=21$ ; b) $x-4=9$ ; c) $5\times x=35$ ; d) $2\times x+3=17$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Le prix du stylo</h3><p>Léa achète 3 stylos identiques et un cahier à $2$ €. Elle paie $11$ €. On note $x$ le prix d’un stylo.<br>1) Écrire une égalité avec $x$.<br>2) Trouver le prix d’un stylo.<br>3) Combien aurait coûté l’achat de 5 stylos seulement ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Motif : repérer l’accroissement d’une étape à la suivante, puis l’écrire en fonction du numéro d’étape $n$.</li>
+<li data-sec="1">Pour calculer une étape : remplacer la lettre $n$ par le numéro de l’étape.</li>
+<li data-sec="4">Écriture : $3\times n$ s’écrit $3n$ ; $3n$ signifie « 3 fois $n$ ».</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1) Le premier triangle demande 3 allumettes, chaque triangle suivant en ajoute 2. Pour 4 triangles : $7+2=9$ ; pour 5 triangles : $9+2=11$.<br>2) Pour $n$ triangles : $1+2\times n$ allumettes, soit $2n+1$ (vérification : $n=3$ donne $7$ ✓.).<br>3) $2\times30+1=61$ allumettes.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="3">Défaire les opérations dans l’ordre inverse : soustraire pour annuler une addition, diviser pour annuler une multiplication.</li>
+<li data-sec="3">Vérifier la solution en remplaçant l’inconnue par le nombre trouvé.</li>
+<li data-sec="2">Garder l’équilibre : faire la même opération des deux côtés de l’égalité.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>a) $x=21-8=13$ ; vérification $13+8=21$.<br>b) $x=9+4=13$ ; vérification $13-4=9$.<br>c) $x=35\div5=7$ ; vérification $5\times7=35$.<br>d) On enlève 3 : $2\times x=14$, puis $x=14\div2=7$ ; vérification $2\times7+3=17$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Une égalité traduit un total : la somme des dépenses est égale au montant payé.</li>
+<li data-sec="4">Désigner l’inconnue par une lettre (par exemple $x$) et écrire « 3 fois $x$ » sous la forme $3\times x$ ou $3x$.</li>
+<li data-sec="3">Méthode : défaire les opérations dans l’ordre inverse, puis vérifier.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) $3\times x+2=11$.<br>2) On enlève 2 : $3\times x=9$, puis $x=9\div3=3$. Un stylo coûte <b>3 €</b>. Vérification : $3\times3+2=11$.<br>3) $5\times3=15$ € pour 5 stylos.</p></div>
+</section>

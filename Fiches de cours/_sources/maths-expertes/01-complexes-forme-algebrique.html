@@ -1,0 +1,70 @@
+<h1>Nombres complexes : forme algébrique</h1>
+<p class="intro">Les nombres complexes prolongent les réels pour que toute équation du second degré ait des solutions. On y ajoute un nombre imaginaire $i$ tel que $i^2=-1$, et tout le calcul algébrique habituel reste valable.</p>
+
+<h2>1. L’ensemble $\mathbb{C}$ et la forme algébrique</h2>
+<div class="def"><p><b>Définition.</b> Il existe un nombre, noté $i$, tel que $i^2=-1$. Un <b>nombre complexe</b> s’écrit de façon unique $z=a+ib$ avec $a$ et $b$ réels (<b>forme algébrique</b>). On note $\mathbb{C}$ leur ensemble.</p>
+<ul><li>$a=\mathrm{Re}(z)$ est la <b>partie réelle</b> ;</li><li>$b=\mathrm{Im}(z)$ est la <b>partie imaginaire</b> (c’est un réel).</li></ul></div>
+<div class="prop"><p><b>Propriétés.</b></p>
+<ul><li>$z$ est <b>réel</b> si $\mathrm{Im}(z)=0$ ; $z$ est <b>imaginaire pur</b> si $\mathrm{Re}(z)=0$.</li><li><b>Unicité</b> : $a+ib=a'+ib'$ équivaut à $a=a'$ et $b=b'$. En particulier $z=0$ équivaut à $a=b=0$.</li><li>Les puissances de $i$ se répètent : $i^2=-1$, $i^3=-i$, $i^4=1$, donc $i^{4k+r}=i^r$.</li></ul></div>
+
+<h2>2. Calculs</h2>
+<p>On additionne et on multiplie comme avec des polynômes en $i$, en remplaçant $i^2$ par $-1$ :</p>
+$$(a+ib)+(c+id)=(a+c)+i(b+d),\qquad (a+ib)(c+id)=(ac-bd)+i(ad+bc).$$
+<div class="exemple"><p><b>Exemple.</b> $(2+3i)(1-4i)=2-8i+3i-12i^2=2-5i+12=14-5i$.</p></div>
+<p>Les identités remarquables restent vraies, par exemple $(a+ib)^2=a^2-b^2+2abi$.</p>
+
+<h2>3. Conjugué</h2>
+<div class="def"><p><b>Définition.</b> Le <b>conjugué</b> de $z=a+ib$ est $\overline{z}=a-ib$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour tous $z,z'$ complexes :</p>
+<ul><li>$\overline{z+z'}=\overline{z}+\overline{z'}$, $\ \overline{zz'}=\overline{z}\,\overline{z'}$, $\ \overline{z^n}=\overline{z}^{\,n}$, $\ \overline{\left(\dfrac{z}{z'}\right)}=\dfrac{\overline{z}}{\overline{z'}}$ ($z'\neq0$) ;</li><li>$\overline{\overline{z}}=z$ ;</li><li>$z+\overline{z}=2\,\mathrm{Re}(z)$ et $z-\overline{z}=2i\,\mathrm{Im}(z)$ ;</li><li>$z$ réel $\iff z=\overline{z}$ ; $z$ imaginaire pur $\iff z=-\overline{z}$ ;</li><li>$z\,\overline{z}=a^2+b^2$ (un réel positif).</li></ul></div>
+
+<h2>4. Module</h2>
+<div class="def"><p><b>Définition.</b> Le <b>module</b> de $z=a+ib$ est le réel positif $|z|=\sqrt{z\overline{z}}=\sqrt{a^2+b^2}$.</p></div>
+<div class="prop"><p><b>Propriétés.</b> Pour tous $z,z'$ complexes :</p>
+<ul><li>$|z|=0\iff z=0$ ; $\ |\overline{z}|=|z|$ ; $\ |-z|=|z|$ ;</li><li>$|zz'|=|z|\,|z'|$, $\ |z^n|=|z|^n$, $\ \left|\dfrac{z}{z'}\right|=\dfrac{|z|}{|z'|}$ ($z'\neq0$) ;</li><li><b>inégalité triangulaire</b> : $|z+z'|\leqslant|z|+|z'|$.</li></ul></div>
+
+<h2>5. Inverse et quotient</h2>
+<div class="methode"><p><b>Méthode.</b> Pour mettre $\dfrac{1}{z}$ ou $\dfrac{z}{z'}$ sous forme algébrique, on multiplie le numérateur et le dénominateur par le <b>conjugué du dénominateur</b> : $\dfrac{1}{z}=\dfrac{\overline{z}}{|z|^2}$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $\dfrac{3+i}{1-2i}=\dfrac{(3+i)(1+2i)}{(1-2i)(1+2i)}=\dfrac{3+6i+i-2}{1+4}=\dfrac{1+7i}{5}$.</p></div>
+
+<h2>6. Équations avec conjugué</h2>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre une équation contenant $z$ et $\overline{z}$, on pose $z=x+iy$ ($x,y$ réels), on développe, puis on identifie partie réelle et partie imaginaire : on obtient un système de deux équations réelles.</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $i^2=-1$ ; $z=a+ib$, $\overline{z}=a-ib$ ; $z\overline{z}=|z|^2=a^2+b^2$ ; $\mathrm{Re}(z)=\dfrac{z+\overline{z}}{2}$, $\mathrm{Im}(z)=\dfrac{z-\overline{z}}{2i}$ ; $|zz'|=|z||z'|$ ; $\dfrac1z=\dfrac{\overline z}{|z|^2}$ ; identification : $a+ib=a'+ib'\iff a=a'$ et $b=b'$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Calculs en forme algébrique</h3><p>Donner la forme algébrique de $z_1=(2+3i)(1-4i)$, de $z_2=\dfrac{3+i}{1-2i}$ et de $z_3=i^{2027}$. Calculer le module de $z_1$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Équations</h3><p>1. Résoudre dans $\mathbb{C}$ : $z^2-2z+5=0$.</p><p>2. Résoudre dans $\mathbb{C}$ : $3z-2\overline{z}=5+10i$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Identité du parallélogramme</h3><p>1. Montrer que, pour tous complexes $z_1$ et $z_2$ : $|z_1+z_2|^2+|z_1-z_2|^2=2\left(|z_1|^2+|z_2|^2\right)$.</p><p>2. Vérifier cette égalité avec $z_1=3+4i$ et $z_2=1-2i$.</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="2">Développer comme un polynôme en $i$, puis remplacer $i^2$ par $-1$.</li>
+<li data-sec="5">Quotient : multiplier en haut et en bas par le conjugué du dénominateur, $(a+ib)(a-ib)=a^2+b^2$.</li>
+<li data-sec="1">Puissances de $i$ : $i^4=1$, donc $i^{4k+r}=i^r$ (reste de la division par $4$).</li>
+<li data-sec="4">Module : $|a+ib|=\sqrt{a^2+b^2}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3>
+<p>$z_1=2-8i+3i-12i^2=2-5i+12=14-5i$.</p>
+<p>$z_2=\dfrac{(3+i)(1+2i)}{(1-2i)(1+2i)}=\dfrac{3+6i+i+2i^2}{5}=\dfrac{1+7i}{5}=\dfrac15+\dfrac75 i$.</p>
+<p>$2027=4\times506+3$, donc $i^{2027}=i^3=-i$.</p>
+<p>Module : $|z_1|=\sqrt{14^2+(-5)^2}=\sqrt{196+25}=\sqrt{221}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-fiche="03-complexes-equations-geometrie" data-sec="1">Si $\Delta&lt;0$, les solutions sont $\dfrac{-b\pm i\sqrt{-\Delta}}{2a}$.</li>
+<li data-sec="6">Équation avec $\overline{z}$ : poser $z=x+iy$, puis identifier parties réelle et imaginaire.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3>
+<p>1. $\Delta=(-2)^2-4\times5=-16=(4i)^2$. Les solutions sont $z=\dfrac{2\pm4i}{2}$, soit $1+2i$ et $1-2i$.</p>
+<p>2. On pose $z=x+iy$. Alors $3z-2\overline{z}=3x+3iy-2x+2iy=x+5iy$. L’équation donne $x+5iy=5+10i$, d’où, par identification, $x=5$ et $5y=10$, soit $y=2$. La seule solution est $z=5+2i$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="4">Pour tout complexe $u$ : $|u|^2=u\,\overline{u}$.</li>
+<li data-sec="3">Conjugué d’une somme : $\overline{z_1\pm z_2}=\overline{z_1}\pm\overline{z_2}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3>
+<p>1. On utilise $|u|^2=u\overline{u}$ :</p>
+$$|z_1+z_2|^2=(z_1+z_2)(\overline{z_1}+\overline{z_2})=|z_1|^2+z_1\overline{z_2}+\overline{z_1}z_2+|z_2|^2,$$
+$$|z_1-z_2|^2=|z_1|^2-z_1\overline{z_2}-\overline{z_1}z_2+|z_2|^2.$$
+<p>En additionnant, les termes croisés se compensent : on obtient $2|z_1|^2+2|z_2|^2$.</p>
+<p>2. $z_1+z_2=4+2i$ donc $|z_1+z_2|^2=16+4=20$. $z_1-z_2=2+6i$ donc $|z_1-z_2|^2=4+36=40$. Somme : $60$. D’autre part $|z_1|^2=25$, $|z_2|^2=5$ et $2(25+5)=60$. L’égalité est vérifiée.</p></div>
+</section>

@@ -1,0 +1,47 @@
+<h1>Proportions et évolutions</h1>
+<p class="intro">Pourcentages, hausses, baisses, évolutions successives et réciproques : ces outils servent à lire une information chiffrée dans les médias, en économie ou en sciences.</p>
+
+<h2>1. Proportions</h2>
+<div class="def"><p><b>Définition.</b> Si une partie $A$ de $n_A$ éléments est incluse dans un ensemble $E$ de $n_E$ éléments, la <b>proportion</b> de $A$ dans $E$ est $p=\dfrac{n_A}{n_E}$ (avec $0\leqslant p\leqslant1$), souvent exprimée en pourcentage : $p=\dfrac{t}{100}$.</p></div>
+<div class="prop"><p><b>Propriété.</b> Prendre $t\,\%$ d’une quantité $Q$, c’est calculer $\dfrac t{100}\times Q$. Si $A\subset B\subset E$ avec proportions $p_1$ de $A$ dans $B$ et $p_2$ de $B$ dans $E$, la proportion de $A$ dans $E$ est $p_1\times p_2$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $30\,\%$ de $40\,\%$ vaut $0{,}3\times0{,}4=0{,}12=12\,\%$ (et non $70\,\%$).</p></div>
+
+<h2>2. Évolutions et coefficient multiplicateur</h2>
+<div class="def"><p><b>Définition.</b> Une quantité passe de $V_i$ à $V_f$. Le <b>taux d’évolution</b> est $t=\dfrac{V_f-V_i}{V_i}$ et le <b>coefficient multiplicateur</b> $CM=\dfrac{V_f}{V_i}=1+t$.</p></div>
+<div class="prop"><p><b>Propriété.</b> Une hausse de $t\,\%$ correspond à $CM=1+\dfrac t{100}$ ; une baisse de $t\,\%$ à $CM=1-\dfrac t{100}$. Alors $V_f=CM\times V_i$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> Une baisse de $20\,\%$ : $CM=0{,}8$. Un article à $50$ € passe à $40$ €.</p></div>
+
+<h2>3. Évolutions successives et réciproque</h2>
+<div class="prop"><p><b>Propriété.</b> Deux évolutions successives de coefficients $CM_1$ et $CM_2$ équivalent à une seule de coefficient $CM_1\times CM_2$. L’évolution <b>réciproque</b> (qui ramène à la valeur de départ) a pour coefficient $\dfrac1{CM}$.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $+10\,\%$ puis $-10\,\%$ : $1{,}1\times0{,}9=0{,}99$, soit $-1\,\%$ au total. Pour compenser une hausse de $25\,\%$ : $\dfrac1{1{,}25}=0{,}8$, soit une baisse de $20\,\%$.</p></div>
+<div class="remarque"><p><b>Attention.</b> On n’additionne jamais les pourcentages d’évolutions successives. Une hausse de $t\,\%$ suivie d’une baisse de $t\,\%$ ne ramène pas à la valeur initiale.</p></div>
+<div class="methode"><p><b>Taux moyen.</b> Pour $n$ évolutions identiques de coefficient global $CM$, le coefficient moyen est $CM^{1/n}$ (racine $n$-ième).</p></div>
+
+<div class="retenir"><p><b>À retenir.</b> $t=\dfrac{V_f-V_i}{V_i}$ ; $CM=1+t$ ; $V_f=CM\times V_i$ ; successives : $CM_1\times CM_2$ ; réciproque : $\dfrac1{CM}$ ; proportion de proportion : produit.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Taux d’évolution</h3><p>Le prix d’un abonnement passe de $24$ € à $27{,}60$ €. Calculer le taux d’évolution. Puis un autre prix baisse de $15\,\%$ pour arriver à $68$ € : quel était le prix initial ?</p></div>
+<div class="exercice"><h3>Exercice 2 · Évolutions successives</h3><p>Un prix augmente de $20\,\%$ puis baisse de $20\,\%$. Quel est le taux global ? Quelle baisse faut-il appliquer après une hausse de $20\,\%$ pour revenir au prix de départ ?</p></div>
+<div class="exercice"><h3>Exercice 3 · Proportions</h3><p>Dans un lycée de $1\,200$ élèves, $55\,\%$ sont des filles. Parmi elles, $40\,\%$ pratiquent un sport en club. Parmi tous les élèves, $30\,\%$ pratiquent un sport en club. Quelle proportion des garçons pratique un sport en club ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">Proportion : $p=\dfrac{n_A}{n_E}$ ; prendre $t\,\%$ d’une quantité, c’est multiplier par $\dfrac t{100}$.</li>
+<li data-sec="1">Proportion de proportion : le produit $p_1\times p_2$.</li>
+<li data-fiche="10-statistiques" data-sec="3">Fréquence conditionnelle : diviser l’effectif par le total de la ligne ou de la colonne concernée.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>$t=\dfrac{27{,}60-24}{24}=\dfrac{3{,}6}{24}=0{,}15$, soit $+15\,\%$. Pour la baisse : $CM=0{,}85$, $V_i=\dfrac{68}{0{,}85}=80$ €.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="2">Taux : $t=\dfrac{V_f-V_i}{V_i}$ ; coefficient multiplicateur $CM=1+t$.</li>
+<li data-sec="2">Valeur finale : $V_f=CM\times V_i$, donc $V_i=\dfrac{V_f}{CM}$.</li>
+<li data-sec="2">Baisse de $t\,\%$ : $CM=1-\dfrac t{100}$.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>$CM=1{,}2\times0{,}8=0{,}96$, soit $-4\,\%$ au total. Réciproque : $\dfrac1{1{,}2}\approx0{,}8333$, soit une baisse d’environ $16{,}7\,\%$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="3">Évolutions successives : les coefficients multiplicateurs se multiplient ($CM_1\times CM_2$).</li>
+<li data-sec="3">Évolution réciproque : coefficient $\dfrac1{CM}$.</li>
+<li data-sec="3">On n’additionne jamais des pourcentages d’évolutions successives.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>Filles : $0{,}55\times1\,200=660$ ; garçons : $540$. Filles sportives : $0{,}4\times660=264$. Sportifs au total : $0{,}3\times1\,200=360$. Garçons sportifs : $360-264=96$. Proportion : $\dfrac{96}{540}\approx0{,}178$, soit environ $17{,}8\,\%$.</p></div>
+</section>

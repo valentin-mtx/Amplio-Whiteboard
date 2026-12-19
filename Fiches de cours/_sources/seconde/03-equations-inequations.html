@@ -1,0 +1,49 @@
+<h1>Équations et inéquations</h1>
+<p class="intro">Résoudre, c’est trouver tous les réels qui rendent une égalité ou une inégalité vraie. On exprime le résultat sous forme d’ensemble de solutions, souvent un intervalle.</p>
+
+<h2>1. Équations</h2>
+<div class="def"><p><b>Définition.</b> Résoudre une équation d’inconnue $x$ dans $\mathbb{R}$, c’est déterminer l’<b>ensemble $S$ des solutions</b> : l’ensemble des réels qui vérifient l’égalité.</p></div>
+<div class="prop"><p><b>Propriétés.</b> On ne change pas les solutions en ajoutant ou retranchant le même nombre aux deux membres, ou en les multipliant/divisant par un même nombre <b>non nul</b>. De plus :</p>
+<ul><li><b>équation produit</b> : $A\times B=0\iff A=0$ ou $B=0$ ;</li>
+<li>$x^2=k$ : deux solutions $\pm\sqrt k$ si $k&gt;0$, une solution $0$ si $k=0$, aucune si $k&lt;0$ ;</li>
+<li><b>équation quotient</b> : $\dfrac AB=0\iff A=0$ et $B\neq0$ ;</li>
+<li>$|x-a|=r$ (avec $r\geqslant0$) $\iff x=a-r$ ou $x=a+r$.</li></ul></div>
+<div class="methode"><p><b>Méthode.</b> Pour une équation du second degré simple, on transpose tout à gauche, on factorise (facteur commun ou identité remarquable), puis on applique l’équation produit.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $x^2=3x\iff x(x-3)=0\iff x=0$ ou $x=3$ ; $S=\{0\,;\,3\}$. Attention : diviser par $x$ ferait perdre la solution $0$.</p></div>
+
+<h2>2. Inéquations</h2>
+<div class="prop"><p><b>Propriété.</b> Ajouter ou retrancher un même nombre aux deux membres conserve le sens de l’inégalité. Multiplier ou diviser par un nombre <b>positif</b> le conserve ; par un nombre <b>négatif</b>, il faut le <b>renverser</b>.</p></div>
+<div class="exemple"><p><b>Exemple.</b> $-3x+5\leqslant 14\iff-3x\leqslant9\iff x\geqslant-3$ : $S=[-3\,;\,+\infty[$.</p></div>
+<div class="methode"><p><b>Méthode.</b> Pour résoudre $(ax+b)(cx+d)&gt;0$ ou un quotient, on ne développe pas : on dresse un tableau de signes (voir la fiche « Fonctions affines et signe »). Pour $|x-a|\leqslant r$, on utilise l’intervalle $[a-r\,;\,a+r]$.</p></div>
+
+<h2>3. Équations et fonctions</h2>
+<p>Résoudre $f(x)=k$ revient à chercher les abscisses des points de la courbe de $f$ d’ordonnée $k$ ; résoudre $f(x)=g(x)$, les abscisses des points d’intersection des courbes ; résoudre $f(x)&gt;g(x)$, les $x$ pour lesquels $\mathcal C_f$ est au-dessus de $\mathcal C_g$.</p>
+
+<div class="retenir"><p><b>À retenir.</b> $AB=0\iff A=0$ ou $B=0$ ; $x^2=k$ a $0$, $1$ ou $2$ solutions ; on renverse l’inégalité quand on multiplie par un négatif ; $|x-a|\leqslant r\iff x\in[a-r\,;\,a+r]$ ; la réponse est un ensemble $S$.</p></div>
+
+<section class="exercices"><h2>Exercices</h2>
+<div class="exercice"><h3>Exercice 1 · Équations de base</h3><p>Résoudre dans $\mathbb{R}$ : 1) $3x-7=2x+5$ ; 2) $\dfrac{x+1}{2}=\dfrac{2x-3}{3}$ ; 3) $x^2=16$.</p></div>
+<div class="exercice"><h3>Exercice 2 · Produit et quotient</h3><p>Résoudre dans $\mathbb{R}$ : 1) $(2x-1)(x+4)=0$ ; 2) $x^2-6x+9=0$ ; 3) $\dfrac{x-2}{x+3}=0$.</p></div>
+<div class="exercice"><h3>Exercice 3 · Inéquations</h3><p>1) Résoudre $5-2x&gt;11$ et donner $S$ sous forme d’intervalle. 2) Résoudre $|x-4|\leqslant 2{,}5$. 3) Un forfait coûte $15$ € par mois plus $0{,}30$ € par Go ; un autre, $5$ € par mois plus $0{,}50$ € par Go. Pour quelle consommation le premier est-il le plus avantageux ?</p></div>
+</section>
+
+<section class="corriges"><h2>Corrigés</h2>
+<div class="indice"><h3>Outils pour l’exercice 1</h3><ul>
+<li data-sec="1">On ne change pas les solutions en ajoutant ou retranchant un même nombre aux deux membres, ni en multipliant par un nombre non nul.</li>
+<li data-sec="1">$x^2=k$ : deux solutions $\pm\sqrt k$ si $k&gt;0$, une seule si $k=0$, aucune si $k&lt;0$.</li>
+<li data-sec="1">Équation avec fractions : multiplier les deux membres par le dénominateur commun, supposé non nul.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 1</h3><p>1) $3x-2x=5+7$, donc $x=12$ ; $S=\{12\}$.<br>2) On multiplie par $6$ : $3(x+1)=2(2x-3)$, soit $3x+3=4x-6$, donc $x=9$ ; $S=\{9\}$. Vérification : $\dfrac{10}2=5=\dfrac{15}3$.<br>3) $x=4$ ou $x=-4$ ; $S=\{-4\,;\,4\}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 2</h3><ul>
+<li data-sec="1">$A\times B=0\iff A=0$ ou $B=0$ (équation produit).</li>
+<li data-sec="1">$\dfrac AB=0\iff A=0$ et $B\neq0$ (équation quotient).</li>
+<li data-fiche="02-calcul-numerique-litteral" data-sec="3">Identité remarquable $(a-b)^2=a^2-2ab+b^2$ pour reconnaître un carré.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 2</h3><p>1) $2x-1=0$ ou $x+4=0$ : $S=\left\{\dfrac12\,;\,-4\right\}$.<br>2) $x^2-6x+9=(x-3)^2=0\iff x=3$ ; $S=\{3\}$.<br>3) Le dénominateur est non nul si $x\neq-3$. Numérateur nul : $x=2$, valeur autorisée. $S=\{2\}$.</p></div>
+<div class="indice"><h3>Outils pour l’exercice 3</h3><ul>
+<li data-sec="2">Multiplier ou diviser par un nombre négatif renverse le sens de l’inégalité.</li>
+<li data-fiche="01-nombres-intervalles" data-sec="4">$|x-a|\leqslant r\iff x\in[a-r\,;\,a+r]$.</li>
+<li data-sec="2">Traduire l’énoncé par une inéquation en fonction de la consommation $g$, puis isoler $g$ en ajoutant ou retranchant un même nombre aux deux membres.</li>
+</ul></div>
+<div class="corrige"><h3>Corrigé de l’exercice 3</h3><p>1) $-2x&gt;6$, on divise par $-2$ et on renverse : $x&lt;-3$ ; $S=\,]-\infty\,;\,-3[$.<br>2) $|x-4|\leqslant2{,}5\iff 1{,}5\leqslant x\leqslant6{,}5$ ; $S=[1{,}5\,;\,6{,}5]$.<br>3) Avec $g$ Go : $15+0{,}3g&lt;5+0{,}5g\iff10&lt;0{,}2g\iff g&gt;50$. Le premier forfait est plus avantageux au-delà de $50$ Go ; à $50$ Go les prix sont égaux ($30$ €).</p></div>
+</section>

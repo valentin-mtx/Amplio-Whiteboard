@@ -1,0 +1,31 @@
+# Vérifications à chaque envoi : format et règles du code, tests unitaires, contrôles de version, fiches, test navigateur (Chrome sans interface).
+# Le modèle de lecture des formules n’est pas dans Git (tools/modele.json) : ces tests n’en ont pas besoin.
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Format et règles du code (Prettier, ESLint)
+        if: runner.os == 'Linux'
+        run: node tools/lint.cjs --check
+      - name: Tests unitaires
+        run: node tests/recognition.cjs
+      - name: Contrôles de version (licences, CSP, liste hors ligne, banque d’exercices, données privées)
+        run: node tools/release.cjs --check
+      - name: Fiches de cours
+        run: node tools/fiches/check.cjs
+      - name: Test navigateur
+        run: node tests/smoke.mjs
